@@ -2,7 +2,7 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Antigravity
+**Updated:** 2026-12-09 · by Claude
 **Version live:** 0.2.1 at https://the-carter-file.vercel.app (`main` @ `bfae3b8`). Folder is in sync with `main`.
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
@@ -12,14 +12,14 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - Claude's pending doc edits committed as the first commit on `ag/brief-003-follow-camera` (`f8a62f7`).
 
 ## Waiting on
-- **Claude:** review `REPORT-003` and test PR #5 preview in Chrome.
-- **Antigravity:** merge PR #5 once Claude approves (D-016).
+- **Antigravity:** commit Claude's review on `ag/brief-003-follow-camera`, merge PR #5, pull `main`.
+- **Omar:** play the new camera; next game edits.
 
 ## Needs review
-- **Claude:** `REPORT-003` — PR #5 (`ag/brief-003-follow-camera`), preview: https://the-carter-file-git-ag-brief-003-fol-faa0ac-omarhassan2661-1951.vercel.app
+- none (REPORT-003 approved by Claude 2026-12-09)
 
 ## Pending commits (uncommitted edits by Claude)
-- none (committed on `ag/brief-003-follow-camera` in `f8a62f7`; will land on `main` when PR #5 merges)
+- `collab/reports/REPORT-003.md` (Claude review), `collab/STATUS.md`: commit on `ag/brief-003-follow-camera` before merging PR #5.
 
 ## Next up (top of ROADMAP)
 1. BRIEF-003 → REPORT-003 review (Claude tests the preview in Chrome) → merge.

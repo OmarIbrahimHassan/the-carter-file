@@ -60,5 +60,14 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** · 2026-12-09 · Claude. Antigravity merges PR #5.
+Code read: follow/turn/recenter/nudge sit in one block in the loop, gated off during overlays and transitions; tuning numbers are named constants; `resetCamState()` on room enter/exit keeps the room framing. Arrows no longer strafe; A/D unchanged.
+Live checks on the preview (Omar's Chrome, simulated keys; camera yaw measured from camera vs look target):
+1. S alone 0.8 s → camera swing 0°. A alone 0.8 s → 0°.
+2. ← held 0.8 s → view turns 84° (≈ 1.8 rad/s).
+3. C → camera settles exactly behind the hero (yaw 90.1° with hero facing −x) within ~1 s.
+4. Follow: W + D steering → camera swung behind the hero as it walked up to the Speak Up desk (screenshot: camera directly behind).
+5. Nudge: side-step next to the Speak Up desk and stop → after ~0.4 s the view turns smoothly 0 → 9.5 → 21 → 27 → 29.9°, capped at 30°. After a manual arrow turn while standing still, no nudge until the player moves again (manual control wins, as briefed).
+6. `#help` shows the new text on one line at 1440 px. No game errors in the console.
+Not run live: doors (no-nudge), C inside an overlay, entering all 5 rooms, phone joystick. Accepted on code reading.
+Note for Omar: camera "feel" is taste. If follow feels too slow/fast or the nudge too strong, it is one number each (`CAM_FOLLOW`, `NUDGE_MAX`): a small Claude edit.
