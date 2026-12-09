@@ -63,7 +63,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #nbf{margin-top:10px;border-top:1px dashed #b89a55;padding-top:8px}#nbf button{min-height:36px;padding:4px 12px;font-size:13px;background:#fffaf0;border-color:#b89a55;color:var(--manink)}#nbf .h{margin-top:8px;background:#fffaf0;border-radius:6px;padding:8px 10px}#nbf .c{font-size:13px;margin-bottom:6px}
 #prompt{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(16,19,28,.9);color:#fff;padding:10px 18px;border-radius:99px;font-size:15px;z-index:3;display:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #prompt kbd{background:#ffd166;color:#1b1b1b;border-radius:4px;padding:1px 7px;font-family:inherit;font-weight:600;margin-right:6px}
-#help{position:fixed;left:14px;bottom:14px;color:#fff;font-size:13px;z-index:2;background:rgba(16,19,28,.65);padding:8px 12px;border-radius:8px}
+#help{position:fixed;left:14px;bottom:14px;color:#fff;font-size:13px;z-index:2;background:rgba(16,19,28,.65);padding:8px 12px;border-radius:8px;max-width:calc(100vw - 170px)}
 #joy{position:fixed;left:20px;bottom:20px;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.18);border:2px solid rgba(255,255,255,.5);z-index:3;display:none;touch-action:none}
 #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.8)}
 #act{position:fixed;right:20px;bottom:30px;width:90px;height:90px;border-radius:50%;z-index:3;display:none;background:#ffd166;border:0;font-weight:600}
@@ -178,7 +178,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px 
 <div id="fade"><div id="fadeT"></div></div><div id="pops"></div>
 <div id="nb"><header id="nbh"><span id="nbt">Notebook</span><span id="nbm">–</span></header><div class="in"><div id="nbr"><div class="q" id="nbq"></div></div><ul id="nbl"></ul><div id="nbf"></div><div id="nbt2"></div><div id="nbe"></div></div></div>
 <div id="prompt"></div>
-<div id="help">WASD to walk · Shift to run · drag to look around · scroll to zoom · E or click to interact</div>
+<div id="help">WASD to walk · Shift to run · ←/→ to turn · C to recenter · drag to look · scroll to zoom · E to interact</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="act" aria-label="Interact">Interact</button>
 <button id="phoneBtn" class="glass" aria-label="Your work phone">📱 Phone <span id="pbadge"></span></button>
@@ -649,7 +649,7 @@ const LOBBYBLOCKS=[[-3.3,3.3,-8,VOISZ+.85]];const LOBBYCIRC=[[0,TZ,2.5],[spx,spz
 const ok=(x,z)=>AREAS.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)&&(S.inside>=0||x>=14||(x>10&&z>2.4&&z<7.6)||(Math.hypot(x,z-LZ)<LBR-.75&&!LOBBYCIRC.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+.3)))&&!blocks.concat(LOBBYBLOCKS).some(([a,b,c,d])=>x>a-.3&&x<b+.3&&z>c-.3&&z<d+.3);
 function unlock(n){S.unlocked=Math.max(S.unlocked,n);AREAS=areas();doors.forEach((d,i)=>{if(i<S.unlocked){d.lamp.material.color.set(0x33dd77);d.lamp.material.emissive.set(0x33dd77)}})}
 
-const keys={},clearKeys=()=>{for(const k in keys)keys[k]=0};addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(S.ov){if(k==="escape")closeOv();return}if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))return;keys[k]=1;keys.shift=e.shiftKey?1:0;if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
+const keys={},clearKeys=()=>{for(const k in keys)keys[k]=0};addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(S.ov){if(k==="escape")closeOv();return}if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))return;keys[k]=1;keys.shift=e.shiftKey?1:0;if(k==="c"&&!S.trans&&!e.repeat){recenter=1;camPause=0;nudgeBase=null;nudgeT=0}if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
 addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=0;keys.shift=e.shiftKey?1:0});addEventListener("blur",clearKeys);
 let joy={x:0,y:0};const J=$("#joy"),K=$("#knob");
 const jm=e=>{const t=e.touches[0],r=J.getBoundingClientRect();let dx=t.clientX-r.left-60,dy=t.clientY-r.top-60;const l=Math.hypot(dx,dy);if(l>45){dx*=45/l;dy*=45/l}joy={x:dx/45,y:dy/45};K.style.transform=`translate(${dx}px,${dy}px)`};
@@ -658,10 +658,10 @@ $("#act").onclick=()=>{if(!S.ov)interact()};
 
 // screen + desk interactables
 ROOMS.forEach((r,i)=>{const [ex,ez]=r.L(0,-.8),[ix,iz]=r.L(0,.7);inter.push({type:"enter",room:i,x:ex,z:ez,ms:[r.doorMesh]});inter.push({type:"exit",room:i,x:ix,z:iz,ms:[r.doorMesh]})});
-inter.push({type:"screen",x:0,z:VOISZ+2.3,ms:[]});inter.push({type:"desk",x:spx+Math.sin(spRy)*1.6,z:spz+Math.cos(spRy)*1.6,ms:[]});
+inter.push({type:"screen",x:0,z:VOISZ+2.3,tx:0,tz:VOISZ,ms:[]});inter.push({type:"desk",x:spx+Math.sin(spRy)*1.6,z:spz+Math.cos(spRy)*1.6,tx:spx,tz:spz,ms:[]});
 let near=null;const ray=new THREE.Raycaster(),camRay=new THREE.Raycaster(),mouse=new THREE.Vector2();let drag=null,camPitch=.3,camDist=3.4,camYawT=0,camPitchT=.3,camDistT=3.4,colD=3.4;renderer.domElement.style.touchAction="none";
 renderer.domElement.addEventListener("pointerdown",e=>{if(S.ov)return;drag={x:e.clientX,y:e.clientY,m:0};try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
-renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.m+=Math.abs(dx)+Math.abs(dy);camYawT-=dx*.0055;camPitchT=Math.min(1,Math.max(-.15,camPitchT+dy*.0042))});
+renderer.domElement.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.m+=Math.abs(dx)+Math.abs(dy);camYawT-=dx*.0055;camPitchT=Math.min(1,Math.max(-.15,camPitchT+dy*.0042));if(drag.m>6){camPause=CAM_PAUSE;recenter=0;nudgeCancel=1;nudgeBase=null;nudgeT=0}});
 addEventListener("wheel",e=>{if(!S.ov)camDistT=Math.min(6,Math.max(1.4,camDistT*Math.exp(e.deltaY*.0012)))},{passive:true});
 renderer.domElement.addEventListener("pointerup",e=>{const d=drag;drag=null;if(!d||d.m>6||S.ov)return;mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);
  const objs=inter.filter(it=>it.obj&&vis(it)).map(it=>it.obj);const hit=ray.intersectObjects(objs,true)[0];if(!hit)return;
@@ -678,21 +678,53 @@ function interact(){if(!near||S.trans)return;const it=near;
 
 /* ---------- LOOP ---------- */
 const WALK=3.8,RUN=6.5;
+const CAM_FOLLOW=2.4,CAM_TURN=1.8,CAM_PAUSE=2,CAM_RECENTER=8,CAM_PITCH0=.3,NUDGE_DELAY=.4,NUDGE_MAX=Math.PI/6,NUDGE_RATE=3;
+const adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+let camPause=0,recenter=0,nudgeTarget=null,nudgeT=0,nudgeBase=null,nudgeCancel=0;
+const resetCamState=()=>{camPause=0;recenter=0;nudgeTarget=null;nudgeT=0;nudgeBase=null;nudgeCancel=0};
 const clock=new THREE.Clock();let t=0;const camPos=new THREE.Vector3(0,2.7,9.8),tmp=new THREE.Vector3(),vel=new THREE.Vector3(),lookT=new THREE.Vector3(0,1.2,6.5);let camYaw=0,walkPh=0;
 camera.position.copy(camPos);
 let lastGlow=[],floaters=[],snap=0;
 function riseItem(i){const it=inter.find(t=>t.type==="box"&&t.room===i)||{x:hero.position.x,z:hero.position.z};const cols=[0xfffaf0,0x1d3357,0x111827,0x111827,0xffe98a];
  const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.34,.02),new THREE.MeshStandardMaterial({color:cols[i],emissive:0xffd166,emissiveIntensity:.35}));m.position.set(it.x,1.1,it.z);scene.add(m);floaters.push({m,t:0,y0:1.1})}
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);t+=dt;
- const ksx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kfz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+ const ksx=(keys.d?1:0)-(keys.a?1:0),kfz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+ const turn=!S.ov&&!S.trans?(keys.arrowleft?1:0)-(keys.arrowright?1:0):0;
  let sx=ksx+joy.x,fz=kfz-joy.y;
  if(S.ov||S.trans){sx=fz=0}const il=Math.hypot(sx,fz);if(il>1){sx/=il;fz/=il}
  const fx=-Math.sin(camYaw),fzz=-Math.cos(camYaw),rx=Math.cos(camYaw),rz=-Math.sin(camYaw);
  const mv=keys.shift&&(ksx||kfz)?RUN:WALK,tvx=(fx*fz+rx*sx)*mv,tvz=(fzz*fz+rz*sx)*mv,ka=1-Math.exp(-(il>.05?8:12)*dt);vel.x+=(tvx-vel.x)*ka;vel.z+=(tvz-vel.z)*ka;
  const spd=Math.hypot(vel.x,vel.z);
  if(spd>.01){const steps=Math.max(1,Math.ceil(spd*dt/.1)),sdt=dt/steps;for(let st=0;st<steps;st++){const free=!ok(hero.position.x,hero.position.z),nx=hero.position.x+vel.x*sdt,nz=hero.position.z+vel.z*sdt;if(free||ok(nx,hero.position.z))hero.position.x=nx;else vel.x*=.2;if(free||ok(hero.position.x,nz))hero.position.z=nz;else vel.z*=.2}}
- if(spd>.3){const ty=Math.atan2(vel.x,vel.z);let d=ty-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*(1-Math.exp(-12*dt));hero.rotation.y=yaw}
+ if(spd>.3){const ty=Math.atan2(vel.x,vel.z);yaw+=adiff(ty,yaw)*(1-Math.exp(-12*dt));hero.rotation.y=yaw}
  animHero(spd,dt);
+ if(!S.ov&&!S.trans){
+  if(drag&&drag.m>6)camPause=CAM_PAUSE;
+  else if(camPause>0)camPause=Math.max(0,camPause-dt);
+  if(turn){camYawT+=turn*CAM_TURN*dt;camPause=CAM_PAUSE;recenter=0;nudgeCancel=1;nudgeBase=null;nudgeT=0}
+  if(recenter){const dy=adiff(yaw+Math.PI,camYawT),dp=CAM_PITCH0-camPitchT,kr=1-Math.exp(-CAM_RECENTER*dt);camYawT+=dy*kr;camPitchT+=dp*kr;if(Math.abs(dy)<.005&&Math.abs(dp)<.005){camYawT+=dy;camPitchT=CAM_PITCH0;recenter=0}}
+  else if(fz>.05&&spd>.3&&camPause<=0&&!turn){camYawT+=adiff(yaw+Math.PI,camYawT)*(1-Math.exp(-CAM_FOLLOW*dt))}
+  const canNudge=near&&near.type!=="enter"&&near.type!=="exit";
+  if(!canNudge){nudgeTarget=null;nudgeT=0;nudgeBase=null;nudgeCancel=0}
+  else if(spd>=.3||il>=.05){nudgeT=0;nudgeBase=null;nudgeCancel=0}
+  else{
+   if(near!==nudgeTarget){nudgeTarget=near;nudgeT=0;nudgeBase=null;nudgeCancel=0}
+   if(!nudgeCancel&&camPause<=0&&!recenter&&!turn){
+    nudgeT+=dt;
+    if(nudgeT>=NUDGE_DELAY){
+     if(nudgeBase===null)nudgeBase=camYawT;
+     let tx=near.tx,tz=near.tz;
+     if(tx==null){if(near.obj){near.obj.getWorldPosition(tmp);tx=tmp.x;tz=tmp.z}else{tx=near.x;tz=near.z}}
+     const dx=tx-hero.position.x,dz=tz-hero.position.z;
+     if(Math.hypot(dx,dz)>.15){
+      const raw=adiff(Math.atan2(dx,dz)+Math.PI,nudgeBase);
+      const goal=nudgeBase+Math.max(-NUDGE_MAX,Math.min(NUDGE_MAX,raw));
+      camYawT+=adiff(goal,camYawT)*(1-Math.exp(-NUDGE_RATE*dt));
+     }
+    }
+   }
+  }
+ }
  if(snap){camYaw=camYawT;camPitch=camPitchT}
  const ke=1-Math.exp(-10*dt);let dyw=camYawT-camYaw;camYaw+=dyw*ke;camPitch+=(camPitchT-camPitch)*ke;camDist+=(camDistT-camDist)*(1-Math.exp(-7*dt));
  const head=new THREE.Vector3(hero.position.x,1.55,hero.position.z),off=new THREE.Vector3(Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),Math.cos(camYaw)*Math.cos(camPitch)),rgt=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));
@@ -789,8 +821,8 @@ function closeOv(){if(S.ov&&S.ov.k==="closed")return;stopSpeech();const was=S.ov
  const ri=S.inside;if(ri>=0&&was&&was.k!=="board"&&!S.solved[ri]){const r=ROOMS[ri];const pend=(r.links||[]).some(l=>!S.linked.has(ri+":"+l[0]));if(pend&&Object.keys(r.clues).every(x=>S.opened[ri].has(x)))setTimeout(()=>{if(!S.ov)openOv({k:"board",room:ri})},700)}}
 function fadeTo(title,sub,fn){SFX.whoosh();setTimeout(()=>SFX.amb(S.inside),600);S.trans=1;$("#fadeT").innerHTML=title+(sub?`<small>${sub}</small>`:"");$("#fade").classList.add("on");
  setTimeout(()=>{fn();snap=1;setTimeout(()=>{$("#fade").classList.remove("on");S.trans=0},650)},520)}
-function enterRoom(i){const r=ROOMS[i];if(!S.msgSent[i]){S.msgSent[i]=1;tmark("In R"+(i+1));setTimeout(()=>{phoneMsg(...ROOMMSG[i]);if(DLG[i]){$("#ptoast").insertAdjacentHTML("beforeend",`<div style="margin-top:6px;color:#5fd393;font-weight:600">Tap to reply</div>`)}},2600)}SFX.door();fadeTo(`Door ${r.door} · ${r.place}`,r.date,()=>{S.inside=i;AREAS=areas();let [x,z]=r.L(0,2.4);for(const [a,b] of [[0,2.4],[0,1.8],[1.2,2.4],[-1.2,2.4],[2,2],[-2,2]]){const q=r.L(a,b);if(ok(q[0],q[1])){[x,z]=q;break}}hero.position.set(x,0,z);vel.set(0,0,0);yaw=r.side<0?Math.PI:0;hero.rotation.y=yaw;camYawT=r.side<0?0:Math.PI;camPitchT=.28;S.inRoom=i;hud()})}
-function exitRoom(i){const r=ROOMS[i],last=i===4;fadeTo(last?"Back to the lobby":`On to Door ${i+2}`,last?"Report what you found at the Speak Up desk":ROOMS[i+1].place,()=>{S.inside=-1;AREAS=areas();const [x,z]=r.L(0,-1.9);hero.position.set(x,0,z);vel.set(0,0,0);yaw=last?-Math.PI/2:Math.PI/2;hero.rotation.y=yaw;camYawT=last?Math.PI/2:-Math.PI/2;camPitchT=.28;S.inRoom=-1;hud()})}
+function enterRoom(i){const r=ROOMS[i];if(!S.msgSent[i]){S.msgSent[i]=1;tmark("In R"+(i+1));setTimeout(()=>{phoneMsg(...ROOMMSG[i]);if(DLG[i]){$("#ptoast").insertAdjacentHTML("beforeend",`<div style="margin-top:6px;color:#5fd393;font-weight:600">Tap to reply</div>`)}},2600)}SFX.door();fadeTo(`Door ${r.door} · ${r.place}`,r.date,()=>{S.inside=i;AREAS=areas();let [x,z]=r.L(0,2.4);for(const [a,b] of [[0,2.4],[0,1.8],[1.2,2.4],[-1.2,2.4],[2,2],[-2,2]]){const q=r.L(a,b);if(ok(q[0],q[1])){[x,z]=q;break}}hero.position.set(x,0,z);vel.set(0,0,0);resetCamState();yaw=r.side<0?Math.PI:0;hero.rotation.y=yaw;camYawT=r.side<0?0:Math.PI;camPitchT=.28;S.inRoom=i;hud()})}
+function exitRoom(i){const r=ROOMS[i],last=i===4;fadeTo(last?"Back to the lobby":`On to Door ${i+2}`,last?"Report what you found at the Speak Up desk":ROOMS[i+1].place,()=>{S.inside=-1;AREAS=areas();const [x,z]=r.L(0,-1.9);hero.position.set(x,0,z);vel.set(0,0,0);resetCamState();yaw=last?-Math.PI/2:Math.PI/2;hero.rotation.y=yaw;camYawT=last?Math.PI/2:-Math.PI/2;camPitchT=.28;S.inRoom=-1;hud()})}
 ov.addEventListener("click",e=>{if(e.target===ov)closeOv()});
 function shell(inner,close=1){ovb.innerHTML=(close?`<button id="ovx" aria-label="Close">✕ Close</button>`:"")+inner;const x=$("#ovx");if(x)x.onclick=closeOv}
 function solve(i){S.solved[i]=1;tmark("Box R"+(i+1));if(!S.got.includes(i))S.got.push(i);if(i<4)unlock(i+2);

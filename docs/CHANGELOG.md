@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.3.0 · 2026-12-09
+- Camera improvements (R-23, D-019): follow camera swings behind the character while moving forward (pauses ~2 s after drag or arrow turns; stays steady on pure strafe/backpedal), ←/→ turn the view, C recenters behind the character, gentle look-at nudge (≤30°) toward nearby clues/desks/screens when standing still (never doors), and updated controls hint.
+
 ## 0.2.1 · 2026-12-09
 - Internal cleanup, no player-facing change (R-12): removed dead hint helpers/fields, unused combination lock, unused `sum` clue mode, unused `offsite` room branches, and unused furniture builders/helpers (`index.html` −22 lines, −4.2 KB).
 

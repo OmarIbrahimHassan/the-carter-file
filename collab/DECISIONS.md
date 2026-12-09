@@ -121,3 +121,9 @@ Context: R-10 play-time check dropped; Omar wants room timing set by an admin.
 Decision: An admin sets a target time per room in the portal (R-21). It is a target, not a hard limit. When a player passes it, the room's hint appears automatically. Time never changes the score (total stays 243).
 Consequences: Build after the admin portal (R-20). Needs the room's existing hint (`HINT1`) to be triggerable by code; check whether using a hint costs points today before designing it.
 
+## D-019 · Camera: follow by default, arrows turn, C recenters, look-at nudge
+2026-12-09 · accepted · Omar (Claude proposed)
+Context: Drag-only camera is awkward for non-gamers; S makes the character face the camera.
+Decision: Follow camera on by default (no setting). ←/→ turn the view instead of strafing. C recenters. Small look-at nudge (≤30°) toward a clue when standing next to it. No pinch zoom for now. No pointer-lock / first-person mouse look.
+Consequences: BRIEF-003. Controls hint changes. Pinch zoom stays a candidate for the mobile pass (R-13).
+

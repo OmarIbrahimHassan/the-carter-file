@@ -3,27 +3,27 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-09 · by Claude
-**Version live:** 0.2.0 at https://the-carter-file.vercel.app (`main` @ `6825515`)
+**Version live:** 0.2.1 at https://the-carter-file.vercel.app (`main` @ `bfae3b8`). Folder is in sync with `main`.
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-001 (Shift to run) merged to `main` (`6825515`, v0.2.0 live).
-- BRIEF-002 (dead code cleanup) implemented on `ag/brief-002-dead-code-cleanup` (PR #4, Vercel preview READY; `index.html` 952 → 930 lines, −4.2 KB).
+- BRIEF-003 (follow camera, ←/→ turning, C recenter, look-at nudge) implemented on `ag/brief-003-follow-camera` (PR #5, Vercel preview READY).
+- Claude's pending doc edits committed as the first commit on `ag/brief-003-follow-camera` (`f8a62f7`).
 
 ## Waiting on
-- **Antigravity:** commit Claude's review on `ag/brief-002-dead-code-cleanup`, merge PR #4, pull `main`.
-- **Omar:** next game edits (or pick from ROADMAP "Next").
+- **Antigravity:** commit Claude's review on `ag/brief-003-follow-camera`, merge PR #5, pull `main`.
+- **Omar:** play the new camera; next game edits.
 
 ## Needs review
-- none (REPORT-002 approved by Claude 2026-12-09)
+- none (REPORT-003 approved by Claude 2026-12-09)
 
 ## Pending commits (uncommitted edits by Claude)
-- `collab/reports/REPORT-002.md` (Claude review), `collab/STATUS.md`: commit on `ag/brief-002-dead-code-cleanup` before merging PR #4.
+- `collab/reports/REPORT-003.md` (Claude review), `collab/STATUS.md`: commit on `ag/brief-003-follow-camera` before merging PR #5.
 
 ## Next up (top of ROADMAP)
-1. Merge PR #4 (cleanup, v0.2.1).
-2. Omar lists the next game edits; tracking + admin portal come after all game edits (D-012).
+1. BRIEF-003 → REPORT-003 review (Claude tests the preview in Chrome) → merge.
+2. Next game edits from Omar; candidates R-11, R-13, R-14, R-15, R-16.
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.
