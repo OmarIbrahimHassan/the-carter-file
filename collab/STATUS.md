@@ -2,23 +2,24 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Claude
+**Updated:** 2026-12-09 · by Antigravity
 **Version live:** 0.2.1 at https://the-carter-file.vercel.app (`main` @ `bfae3b8`). Folder is in sync with `main`.
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-001 (Shift to run) merged to `main` (`6825515`, v0.2.0 live).
-- BRIEF-002 (dead code cleanup) merged (`bfae3b8`, v0.2.1 live; `index.html` 952 → 930 lines, −4.2 KB).
+- BRIEF-003 (follow camera, ←/→ turning, C recenter, look-at nudge) implemented on `ag/brief-003-follow-camera` (PR #5, Vercel preview READY).
+- Claude's pending doc edits committed as the first commit on `ag/brief-003-follow-camera` (`f8a62f7`).
 
 ## Waiting on
-- **Antigravity:** BRIEF-003 (follow camera). Prompt: `Execute collab/briefs/BRIEF-003-follow-camera.md. Follow AGENTS.md.`
+- **Claude:** review `REPORT-003` and test PR #5 preview in Chrome.
+- **Antigravity:** merge PR #5 once Claude approves (D-016).
 
 ## Needs review
-- none
+- **Claude:** `REPORT-003` — PR #5 (`ag/brief-003-follow-camera`), preview: https://the-carter-file-git-ag-brief-003-fol-faa0ac-omarhassan2661-1951.vercel.app
 
 ## Pending commits (uncommitted edits by Claude)
-- `collab/STATUS.md`, `collab/DECISIONS.md` (D-019), `docs/ROADMAP.md`, `collab/briefs/BRIEF-003-follow-camera.md`: commit first in BRIEF-003.
+- none (committed on `ag/brief-003-follow-camera` in `f8a62f7`; will land on `main` when PR #5 merges)
 
 ## Next up (top of ROADMAP)
 1. BRIEF-003 → REPORT-003 review (Claude tests the preview in Chrome) → merge.
