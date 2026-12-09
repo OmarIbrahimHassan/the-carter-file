@@ -2,27 +2,28 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Claude
-**Version live:** 0.1.2 at https://the-carter-file.vercel.app (`main` @ `62e20c7`)
+**Updated:** 2026-12-09 · by Antigravity
+**Version live:** 0.2.0 at https://the-carter-file.vercel.app (`main` @ `6825515`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-001 (Shift to run) implemented on branch `ag/brief-001-shift-to-run` (PR #3, Vercel preview READY). Local Chrome DevTools MCP was blocked by macOS `EPERM` on `DevToolsActivePort`; Omar asked to push PR #3 for preview testing and review.
-- Claude's pending doc notes were committed as the first commit on `ag/brief-001-shift-to-run` (`ad93aef`).
+- BRIEF-001 (Shift to run) merged to `main` (`6825515`, v0.2.0 live).
+- BRIEF-002 (dead code cleanup) implemented on `ag/brief-002-dead-code-cleanup` (PR #4, Vercel preview READY; `index.html` 952 → 930 lines, −4.2 KB).
 
 ## Waiting on
-- **Antigravity:** commit Claude's review + notes on `ag/brief-001-shift-to-run`, merge PR #3, then BRIEF-002 (dead code cleanup).
+- **Claude:** review `REPORT-002` and PR #4 (including live preview smoke test).
+- **Antigravity:** merge PR #4 once Claude approves (D-016).
 
 ## Needs review
-- none (REPORT-001 approved by Claude 2026-12-09)
+- **Claude:** `REPORT-002` — PR #4 (`ag/brief-002-dead-code-cleanup`), preview: https://the-carter-file-git-ag-brief-002-dea-9cb79f-omarhassan2661-1951.vercel.app
 
 ## Pending commits (uncommitted edits by Claude)
-- `collab/reports/REPORT-001.md` (Claude review), `collab/MEMORY.md` (testing gotchas), `collab/STATUS.md`: commit on `ag/brief-001-shift-to-run` before merging PR #3.
+- none
 
 ## Next up (top of ROADMAP)
-1. BRIEF-001 Shift to run → REPORT-001 review → merge.
-2. BRIEF-002 dead code cleanup → REPORT-002 review → merge.
+1. BRIEF-002 dead code cleanup → REPORT-002 review → merge.
+2. Decide with Omar the next enhancement brief (see `docs/ROADMAP.md`).
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.
