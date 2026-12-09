@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.2.1 · 2026-12-09
+- Internal cleanup, no player-facing change (R-12): removed dead hint helpers/fields, unused combination lock, unused `sum` clue mode, unused `offsite` room branches, and unused furniture builders/helpers (`index.html` −22 lines, −4.2 KB).
+
 ## 0.2.0 · 2026-12-09
 - Hold **Shift** while moving with WASD or arrow keys to run (about 1.7× walking speed) with a faster run animation; updated the controls hint (R-22).
 
