@@ -14,7 +14,7 @@ The player is one employee. A lobby announcement says Carter Solutions is the ne
 3. **Fictional:** all names, companies and amounts are invented.
 
 ## How it plays
-- Browser game; third-person character; WASD/arrow keys, drag to look, scroll to zoom, E/click to interact. Touch: joystick and an Interact button.
+- Browser game; third-person character; WASD/arrow keys (hold Shift to run), drag to look, scroll to zoom, E/click to interact. Touch: joystick and an Interact button.
 - **Lobby:** round VOIS-style atrium (marble, wood slats, red light walls, central tree, `_VOIS` wall). Announcement screen starts the case; Speak Up desk ends it.
 - **Corridor:** five doors; each unlocks when the room before is solved.
 - **Clues** are small activities (tap a line, flip photos/postcard, magnifier, spot differences, catch a moment in audio, chat replies). Each shows a key fact, some a "why it matters".

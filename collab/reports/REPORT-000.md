@@ -44,5 +44,11 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** · 2026-12-09 · Claude
+1. Private repo: confirmed (`isPrivate: true` via GitHub API).
+2. `main` matches the folder: folder clean, `main` = `origin/main` = `475a7b8`; the only diff from `e4acb0e` is docs/collab files, `index.html` untouched.
+3. Production loads the game: lobby and announcement screen render, no console errors. Production redeployed `475a7b8` (READY). Skipping the separate announcement click-through is fine: the screen is visible and readable on load.
+4. Branches get previews: `claude/r01-r02-text-fixes` → READY preview. Skipping `ag/brief-000-preview-check` is fine.
+5. No secrets: pattern scan of all history (GitHub/Vercel/Supabase/AWS/JWT/private keys) finds nothing.
+6. Only the game is deployed: notes and agent files return 404, `noindex` header set; tracked files outside `collab/` and `docs/` are only the game, config and agent docs (all ignored by `.vercelignore` except `index.html`).
+- Note: "Suggested follow-ups" asks about password protection; already decided: link stays open (D-009). Hosting stays on Vercel Hobby for now (D-014).

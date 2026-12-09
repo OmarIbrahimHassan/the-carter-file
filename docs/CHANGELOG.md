@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.2.0 · 2026-12-09
+- Hold **Shift** while moving with WASD or arrow keys to run (about 1.7× walking speed) with a faster run animation; updated the controls hint (R-22).
+
 ## 0.1.2 · 2026-12-09
 - Hidden play timer for play-time checks (R-10): add `?timer` to the game link to see elapsed time and splits (first entry to each room, evidence box collected, case closed). Normal players see nothing.
 

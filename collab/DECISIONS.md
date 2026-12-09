@@ -91,3 +91,33 @@ Context: Retention was left open in D-012.
 Decision: Tracking records are kept 12 months from the run date, then deleted.
 Consequences: The tracking design brief must include the automatic deletion (e.g. a scheduled Supabase job) and say so on the start-screen form.
 
+## D-014 · Stay on Vercel Hobby while the idea is finalised
+2026-12-09 · accepted · Omar
+Context: Vercel Hobby is meant for personal, non-commercial use; this is a company training game.
+Decision: Keep the free Hobby plan during the prototype phase.
+Consequences: Revisit hosting (Pro plan or company hosting) when the project is handed to Omar's developers or before rollout to staff.
+
+## D-015 · The VOIS logo stays
+2026-12-09 · accepted · Omar
+Context: The lobby shows "_VOIS"; the game rules say no real companies or logos, and the link is open (D-009).
+Decision: Keep the VOIS logo: it is the client's own internal game. Exception to the "everything fictional" rule for VOIS branding only.
+Consequences: Characters, suppliers, competitors and reporting channels stay fictional. No other real company names or logos.
+
+## D-016 · Claude and Antigravity may merge their own pull requests
+2026-12-09 · accepted · Omar · Supersedes the "Omar merges" part of D-004 and D-008
+Context: Omar merged PR #1 and wants the agents to merge without waiting for him.
+Decision: Both agents may merge pull requests into `main` themselves. Still never push commits straight to `main`: work goes on a branch, then a PR, then a merge.
+Consequences: Merging = production deploy. Claude merges its small edits once the preview is checked. Antigravity merges a brief's branch only after Claude approves its REPORT. Each merge to `main` gets a CHANGELOG entry. After a merge, the laptop folder is behind `main` until Antigravity pulls.
+
+## D-017 · No Arabic version
+2026-12-09 · accepted · Omar
+Context: R-17 was a candidate.
+Decision: The game stays English-only. R-17 removed from the roadmap.
+Consequences: No RTL or translation work.
+
+## D-018 · Per-room target time (later, with the admin portal)
+2026-12-09 · accepted · Omar
+Context: R-10 play-time check dropped; Omar wants room timing set by an admin.
+Decision: An admin sets a target time per room in the portal (R-21). It is a target, not a hard limit. When a player passes it, the room's hint appears automatically. Time never changes the score (total stays 243).
+Consequences: Build after the admin portal (R-20). Needs the room's existing hint (`HINT1`) to be triggerable by code; check whether using a hint costs points today before designing it.
+

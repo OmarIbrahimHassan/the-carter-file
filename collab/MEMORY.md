@@ -6,6 +6,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Game: *Case Closed*. Repo/folder: `the-carter-file`. Owner: Omar. Client: VOIS Egypt Risk & Compliance (R&C).
 - Shared folder: `~/VOIS/Awareness Game/the-carter-file` (macOS). Originals kept untouched in `~/VOIS/Awareness Game/Case Closed Game Summary/`.
 - Hosting: Vercel (static, from GitHub `main`; branches get preview URLs). Database: none. Supabase only if a feature needs saved data (see D-005).
+- Branding: the VOIS logo is allowed (D-015); everything else stays fictional. Hosting on Vercel Hobby until handover to developers (D-014).
 - Language: English UI. Players: everyday staff, not compliance experts. Plain words.
 
 ## Access (checked 2026-12-09)
@@ -19,6 +20,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
 - Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
 - Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
+- Play timer: add `?timer` to the URL to show elapsed time and splits (`TMR`, `tmark()` right after `const $=`; hooks in `enterRoom`, `solve`, `closedOv`). Hidden otherwise.
 - Mute state is the only thing saved (`localStorage` key `cc-mute`). Progress is lost on refresh.
 - World coordinates: lobby is a circle (radius `LBR`=11.6, centre z `LZ`=4); corridor runs x 14→66 between z 2 and 8; rooms alternate sides (`side:-1` north, `+1` south) at `cx` 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 - Collision: `ok(x,z)` checks walkable `AREAS` and `blocks` rectangles. New furniture in rooms needs `r.block(...)`.
@@ -36,7 +38,10 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - `WHERE`, `dynamicHint`, `hintHTML` (returns ""), `gainHint`/`S.hints`, `r.lock`/`S.code` combination lock, clue mode `sum`, `offsite` rooms, `ROOMS[i].hint` (hints actually come from `HINT1`), `tallPlant`, `dchair`, `lamp`, `pendant`, `roomAt`.
 
 ## Gotchas
+- Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
+- On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.
 - Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
+- Merging (D-016): agents merge their own PRs (never push straight to `main`); Claude merges via `gh api -X PUT repos/OmarIbrahimHassan/the-carter-file/pulls/N/merge`. Each merge gets a CHANGELOG entry.
 - Claude's small edits (D-008): made in the folder (uncommitted) **and** pushed as a `claude/<slug>` branch from Claude's cloud clone. After Omar merges, Antigravity discards those identical local copies (`git checkout -- <files>`) before `git pull`, or the pull refuses.
 - Line numbers in `docs/CODE_MAP.md` drift after edits. Search for the anchor names listed there first.
 - Comments in the room builders still use old names ("Procurement team room", "Finance payments desk"); the player-facing names are in `ROOMS[i].place`.
