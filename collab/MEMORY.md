@@ -16,7 +16,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Vercel only deploys a branch on a push after the project exists: to get a preview for an older branch, push a new commit (Claude's classifier blocks force-push; use an empty commit).
 
 ## Tech
-- One file, `index.html` (~946 lines, ~170 KB, many long lines). No build step.
+- One file, `index.html` (~930 lines, ~168 KB, many long lines). No build step.
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
 - Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
 - Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
@@ -25,7 +25,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - World coordinates: lobby is a circle (radius `LBR`=11.6, centre z `LZ`=4); corridor runs x 14→66 between z 2 and 8; rooms alternate sides (`side:-1` north, `+1` south) at `cx` 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 - Collision: `ok(x,z)` checks walkable `AREAS` and `blocks` rectangles. New furniture in rooms needs `r.block(...)`.
 - Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`). `vis(it)` decides what can be used where.
-- Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat` (+ unused `sum`).
+- Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat`.
 - Game state is the single object `S`.
 
 ## Scoring (must match docs/GAME_DESIGN.md)
@@ -34,8 +34,8 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Wrong decision −3. Room 3 "Help David push it through" −3 and resets the room.
 - Total `MAXPTS` = 243, `PASS` = 60% = 146. Ranks: ≥90% Compliance Champion, ≥75% Risk Spotter, ≥pass Risk Aware, else Keep practising.
 
-## Dead or leftover code (safe to remove in a cleanup brief)
-- `WHERE`, `dynamicHint`, `hintHTML` (returns ""), `gainHint`/`S.hints`, `r.lock`/`S.code` combination lock, clue mode `sum`, `offsite` rooms, `ROOMS[i].hint` (hints actually come from `HINT1`), `tallPlant`, `dchair`, `lamp`, `pendant`, `roomAt`.
+## Dead or leftover code
+- Cleared in BRIEF-002 (0.2.1). Minor leftovers left untouched (outside BRIEF-002 scope): `pen`, `opts[k].c`, `.code` / `.itm .code` CSS.
 
 ## Gotchas
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
