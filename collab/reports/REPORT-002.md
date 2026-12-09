@@ -64,5 +64,12 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** · 2026-12-09 · Claude. Antigravity merges PR #4.
+Code read: all 5 groups are clean removals. Checked the risky ones: `flush` no longer handles `"hint"`, and nothing pushes `"hint"` into `S.pend` (only numeric awards remain); `hintHTML` always returned "" so its call sites changed nothing; `offsite` was never set on any room; no `lock:` or `needs2` data left. JS syntax OK.
+Live checks on the preview (Omar's Chrome, simulated keys):
+1. Load: lobby renders, controls hint shows "Shift to run", score ring 0 / 243, pass 146; `?timer` shows the clock. No game errors in the console (only the Vercel preview toolbar's known `d.closest` noise).
+2. Lobby screen → "Visit the Supplier selection room" → walked/ran to Door 1 → entered Room 1; timer logged "In R1".
+3. Hint button: "Hint ready" → tap → "Show hint", and the Family Day hint appears in the notebook.
+4. Clue flow: Selection pack (tap mode) → correct sentence → close → score 0 → 3, notebook "Clues found 1/4" (pending-points path through the simplified `flush` works).
+5. Not run live: full playthrough to Case Closed and the Room 3 reset. Accepted on code reading: none of the removed code sits on those paths.
+Leftovers noted in the report (`pen`, `opts[k].c`, `.code` CSS): fine to leave; fold into any later cleanup.

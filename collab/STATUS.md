@@ -2,7 +2,7 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Antigravity
+**Updated:** 2026-12-09 · by Claude
 **Version live:** 0.2.0 at https://the-carter-file.vercel.app (`main` @ `6825515`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
@@ -12,18 +12,18 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - BRIEF-002 (dead code cleanup) implemented on `ag/brief-002-dead-code-cleanup` (PR #4, Vercel preview READY; `index.html` 952 → 930 lines, −4.2 KB).
 
 ## Waiting on
-- **Claude:** review `REPORT-002` and PR #4 (including live preview smoke test).
-- **Antigravity:** merge PR #4 once Claude approves (D-016).
+- **Antigravity:** commit Claude's review on `ag/brief-002-dead-code-cleanup`, merge PR #4, pull `main`.
+- **Omar:** next game edits (or pick from ROADMAP "Next").
 
 ## Needs review
-- **Claude:** `REPORT-002` — PR #4 (`ag/brief-002-dead-code-cleanup`), preview: https://the-carter-file-git-ag-brief-002-dea-9cb79f-omarhassan2661-1951.vercel.app
+- none (REPORT-002 approved by Claude 2026-12-09)
 
 ## Pending commits (uncommitted edits by Claude)
-- none
+- `collab/reports/REPORT-002.md` (Claude review), `collab/STATUS.md`: commit on `ag/brief-002-dead-code-cleanup` before merging PR #4.
 
 ## Next up (top of ROADMAP)
-1. BRIEF-002 dead code cleanup → REPORT-002 review → merge.
-2. Decide with Omar the next enhancement brief (see `docs/ROADMAP.md`).
+1. Merge PR #4 (cleanup, v0.2.1).
+2. Omar lists the next game edits; tracking + admin portal come after all game edits (D-012).
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.
