@@ -2,30 +2,28 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Antigravity
-**Version live:** 0.1.0 at https://the-carter-file.vercel.app (`main` @ `e4acb0e`)
+**Updated:** 2026-12-09 · by Claude
+**Version live:** 0.1.2 at https://the-carter-file.vercel.app (`main` @ `62e20c7`). **Laptop folder is behind `main`** (missing PR #1, PR #2): Antigravity pulls before its next brief.
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-000 complete: private GitHub repo created and pushed; Vercel project `the-carter-file` live; pending doc edits and `REPORT-000` committed to `main`.
-- Claude checked BRIEF-000 steps 7–8: production loads the lobby, no console errors; `collab/`, `docs/`, AGENTS/CLAUDE/README, vercel.json all 404; `X-Robots-Tag: noindex`. Branch `claude/r01-r02-text-fixes` built a preview (READY).
+- BRIEF-000 closed: REPORT-000 **approved** by Claude. Repo private, production live, branch previews work, only the game is public.
+- Decided today: stay on Vercel Hobby for now (D-014); VOIS logo stays (D-015).
 
 ## Waiting on
-- **Claude:** review `REPORT-000`.
-- **Omar:** review and merge `claude/r01-r02-text-fixes` when happy.
+- **Antigravity:** BRIEF-001 (Shift to run). Prompt: `Execute collab/briefs/BRIEF-001-shift-to-run.md. Follow AGENTS.md.`
+- **Then Antigravity:** BRIEF-002 (dead code cleanup), only after BRIEF-001 is approved and merged.
 
 ## Needs review
-- **Claude:** `REPORT-000` (BRIEF-000 bootstrap repo and hosting).
-- **Omar:** branch `claude/r01-r02-text-fixes` (R-01 Room 3 quote empty everywhere, R-02 "evidence box"). 3 lines in `index.html`, JS syntax checked. Preview: https://the-carter-file-ro4fwkz9o-omarhassan2661-1951.vercel.app (verified: new text present, old text gone). Merge when happy. After merge, add CHANGELOG 0.1.1 and Antigravity pulls `main` into the folder (folder `index.html` was not edited: lock held by BRIEF-000).
-
-## Pending commits (uncommitted edits by Claude)
 - none
 
+## Pending commits (uncommitted edits by Claude)
+- `collab/reports/REPORT-000.md` (Claude review), `collab/DECISIONS.md` (D-014, D-015, D-016), `CLAUDE.md` (merge rule), D-017, D-018, BRIEF-001, BRIEF-002, `collab/MEMORY.md`, `docs/ROADMAP.md`, `collab/STATUS.md`. Commit at the start of the next brief.
+
 ## Next up (top of ROADMAP)
-1. Review `REPORT-000` (Claude).
-2. Merge `claude/r01-r02-text-fixes` (R-01, R-02) after checking its preview.
-3. Decide with Omar the first enhancement theme (see ROADMAP "Now").
+1. BRIEF-001 Shift to run → REPORT-001 review → merge.
+2. BRIEF-002 dead code cleanup → REPORT-002 review → merge.
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.
