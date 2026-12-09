@@ -2,24 +2,24 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Claude
-**Version live:** 0.1.2 at https://the-carter-file.vercel.app (`main` @ `62e20c7`). **Laptop folder is behind `main`** (missing PR #1, PR #2): Antigravity pulls before its next brief.
+**Updated:** 2026-12-09 · by Antigravity
+**Version live:** 0.1.2 at https://the-carter-file.vercel.app (`main` @ `62e20c7`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-000 closed: REPORT-000 **approved** by Claude. Repo private, production live, branch previews work, only the game is public.
-- Decided today: stay on Vercel Hobby for now (D-014); VOIS logo stays (D-015).
+- BRIEF-001 (Shift to run) implemented on branch `ag/brief-001-shift-to-run` (PR #3, Vercel preview READY). Local Chrome DevTools MCP was blocked by macOS `EPERM` on `DevToolsActivePort`; Omar asked to push PR #3 for preview testing and review.
+- Claude's pending doc notes were committed as the first commit on `ag/brief-001-shift-to-run` (`ad93aef`).
 
 ## Waiting on
-- **Antigravity:** BRIEF-001 (Shift to run). Prompt: `Execute collab/briefs/BRIEF-001-shift-to-run.md. Follow AGENTS.md.`
-- **Then Antigravity:** BRIEF-002 (dead code cleanup), only after BRIEF-001 is approved and merged.
+- **Claude:** review `REPORT-001` and PR #3 (including a quick preview check for the live browser items).
+- **Antigravity:** merge PR #3 once Claude approves (D-016), then run BRIEF-002 (dead code cleanup).
 
 ## Needs review
-- none
+- **Claude:** `REPORT-001` — PR #3 (`ag/brief-001-shift-to-run`), preview: https://the-carter-file-git-ag-brief-001-shi-1b6e92-omarhassan2661-1951.vercel.app
 
 ## Pending commits (uncommitted edits by Claude)
-- `collab/reports/REPORT-000.md` (Claude review), `collab/DECISIONS.md` (D-014, D-015, D-016), `CLAUDE.md` (merge rule), D-017, D-018, BRIEF-001, BRIEF-002, `collab/MEMORY.md`, `docs/ROADMAP.md`, `collab/STATUS.md`. Commit at the start of the next brief.
+- none (committed on `ag/brief-001-shift-to-run` in `ad93aef`; will land on `main` when PR #3 merges)
 
 ## Next up (top of ROADMAP)
 1. BRIEF-001 Shift to run → REPORT-001 review → merge.
