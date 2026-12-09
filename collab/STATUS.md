@@ -2,7 +2,7 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Antigravity
+**Updated:** 2026-12-09 · by Claude
 **Version live:** 0.1.2 at https://the-carter-file.vercel.app (`main` @ `62e20c7`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
@@ -12,14 +12,13 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - Claude's pending doc notes were committed as the first commit on `ag/brief-001-shift-to-run` (`ad93aef`).
 
 ## Waiting on
-- **Claude:** review `REPORT-001` and PR #3 (including a quick preview check for the live browser items).
-- **Antigravity:** merge PR #3 once Claude approves (D-016), then run BRIEF-002 (dead code cleanup).
+- **Antigravity:** commit Claude's review + notes on `ag/brief-001-shift-to-run`, merge PR #3, then BRIEF-002 (dead code cleanup).
 
 ## Needs review
-- **Claude:** `REPORT-001` — PR #3 (`ag/brief-001-shift-to-run`), preview: https://the-carter-file-git-ag-brief-001-shi-1b6e92-omarhassan2661-1951.vercel.app
+- none (REPORT-001 approved by Claude 2026-12-09)
 
 ## Pending commits (uncommitted edits by Claude)
-- none (committed on `ag/brief-001-shift-to-run` in `ad93aef`; will land on `main` when PR #3 merges)
+- `collab/reports/REPORT-001.md` (Claude review), `collab/MEMORY.md` (testing gotchas), `collab/STATUS.md`: commit on `ag/brief-001-shift-to-run` before merging PR #3.
 
 ## Next up (top of ROADMAP)
 1. BRIEF-001 Shift to run → REPORT-001 review → merge.

@@ -38,6 +38,8 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - `WHERE`, `dynamicHint`, `hintHTML` (returns ""), `gainHint`/`S.hints`, `r.lock`/`S.code` combination lock, clue mode `sum`, `offsite` rooms, `ROOMS[i].hint` (hints actually come from `HINT1`), `tallPlant`, `dchair`, `lamp`, `pendant`, `roomAt`.
 
 ## Gotchas
+- Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
+- On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.
 - Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
 - Merging (D-016): agents merge their own PRs (never push straight to `main`); Claude merges via `gh api -X PUT repos/OmarIbrahimHassan/the-carter-file/pulls/N/merge`. Each merge gets a CHANGELOG entry.
 - Claude's small edits (D-008): made in the folder (uncommitted) **and** pushed as a `claude/<slug>` branch from Claude's cloud clone. After Omar merges, Antigravity discards those identical local copies (`git checkout -- <files>`) before `git pull`, or the pull refuses.

@@ -49,5 +49,11 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** · 2026-12-09 · Claude. Antigravity merges PR #3.
+Code read: change is tight (constants, run blend in `animHero`, substepped collision, key guards). Walking behaviour is unchanged (1 substep at walk speed). Live checks on the preview, in Omar's Chrome with simulated key presses:
+1. Speed: walk 3.66 u/s, Shift+W 6.40 u/s (×1.75). Releasing Shift mid-run drops back to 3.73. Shift alone: 0 movement.
+2. Animation: clear run pose (wider stride, bent elbows, lean); FOV eases 52 → 56 walking → 58 running; camera smooth.
+3. Collision: running into the lobby screen for 2.5 s stops at z = −6.44 and stays there; no pass-through. Backing into the central lobby object also stops.
+4. Stuck keys: holding S then window blur → movement stops (0 drift).
+5. Console: no game errors. The only errors come from Vercel's preview toolbar (`vercel.live/feedback.js`) reacting to synthetic key events; it isn't on production.
+6. Not tested live: Edge, phone-size joystick, running inside the 5 rooms. Accepted by reading: joystick path keeps `WALK`, and rooms use the same `ok()` with blocks ≥ 1.3 m vs a 0.1 m substep.
