@@ -180,7 +180,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px 
 <div id="fade"><div id="fadeT"></div></div><div id="pops"></div>
 <div id="nb"><header id="nbh"><span id="nbt">Notebook</span><span id="nbm">–</span></header><div class="in"><div id="nbr"><div class="q" id="nbq"></div></div><ul id="nbl"></ul><div id="nbf"></div><div id="nbt2"></div><div id="nbe"></div></div></div>
 <div id="prompt"></div>
-<div id="help">WASD to walk · drag to look around · scroll to zoom · E or click to interact</div>
+<div id="help">WASD to walk · Shift to run · drag to look around · scroll to zoom · E or click to interact</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="act" aria-label="Interact">Interact</button>
 <button id="phoneBtn" class="glass" aria-label="Your work phone">📱 Phone <span id="pbadge"></span></button>
@@ -627,12 +627,12 @@ function armF(sd){const sh=jnt(spine,sd*.26,.5,0);cap(sh,.056,.2,SHIRT,0,-.15,0)
 const AL=armF(-1),AR=armF(1);
 function legF(sd){const hip=jnt(pelvis,sd*.1,-.04,0);cap(hip,.08,.3,TROU,0,-.21,0);const kn=jnt(hip,0,-.44,0);cap(kn,.064,.3,TROU,0,-.2,0);const ft=jnt(kn,0,-.42,0);const sh=new THREE.Mesh(new THREE.BoxGeometry(.1,.07,.26),SHOE);sh.position.set(0,-.012,.05);sh.castShadow=true;ft.add(sh);return {hip,kn,ft}}
 const LL=legF(-1),LR=legF(1);
-let lastStep=1;function animHero(spd,dt){const amp=Math.min(1,spd/3.8);walkPh+=dt*spd*2.3;const s=Math.sin(walkPh),c=Math.cos(walkPh);const ps=s>=0?1:-1;if(ps!==lastStep&&amp>.3)SFX.step();lastStep=ps;
- LL.hip.rotation.x=-s*.5*amp;LR.hip.rotation.x=s*.5*amp;LL.kn.rotation.x=.04+Math.max(0,c)*.85*amp;LR.kn.rotation.x=.04+Math.max(0,-c)*.85*amp;
+let lastStep=1;function animHero(spd,dt){const amp=Math.min(1,spd/WALK),run=Math.max(0,Math.min(1,(spd-WALK)/(RUN-WALK)));walkPh+=dt*spd*(2.3+.25*run);const s=Math.sin(walkPh),c=Math.cos(walkPh);const ps=s>=0?1:-1;if(ps!==lastStep&&amp>.3)SFX.step();lastStep=ps;
+ LL.hip.rotation.x=-s*(.5+.28*run)*amp;LR.hip.rotation.x=s*(.5+.28*run)*amp;LL.kn.rotation.x=.04+Math.max(0,c)*(.85+.35*run)*amp;LR.kn.rotation.x=.04+Math.max(0,-c)*(.85+.35*run)*amp;
  LL.ft.rotation.x=-LL.kn.rotation.x*.35;LR.ft.rotation.x=-LR.kn.rotation.x*.35;
- AL.sh.rotation.x=s*.42*amp;AR.sh.rotation.x=-s*.42*amp;AL.el.rotation.x=-.18-.3*amp;AR.el.rotation.x=-.18-.3*amp;
- pelvis.position.y=.98-Math.abs(s)*.03*amp;pelvis.rotation.y=-s*.07*amp;spine.rotation.y=s*.11*amp;spine.rotation.x=.04*amp;
- const br=Math.sin(t*1.7)*(1-amp);spine.scale.y=1+br*.006;headJ.rotation.y=Math.sin(t*.4)*.12*(1-amp);headJ.rotation.x=-.03*amp}
+ AL.sh.rotation.x=s*(.42+.36*run)*amp;AR.sh.rotation.x=-s*(.42+.36*run)*amp;AL.el.rotation.x=-.18-.3*amp-.65*run;AR.el.rotation.x=-.18-.3*amp-.65*run;
+ pelvis.position.y=.98-Math.abs(s)*(.03+.035*run)*amp;pelvis.rotation.y=-s*(.07+.04*run)*amp;spine.rotation.y=s*(.11+.05*run)*amp;spine.rotation.x=(.04+.14*run)*amp;
+ const br=Math.sin(t*1.7)*(1-amp);spine.scale.y=1+br*.006;headJ.rotation.y=Math.sin(t*.4)*.12*(1-amp);headJ.rotation.x=-(.03+.11*run)*amp}
 hero.position.set(0,0,1.4);let yaw=Math.PI;hero.rotation.y=yaw;
 
 /* ---------- COLLEAGUES ---------- */
@@ -666,8 +666,8 @@ const LOBBYBLOCKS=[[-3.3,3.3,-8,VOISZ+.85]];const LOBBYCIRC=[[0,TZ,2.5],[spx,spz
 const ok=(x,z)=>AREAS.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)&&(S.inside>=0||x>=14||(x>10&&z>2.4&&z<7.6)||(Math.hypot(x,z-LZ)<LBR-.75&&!LOBBYCIRC.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+.3)))&&!blocks.concat(LOBBYBLOCKS).some(([a,b,c,d])=>x>a-.3&&x<b+.3&&z>c-.3&&z<d+.3);
 function unlock(n){S.unlocked=Math.max(S.unlocked,n);AREAS=areas();doors.forEach((d,i)=>{if(i<S.unlocked){d.lamp.material.color.set(0x33dd77);d.lamp.material.emissive.set(0x33dd77)}})}
 
-const keys={};addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(S.ov){if(k==="escape")closeOv();return}keys[k]=1;if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
-addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
+const keys={},clearKeys=()=>{for(const k in keys)keys[k]=0};addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(S.ov){if(k==="escape")closeOv();return}if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))return;keys[k]=1;keys.shift=e.shiftKey?1:0;if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=0;keys.shift=e.shiftKey?1:0});addEventListener("blur",clearKeys);
 let joy={x:0,y:0};const J=$("#joy"),K=$("#knob");
 const jm=e=>{const t=e.touches[0],r=J.getBoundingClientRect();let dx=t.clientX-r.left-60,dy=t.clientY-r.top-60;const l=Math.hypot(dx,dy);if(l>45){dx*=45/l;dy*=45/l}joy={x:dx/45,y:dy/45};K.style.transform=`translate(${dx}px,${dy}px)`};
 J.addEventListener("touchstart",e=>{e.preventDefault();jm(e)},{passive:false});J.addEventListener("touchmove",e=>{e.preventDefault();jm(e)},{passive:false});J.addEventListener("touchend",()=>{joy={x:0,y:0};K.style.transform=""});
@@ -694,6 +694,7 @@ function interact(){if(!near||S.trans)return;const it=near;
  else if(it.type==="enter")enterRoom(it.room);else if(it.type==="exit")exitRoom(it.room);else if(it.type==="box")openOv({k:"box",room:it.room});else if(it.type==="screen")openOv({k:"screen"});else openOv({k:"desk"})}
 
 /* ---------- LOOP ---------- */
+const WALK=3.8,RUN=6.5;
 const clock=new THREE.Clock();let t=0;const camPos=new THREE.Vector3(0,2.7,9.8),tmp=new THREE.Vector3(),vel=new THREE.Vector3(),lookT=new THREE.Vector3(0,1.2,6.5);let camYaw=0,walkPh=0;
 camera.position.copy(camPos);
 function roomAt(x,z){return ROOMS.findIndex(r=>Math.abs(x-r.cx)<6&&(r.side<0?z<2&&z>-8:z>8&&z<18))}
@@ -701,12 +702,13 @@ let lastGlow=[],floaters=[],snap=0;
 function riseItem(i){const it=inter.find(t=>t.type==="box"&&t.room===i)||{x:hero.position.x,z:hero.position.z};const cols=[0xfffaf0,0x1d3357,0x111827,0x111827,0xffe98a];
  const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.34,.02),new THREE.MeshStandardMaterial({color:cols[i],emissive:0xffd166,emissiveIntensity:.35}));m.position.set(it.x,1.1,it.z);scene.add(m);floaters.push({m,t:0,y0:1.1})}
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);t+=dt;
- let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,fz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;
+ const ksx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kfz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+ let sx=ksx+joy.x,fz=kfz-joy.y;
  if(S.ov||S.trans){sx=fz=0}const il=Math.hypot(sx,fz);if(il>1){sx/=il;fz/=il}
  const fx=-Math.sin(camYaw),fzz=-Math.cos(camYaw),rx=Math.cos(camYaw),rz=-Math.sin(camYaw);
- const tvx=(fx*fz+rx*sx)*3.8,tvz=(fzz*fz+rz*sx)*3.8,ka=1-Math.exp(-(il>.05?8:12)*dt);vel.x+=(tvx-vel.x)*ka;vel.z+=(tvz-vel.z)*ka;
+ const mv=keys.shift&&(ksx||kfz)?RUN:WALK,tvx=(fx*fz+rx*sx)*mv,tvz=(fzz*fz+rz*sx)*mv,ka=1-Math.exp(-(il>.05?8:12)*dt);vel.x+=(tvx-vel.x)*ka;vel.z+=(tvz-vel.z)*ka;
  const spd=Math.hypot(vel.x,vel.z);
- if(spd>.01){const free=!ok(hero.position.x,hero.position.z),nx=hero.position.x+vel.x*dt,nz=hero.position.z+vel.z*dt;if(free||ok(nx,hero.position.z))hero.position.x=nx;else vel.x*=.2;if(free||ok(hero.position.x,nz))hero.position.z=nz;else vel.z*=.2}
+ if(spd>.01){const steps=Math.max(1,Math.ceil(spd*dt/.1)),sdt=dt/steps;for(let st=0;st<steps;st++){const free=!ok(hero.position.x,hero.position.z),nx=hero.position.x+vel.x*sdt,nz=hero.position.z+vel.z*sdt;if(free||ok(nx,hero.position.z))hero.position.x=nx;else vel.x*=.2;if(free||ok(hero.position.x,nz))hero.position.z=nz;else vel.z*=.2}}
  if(spd>.3){const ty=Math.atan2(vel.x,vel.z);let d=ty-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*(1-Math.exp(-12*dt));hero.rotation.y=yaw}
  animHero(spd,dt);
  if(snap){camYaw=camYawT;camPitch=camPitchT}
@@ -716,7 +718,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  const cdT=hit?Math.max(.45,hit.distance-.3):camDist;if(snap)colD=cdT;colD+=(cdT-colD)*(1-Math.exp(-(cdT<colD?30:4)*dt));
  const want=pivot.clone().addScaledVector(off,colD);want.y=Math.min(want.y,hero.position.x<10.5?4.9:2.75);
  if(snap){camPos.copy(want);lookT.copy(pivot);snap=0}else{camPos.lerp(want,1-Math.exp(-22*dt));lookT.lerp(pivot,1-Math.exp(-22*dt))}
- camera.position.copy(camPos);camera.lookAt(lookT);const tf=52+Math.min(1,spd/3.8)*5;if(Math.abs(camera.fov-tf)>.01){camera.fov+=(tf-camera.fov)*(1-Math.exp(-3*dt));camera.updateProjectionMatrix()}
+ camera.position.copy(camPos);camera.lookAt(lookT);const tf=52+Math.min(1,spd/WALK)*5+Math.max(0,Math.min(1,(spd-WALK)/(RUN-WALK)))*2.5;if(Math.abs(camera.fov-tf)>.01){camera.fov+=(tf-camera.fov)*(1-Math.exp(-3*dt));camera.updateProjectionMatrix()}
  hero.visible=camPos.distanceTo(head)>.55;
  floaters.forEach(f=>{f.t+=dt;f.m.position.y=f.y0+Math.min(1.2,f.t*.9);f.m.rotation.y+=dt*2.5;if(f.t>4.5){scene.remove(f.m)}});floaters=floaters.filter(f=>f.t<=4.5);
  if(S.inside<0&&!S.trans)ROOMS.forEach((r,i)=>{if(i<S.unlocked){const [ex,ez]=r.L(0,-.45);if(Math.hypot(hero.position.x-ex,hero.position.z-ez)<.5)enterRoom(i)}});
@@ -798,7 +800,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#ovb button"))SFX.cli
 
 /* ================= OVERLAYS ================= */
 const ov=$("#ov"),ovb=$("#ovb");
-function openOv(o){S.ov=o;ov.classList.add("on");renderOv()}
+function openOv(o){clearKeys();S.ov=o;ov.classList.add("on");renderOv()}
 function flush(){S.pend.forEach(([n,w],k)=>setTimeout(()=>n==="hint"?gainHint():award(n,w),150+k*500));S.pend=[]}
 function closeOv(){if(S.ov&&S.ov.k==="closed")return;stopSpeech();const was=S.ov;S.ov=null;ov.classList.remove("on");hud();flush();
  if(was&&was.k==="reveal")setTimeout(()=>exitRoom(was.room),400);
