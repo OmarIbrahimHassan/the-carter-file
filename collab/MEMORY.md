@@ -16,7 +16,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Vercel only deploys a branch on a push after the project exists: to get a preview for an older branch, push a new commit (Claude's classifier blocks force-push; use an empty commit).
 
 ## Tech
-- One file, `index.html` (~930 lines, ~168 KB, many long lines). No build step.
+- One file, `index.html` (~963 lines, ~170 KB, many long lines). No build step.
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
 - Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
 - Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
@@ -24,6 +24,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Mute state is the only thing saved (`localStorage` key `cc-mute`). Progress is lost on refresh.
 - World coordinates: lobby is a circle (radius `LBR`=11.6, centre z `LZ`=4); corridor runs x 14→66 between z 2 and 8; rooms alternate sides (`side:-1` north, `+1` south) at `cx` 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 - Collision: `ok(x,z)` checks walkable `AREAS` and `blocks` rectangles. New furniture in rooms needs `r.block(...)`.
+- Camera: orbit (`camYawT`/`camPitchT`/`camDistT`) with wall ray `camRay`. Follow camera eases behind hero (`yaw+π`) while moving forward (`CAM_FOLLOW=2.4`, paused `CAM_PAUSE=2s` after drag or ←/→ `CAM_TURN=1.8` turn); `C` recenters (`CAM_RECENTER=8`, pitch `0.3`); standing still by a non-door interactable for `0.4s` nudges ≤30° (`NUDGE_MAX`) toward it.
 - Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`). `vis(it)` decides what can be used where.
 - Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat`.
 - Game state is the single object `S`.

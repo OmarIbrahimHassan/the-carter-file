@@ -1,6 +1,6 @@
 # CODE_MAP — where things live in `index.html`
 
-_Line numbers are as of 2026-12-09 (930 lines) and will drift. Search for the **anchor** first, then read only that range. Update this file when code moves._
+_Line numbers are as of 2026-12-09 (963 lines) and will drift. Search for the **anchor** first, then read only that range. Update this file when code moves._
 
 ## Head and HUD
 | Lines | Anchor | What |
@@ -50,15 +50,15 @@ _Line numbers are as of 2026-12-09 (930 lines) and will drift. Search for the **
 ## Input, loop, sound
 | Lines | Anchor | What |
 |---|---|---|
-| 645–677 | `/* ---------- MOVEMENT` | Walkable areas, collision `ok()`, unlock, keyboard/joystick/pointer, `findNear`, `label`, `interact` |
-| 679–715 | `/* ---------- LOOP` | Main loop: `WALK`/`RUN` movement, substepped collision, camera with wall collision, glow, guide target |
-| 717–781 | `/* ================= SOUND` | `SFX`: effects, procedural music `THEMES`, mute, hint button, drama, phone and sound buttons |
+| 645–677 | `/* ---------- MOVEMENT` | Walkable areas, collision `ok()`, unlock, keyboard (`C` recenter)/joystick/pointer drag, `findNear`, `label`, `interact` |
+| 679–747 | `/* ---------- LOOP` | Main loop: `WALK`/`RUN` & `CAM_*`/`NUDGE_*` constants, substepped collision, follow camera, ←/→ turn, C recenter, look-at nudge, camera wall collision, glow, guide target |
+| 749–813 | `/* ================= SOUND` | `SFX`: effects, procedural music `THEMES`, mute, hint button, drama, phone and sound buttons |
 
 ## Overlays and ending
 | Lines | Anchor | What |
 |---|---|---|
-| 783–802 | `/* ================= OVERLAYS` | `openOv`, `closeOv`, `fadeTo`, `enterRoom`, `exitRoom`, `solve`, `bad`, `cardHTML`, `bindCommon` |
-| 804–888 | `function renderOv` | Switch on `o.k`: `reveal`, `screen`, `termlocked`, `reset`, `clue` (all modes), `board`, `box`, `portal` (+ `CHECKS0`), `video`, `desk`, `closed` |
-| 890–907 | `function report` | Speak Up desk: timeline, findings, quiz |
-| 909–923 | `function summaryHTML`, `closedOv` | Per-room table, Case Closed screen, How to report (empty) |
-| 925–926 | `drawScreen();hud()` | Boot |
+| 815–834 | `/* ================= OVERLAYS` | `openOv`, `closeOv`, `fadeTo`, `enterRoom`, `exitRoom`, `solve`, `bad`, `cardHTML`, `bindCommon` |
+| 836–920 | `function renderOv` | Switch on `o.k`: `reveal`, `screen`, `termlocked`, `reset`, `clue` (all modes), `board`, `box`, `portal` (+ `CHECKS0`), `video`, `desk`, `closed` |
+| 922–939 | `function report` | Speak Up desk: timeline, findings, quiz |
+| 941–955 | `function summaryHTML`, `closedOv` | Per-room table, Case Closed screen, How to report (empty) |
+| 957–958 | `drawScreen();hud()` | Boot |
