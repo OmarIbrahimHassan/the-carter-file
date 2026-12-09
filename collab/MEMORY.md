@@ -8,6 +8,12 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Hosting: Vercel (static, from GitHub `main`; branches get preview URLs). Database: none. Supabase only if a feature needs saved data (see D-005).
 - Language: English UI. Players: everyday staff, not compliance experts. Plain words.
 
+## Access (checked 2026-12-09)
+- **Laptop folder:** Claude reaches it through the desktop-app bridge (`device_bash`, mounted at `~/mnt/the-carter-file`); read + edit OK, no delete, so no commits from there. Antigravity works in the folder directly.
+- **GitHub:** private repo https://github.com/OmarIbrahimHassan/the-carter-file (owner account `OmarIbrahimHassan`, default branch `main`). Antigravity uses `gh` on the laptop with Omar's login. Claude attaches the repo in its cloud workspace each session (fresh shallow clone, push access to branches) and reads diffs there; GitHub deployment/status APIs are blocked for Claude, so Vercel state comes from the Vercel connector.
+- **Vercel:** Hobby account `omarhassan2661-1951`, project `the-carter-file`, Git integration (no `.vercel/` folder). Created 2026-12-09 by Claude through Omar's Chrome (Claude in Chrome; Omar's Vercel login lives there, not in the built-in browser). Production: https://the-carter-file.vercel.app (deploys `main`). Every pushed branch gets a preview (`the-carter-file-<hash>-omarhassan2661-1951.vercel.app`); previews may ask for a Vercel login. Claude reads deployments with the Vercel connector (`open_deployments`, projectId `the-carter-file`, filter by `branch`); it cannot create projects or change settings, so dashboard changes go through Omar's Chrome.
+- Vercel only deploys a branch on a push after the project exists: to get a preview for an older branch, push a new commit (Claude's classifier blocks force-push; use an empty commit).
+
 ## Tech
 - One file, `index.html` (~946 lines, ~170 KB, many long lines). No build step.
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
@@ -30,6 +36,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - `WHERE`, `dynamicHint`, `hintHTML` (returns ""), `gainHint`/`S.hints`, `r.lock`/`S.code` combination lock, clue mode `sum`, `offsite` rooms, `ROOMS[i].hint` (hints actually come from `HINT1`), `tallPlant`, `dchair`, `lamp`, `pendant`, `roomAt`.
 
 ## Gotchas
-- Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading and leaves commits to Antigravity unless delete permission was granted.
+- Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
+- Claude's small edits (D-008): made in the folder (uncommitted) **and** pushed as a `claude/<slug>` branch from Claude's cloud clone. After Omar merges, Antigravity discards those identical local copies (`git checkout -- <files>`) before `git pull`, or the pull refuses.
 - Line numbers in `docs/CODE_MAP.md` drift after edits. Search for the anchor names listed there first.
 - Comments in the room builders still use old names ("Procurement team room", "Finance payments desk"); the player-facing names are in `ROOMS[i].place`.

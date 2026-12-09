@@ -54,3 +54,40 @@ Consequences: An upgrade means moving to ES modules; that needs its own decision
 Context: Rule texts, "why it matters" texts and the quiz were written for the prototype, not by R&C.
 Decision: Any new or changed compliance wording is listed in `docs/ROADMAP.md` under "Needs R&C review".
 Consequences: The game can ship to a test group with draft wording, but not to all staff.
+
+## D-008 · Claude may push `claude/*` branches for its small edits
+2026-12-09 · accepted · Omar (proposed by Claude)
+Context: Claude's laptop shell can't delete files, so it can't commit in the folder; today its small edits wait under "Pending commits" for Antigravity. Claude's cloud workspace has push access to the repo's branches.
+Decision (proposed): For small edits, Claude also pushes a `claude/<slug>` branch from its cloud clone, so Vercel builds a preview Omar can check. Never `main`. Omar merges.
+Consequences: Two copies of the same edit (folder + branch) until merged; Antigravity pulls `main` after Omar merges. Needs Omar's yes before use.
+
+## D-009 · Production URL stays open
+2026-12-09 · accepted · Omar
+Context: Vercel production URLs are public to anyone with the link.
+Decision: No password protection. Anyone with the link can play.
+Consequences: Keep everything fictional (no real names, logos, channels). `noindex` header in vercel.json stays so search engines skip it. Any tracking endpoint must expect anonymous and fake submissions.
+
+## D-010 · R&C wants completion tracking
+2026-12-09 · accepted · Omar
+Context: Answers "Decisions needed" in ROADMAP. Supersedes nothing; triggers D-005.
+Decision: Build completion tracking (R-18). Route not chosen yet: Supabase table, or the company LMS via SCORM (R-19) if R&C has one.
+Consequences: Before any brief: R&C confirms how staff will open the game and what data may be stored (name/ID, score, date, per-topic results). If Supabase: one design brief for tables + row-level security first, keys in Vercel env vars, insert-only for players.
+
+## D-011 · Tracking goes to Supabase; what we store
+2026-12-09 · accepted · Omar (answers from R&C)
+Context: Follows D-010. Staff open the game through a plain link (no LMS), so SCORM/R-19 is not the route.
+Decision: Completion tracking uses Supabase (D-005 applies). Stored per run: player's name and/or employee ID, score, date, results per topic (the five risk areas).
+Consequences: Still open before the design brief: name, ID or both; is entry required to play; who reads the data and how (Supabase dashboard, CSV export, simple R&C page); how long it is kept. The link is open (D-009), so entries are self-declared and can be faked; players get insert-only access, reading is for R&C only.
+
+## D-012 · Tracking details and order of work
+2026-12-09 · accepted · Omar
+Context: Open points from D-011.
+Decision: Store both employee ID and name. Entry is required before play (no skip). R&C reads results in an admin-portal dashboard. Order: finish all game edits first, then tracking + admin portal. Retention: decide later, but before the game goes to all staff.
+Consequences: The start screen gains a required ID + name form (part of the tracking brief, not before). The admin portal needs its own sign-in for R&C; it must not be reachable through the open game link without that sign-in. IDs are self-declared (open link, D-009).
+
+## D-013 · Keep tracking data 12 months
+2026-12-09 · accepted · Omar
+Context: Retention was left open in D-012.
+Decision: Tracking records are kept 12 months from the run date, then deleted.
+Consequences: The tracking design brief must include the automatic deletion (e.g. a scheduled Supabase job) and say so on the start-screen form.
+

@@ -44,6 +44,7 @@ When I say "review REPORT-NNN": read the report, then the diff (`git --no-option
 - Check the lock in STATUS before touching `index.html`; set it to `claude · <what> · <date>`; free it when done.
 - Edit with exact string replacement or a short read-modify-write script. Never retype the file or rebuild it from a truncated read.
 - Read-only git: `git --no-optional-locks …`. Committing from your shell needs delete permission for the folder. If you don't have it, list the edit under "Pending commits" in STATUS for Antigravity to commit.
+- Also push each small edit as a `claude/<slug>` branch from your cloud clone of the repo, so Vercel builds a preview. Give me the preview link; I merge. Never push to `main` (D-008).
 - Never push to `main` and never commit secrets. Supabase and Vercel keys go in Vercel environment variables.
 
 ## Game rules you protect
