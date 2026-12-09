@@ -87,7 +87,6 @@ h3{font-size:19px;margin:0 0 .4em}
 .code{font-family:"Special Elite",monospace;color:var(--red);flex:none}
 .msg{min-height:24px;margin-top:10px;font-weight:500}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.hint{background:#fff4d6;color:var(--manink);padding:10px 14px;border-radius:8px;margin-top:10px}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
 .ev{background:var(--manila);color:var(--manink);border:1.5px solid var(--manink);border-radius:8px;padding:16px}
 .ev .t{font-family:"Special Elite",monospace;font-size:19px;line-height:1.2;margin:4px 0 8px}
@@ -204,7 +203,6 @@ const ROOMS=[
   frame:{obj:"Selection report on the shelf",src:"Published to all staff on the intranet (printed copy)",mode:"pages",pages:[`SUPPLIER SELECTION REPORT<br>March · Facilities services`,`SCORES<br>Carter Solutions · 92<br>CleanCo Facilities · 78<br>Delta Services · 71`,`DECLARATIONS<br>"All selection team members, including D. Carter, <span class="found">confirmed they have no conflicts of interest.</span>"`],key:"David confirmed he had no conflict of interest."}},
  deduce:[[["mon"],"The supplier's owner is Sara Carter."],[["mon","tray"],"Same surname as David, who recommended them."],[["pin"],"David has a sister called Sara."],[["pin","frame"],"He said he had no conflict of interest. That isn't true."]],
  opts:[{c:"417",t:"Nothing is wrong. The supplier is qualified."},{c:"238",t:"David should have disclosed the relationship and stepped back from the decision.",ok:1},{c:"561",t:"David should have asked Sara for a better price."}],
- hint:"Look for a personal connection between the employee recommending the supplier and the person listed in its profile.",
  card:"UNDECLARED FAMILY RELATIONSHIP",finding:"Personal relationships that could influence a decision must be disclosed before taking part in it.",
  lead:"Inside the evidence box: a copy of Sara's invitation. \"Dinner on 14 March, and a little thank-you gift. — Sara\"."},
 {door:2,date:"14 March",place:"Reception & staff lounge",topic:"Gifts & Hospitality",side:1,cx:29,boxName:"Evidence box",
@@ -217,7 +215,6 @@ const ROOMS=[
   reg:{obj:"Staff info screen",src:"Intranet: gifts &amp; hospitality declared this month (visible to all staff)",body:`Gifts &amp; hospitality declared · March<br>Finance · client lunch · approved<br>HR · conference pass · approved<br><span class="found">No entry from D. Carter.</span>`,key:"David never declared or asked approval for the dinner or the gift."}},
  deduce:[[["inv"],"The supplier invited David to dinner, with a gift."],[["bill"],"The gift alone is worth EGP 6,500."],[["cal"],"The decision was due two days after the dinner."],[["reg"],"Nothing was declared."]],
  opts:[{c:"352",t:"Accept. It's a family dinner."},{c:"609",t:"Accept now and declare it after the decision."},{c:"184",t:"Don't accept until it has been assessed, approved and recorded.",ok:1}],
- hint:"Compare the value and timing of the invitation with the active business decision.",
  card:"HOSPITALITY LINKED TO A BUSINESS DECISION",finding:"Gifts and hospitality must be reasonable, transparent, business-related and approved or declared.",
  lead:"Inside the evidence box: the supplier portal access record. \"Carter Solutions · FAST-TRACK REQUESTED\"."},
 {door:3,date:"18 March",place:"Supplier onboarding office",topic:"Supplier Due Diligence",side:-1,cx:38,portal:1,
@@ -229,7 +226,6 @@ const ROOMS=[
   qp:{obj:"Printer tray",src:"Quotation attached to the onboarding request, printed for the team",mode:"tap",prompt:"Tap the line in the quote that's a problem.",head:"QUOTATION · Carter Solutions",segs:[["Price: EGP 2.4M per year, lump sum",0],["Services included: <span class=\"emptyf\">EMPTY</span>",1],["Payment terms: 30 days",0],["Valid until 30 April",0]],key:"The quote's \"Services included\" field is empty: it doesn't say what we'd be paying EGP 2.4M for.",why:"Without a list of services, nobody can check what was delivered or whether the price is fair. An empty or vague scope makes it easy to bill for work that never happens."},
   talk:{obj:"Reply to David (on your phone)",src:"Your work phone",mode:"chat",key:"David wants the checks skipped because he \"knows them well\"."}},
  deduce:[[["wb"],"David set a 2-week target, far faster than normal."],[["qp"],"The quote leaves the services empty: no one knows what the EGP 2.4M pays for."],[["vm"],"David wants it approved today, without the paperwork."],[["talk"],"He wants checks skipped because he \"knows them well\"."]],
- hint:"Check whether the supplier details are complete and consistent before deciding whether approval is safe.",
  card:"INCOMPLETE DUE DILIGENCE",finding:"Onboarding must pause until checks are complete and red flags are resolved.",
  lead:"On screen: \"Supplier work permit pending. An intermediary has contacted David.\""},
 {door:4,date:"25 March",place:"Team office",topic:"Facilitation Payment",side:1,cx:47,boxName:"Evidence box",
@@ -243,7 +239,6 @@ const ROOMS=[
   talk:{obj:"Reply to David (on your phone)",src:"Your work phone",mode:"chat",key:"David admits the cash is to speed up the permit, outside the official fee."}},
  deduce:[[["fee","req"],"Official fee EGP 1,200. David wants you to hand over EGP 3,000 in cash."],[["rec"],"The extra charge is handwritten, with no stamp."],[["vn"],"He wants it \"to speed things up\"."],[["talk"],"David admits the cash is to speed up the permit."]],
  opts:[{c:"702",t:"Deliver it. It's a small amount."},{c:"315",t:"Deliver it, but ask the intermediary for a receipt."},{c:"946",t:"Refuse to deliver it, keep the evidence and report the request.",ok:1}],
- hint:"Compare the requested amount with the official fee. Is the extra payment formally documented?",
  card:"UNOFFICIAL PAYMENT REQUEST",finding:"A small unofficial payment to speed up a routine process is still improper and must be refused and reported.",
  lead:"Inside the evidence box: a calendar invitation Sara sent David. \"2 April, 3pm. Quick intro call: you, me and Omar from NileServ.\""},
 {door:5,date:"2 April",place:"The meeting room",topic:"Competition Law",side:-1,cx:56,video:1,boxName:"Evidence box",
@@ -256,7 +251,6 @@ const ROOMS=[
   notes:{obj:"Meeting notes",src:"Notes David shared with the department",body:`Call · Sara + Omar (NileServ):<br><span class="found">NileServ +8% in Q3?<br>Delta = theirs<br>Sara to pass updates</span>`,key:"David wrote down NileServ's price rise, that Delta belongs to them, and that Sara will pass updates, as if it were settled.",why:"Writing it down and sharing it shows David went along with the conversation instead of shutting it down. That puts him, and the company, at risk."}},
  deduce:[[["invite"],"Sara, who also supplies NileServ, set David up on a call with a competitor."],[["tv"],"On the call, NileServ shared its future prices and Sara suggested splitting customers."]],
  opts:[{c:"128",t:"Keep listening. It's just market talk."},{c:"530",t:"Agree, but keep it off the record."},{c:"871",t:"Stop the discussion, leave or end the call, clearly distance the company and report it.",ok:1}],
- hint:"Listen for future pricing, customers, territories or an agreement not to compete.",
  card:"COMPETITIVELY SENSITIVE DISCUSSION",finding:"Never exchange competitively sensitive information or coordinate commercial decisions with competitors.",
  lead:"\"You've seen enough. Take what you found back to the lobby and report it at the Speak Up desk.\""}];
 const ITEMS=[{"title": "Invitation card", "html": "<div class=\"itm inv\"><div class=\"s\">You’re invited</div><div class=\"b\">Dinner · 14 March</div><div>…and a little thank-you gift.</div><div class=\"sig\">— Sara</div></div>"}, {"title": "Portal access card", "html": "<div class=\"itm badge\"><div class=\"t\">SUPPLIER PORTAL ACCESS</div><div class=\"b\">Carter Solutions</div><div class=\"red\">FAST-TRACK REQUESTED</div></div>"}, {"title": "Portal alert", "html": "<div class=\"itm phone\"><div class=\"t\">Supplier portal · alert</div><div class=\"b\">Work permit pending</div><div>An intermediary, “M.”, has contacted David.</div></div>"}, {"title": "Calendar invitation", "html": "<div class=\"itm phone\"><div class=\"t\">Reminder</div><div class=\"b\">2 April · 3:00 pm</div><div>From Sara: intro call with Omar (NileServ)</div></div>"}, {"title": "A final note", "html": "<div class=\"itm note\"><div class=\"b\">You’ve seen enough.</div><div>Take what you found back to the lobby and report it at the Speak Up desk.</div></div>"}];
@@ -275,10 +269,6 @@ const DLG={2:[{d:"Can you help me push the Carter Solutions onboarding through t
 const MAXPTS=ROOMS.reduce((a,r)=>a+Object.keys(r.clues).length*3+5+10+5+(r.links||[]).length*5,0)+10+10+10*5,PASS=Math.round(MAXPTS*.6);
 const allFound=i=>Object.keys(ROOMS[i].clues).every(id=>S.opened[i].has(id))&&(!ROOMS[i].video||S.markOk)&&(ROOMS[i].links||[]).every(l=>S.linked.has(i+":"+l[0]));
 const nFound=i=>Object.keys(ROOMS[i].clues).filter(id=>S.opened[i].has(id)).length;
-function dynamicHint(i){const r=ROOMS[i],op=S.opened[i];
- if(r.video&&!S.markOk)return "Replay the call on the TV and tap the moment it crosses the line. "+r.hint;
- if(r.portal&&S.flags.size<3)return "Open the portal again and compare the Profile, Checklist and Quotation tabs. What is missing or inconsistent?";
- return r.hint}
 const PORTAL={profile:[["Registration","No. 48211 · registered in Cairo",0],["Country","Egypt",0],["Ownership","Not provided",1],["Bank location","Account held in another country",1],["Status","Pending · fast-track requested by D. Carter",0]],
  check:[["Company registration","Received",0],["Tax certificate","Received",0],["Ownership declaration","MISSING",1],["Anti-bribery questionnaire","MISSING",0],["Bank confirmation letter","MISSING",0],["References","Received",0]],
  quote:[["Services included","<span class=\"emptyf\">EMPTY</span>",1],["Price","Lump sum · EGP 2.4M per year",0],["Scope / sites","Not specified",0]]};
@@ -287,7 +277,7 @@ const QUIZ=[["Your manager asks you to join a panel choosing a new IT supplier. 
 const ORDER=["2 March: David recommended his sister's company, then said he had no conflict of interest.","14 March: David accepted a dinner invitation and a EGP 6,500 gift from the supplier, two days before the supplier decision.","18 March: David pushed to rush the supplier's onboarding, even though ownership, bank and document checks didn't add up.","25 March: David asked you to hand EGP 3,000 in cash to an intermediary to speed up a permit.","2 April: On a call Sara set up with a competitor, future prices and a customer split came up, and David let it continue."];
 const ACTIONS=["Declare the relationship before the decision and step away from it","Don't accept until it has been checked, approved and recorded in the register","Pause the onboarding and escalate the red flags for review","Refuse to hand over the cash, keep the evidence and report it","Stop the conversation, make clear you won't take part, leave and report it"];
 
-const S={linked:new Set(),code:{},dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},lost:0,inside:-1,pend:[],trans:0,read:0,unlocked:0,score:0,hints:3,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),hintTxt:{},solved:{},flags:new Set(),tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,inRoom:-1,nbMin:0};
+const S={linked:new Set(),code:{},dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},lost:0,inside:-1,pend:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),hintTxt:{},solved:{},flags:new Set(),tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,inRoom:-1,nbMin:0};
 const $=s=>document.querySelector(s);
 /* R-10 play timer: only with ?timer in the URL. Shows elapsed time and splits; not seen by normal players. */
 const TMR=/[?&]timer\b/.test(location.search)?{t0:performance.now(),sp:[]}:null,tfmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`,tnow=()=>Math.round((performance.now()-TMR.t0)/1000);
@@ -295,7 +285,6 @@ function tmark(l){if(!TMR||TMR.sp.some(x=>x.startsWith(l+" ")))return;const v=`$
 if(TMR){const e=document.createElement("div");e.id="tmr";e.style.cssText="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99;background:rgba(0,0,0,.75);color:#fff;font:600 13px/1.5 monospace;padding:6px 12px;border-radius:8px;pointer-events:none;max-width:92vw;white-space:pre-wrap;text-align:center";document.body.appendChild(e);setInterval(()=>{e.textContent="⏱ "+tfmt(tnow())+(TMR.sp.length?"\n"+TMR.sp.join(" · "):"")},1000)}
 function pop(txt,sub,cls=""){const d=document.createElement("div");d.className="pop "+cls;d.innerHTML=txt+(sub?`<small>${sub}</small>`:"");d.style.top=($("#pops").childElementCount*46)+"px";$("#pops").appendChild(d);setTimeout(()=>d.remove(),1700)}
 function award(n,why){n>0?SFX.point():SFX.wrong();if(n<0)S.lost+=-n;S.score=Math.max(0,S.score+n);$("#sc").classList.remove("bump");void $("#sc").offsetWidth;$("#sc").classList.add("bump");pop((n>0?"+":"")+n,why,n<0?"neg":"");hud()}
-function gainHint(){S.hints++;pop("+1 💡","Hint stored","gold");$("#hints").classList.remove("bump");void $("#hints").offsetWidth;$("#hints").classList.add("bump");hud()}
 const HINT1=["Look at the Family Day photos on the right-hand wall. Who is with David?","Read the staff info screen. What has been declared this month?","Something has just come out of the printer on the left.","Compare every line on the receipt with the official fee on the team board.","On the call, stop around the 30-second mark."];
 function useHint(i){if(S.hintUsed[i])return 0;SFX.hint();S.hintUsed[i]=1;S.hintTxt[i]=HINT1[i];pop("💡","Hint unlocked","gold");hud();return 1}
 const pen=n=>award(-n,"");
@@ -801,7 +790,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#ovb button"))SFX.cli
 /* ================= OVERLAYS ================= */
 const ov=$("#ov"),ovb=$("#ovb");
 function openOv(o){clearKeys();S.ov=o;ov.classList.add("on");renderOv()}
-function flush(){S.pend.forEach(([n,w],k)=>setTimeout(()=>n==="hint"?gainHint():award(n,w),150+k*500));S.pend=[]}
+function flush(){S.pend.forEach(([n,w],k)=>setTimeout(()=>award(n,w),150+k*500));S.pend=[]}
 function closeOv(){if(S.ov&&S.ov.k==="closed")return;stopSpeech();const was=S.ov;S.ov=null;ov.classList.remove("on");hud();flush();
  if(was&&was.k==="reveal")setTimeout(()=>exitRoom(was.room),400);
  const ri=S.inside;if(ri>=0&&was&&was.k!=="board"&&!S.solved[ri]){const r=ROOMS[ri];const pend=(r.links||[]).some(l=>!S.linked.has(ri+":"+l[0]));if(pend&&Object.keys(r.clues).every(x=>S.opened[ri].has(x)))setTimeout(()=>{if(!S.ov)openOv({k:"board",room:ri})},700)}}
@@ -816,8 +805,7 @@ function solve(i){S.solved[i]=1;tmark("Box R"+(i+1));if(!S.got.includes(i))S.got
 function bad(m){const e=$("#msg");if(e){e.className="msg bad";e.textContent=m}if(S.ov&&S.ov.room!=null)S.wrong[S.ov.room]=1;award(-3,"Wrong answer")}
 function cardHTML(i){const r=ROOMS[i];return `<div class="card"><div class="ev"><div class="k" style="color:var(--manink)">Evidence ${i+1} of 5 · ${r.date} · ${r.topicPlain}</div><div class="t">${r.card}</div><div style="font-weight:600;margin-bottom:6px">${r.plain}</div><div><b>The rule:</b> ${r.finding}</div></div>
  <div class="lead"><div class="k">What leads you on</div><div>${r.lead}</div><div class="row"><button class="primary" id="cont">${i<4?`Door ${i+2} is unlocked →`:"Back to the lobby →"}</button></div></div></div>`}
-function hintHTML(i){return ""}
-function bindCommon(i){const hb=$("#hb");if(hb)hb.onclick=()=>{useHint(i);renderOv()};const c=$("#cont");if(c)c.onclick=closeOv}
+function bindCommon(){const c=$("#cont");if(c)c.onclick=closeOv}
 const found=i=>ROOMS[i].deduce.filter(([n])=>n.every(x=>S.opened[i].has(x))).map(([,t])=>`<li>${t}</li>`).join("");
 
 function renderOv(){const o=S.ov;if(!o)return;
@@ -868,12 +856,12 @@ if(o.k==="board"){const i=o.room,r=ROOMS[i],ids=Object.keys(r.clues).filter(x=>S
  ovb.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const x=b.dataset.b;o.sel=sel.includes(x)?sel.filter(y=>y!==x):[...sel,x];o.msg="";if(o.sel.length===2){const L=(r.links||[]).find(l=>o.sel.includes(l[0])&&o.sel.includes(l[1]));if(L&&!S.linked.has(i+":"+L[0])){S.linked.add(i+":"+L[0]);S.pend.push([5,"Evidence connected"]);SFX.unlock();if(!S.bonus[i]&&allFound(i)){}notebook()}else if(!L){o.msg="These two don't connect. Try another pair.";SFX.wrong()}o.sel=[]}renderOv()});return}
 if(o.k==="box"){const i=o.room,r=ROOMS[i];let body;
  if(S.solved[i])body=cardHTML(i);
- else if(r.video&&!S.markOk)body=`<p>It's locked. First watch the call recording on the <b>TV</b> and mark the moment it crosses the line.</p>${hintHTML(i)}`;
- else if(!allFound(i))body=`<p>It's still locked. You haven't found everything in this room yet: <b>${nFound(i)}/${Object.keys(r.clues).length}</b> clues${(r.links||[]).some(l=>!S.linked.has(i+":"+l[0]))?", and there's evidence to connect in your notebook":""}.</p>${found(i)?`<div class="note"><div class="k" style="color:var(--manink)">So far</div><ul style="margin:6px 0 0;padding-left:1.2em">${found(i)}</ul></div>`:""}${hintHTML(i)}`;
+ else if(r.video&&!S.markOk)body=`<p>It's locked. First watch the call recording on the <b>TV</b> and mark the moment it crosses the line.</p>`;
+ else if(!allFound(i))body=`<p>It's still locked. You haven't found everything in this room yet: <b>${nFound(i)}/${Object.keys(r.clues).length}</b> clues${(r.links||[]).some(l=>!S.linked.has(i+":"+l[0]))?", and there's evidence to connect in your notebook":""}.</p>${found(i)?`<div class="note"><div class="k" style="color:var(--manink)">So far</div><ul style="margin:6px 0 0;padding-left:1.2em">${found(i)}</ul></div>`:""}`;
  else if(r.lock&&!S.code[i])body=`<div class="lockbox"><div style="font-size:13px;opacity:.8">🔒 Combination lock. The code is in your evidence.</div><b style="font-size:17px">${r.lock.q}</b><br><input id="codeIn" inputmode="numeric" maxlength="6" aria-label="Code" autocomplete="off"><button id="codeGo" class="primary" style="background:#ffd166;color:#22304f;border:0">Unlock</button><div id="codeMsg" style="margin-top:6px;color:#ffd166"></div></div>`;
  else body=`${found(i)?`<div class="note"><div class="k" style="color:var(--manink)">What you've pieced together</div><ul style="margin:6px 0 0;padding-left:1.2em">${found(i)}</ul></div>`:`<div class="note">${r.note}</div>`}
   <h3>${r.video?"Step 2 · ":""}What should David have done?</h3>
-  <div class="opts">${r.opts.map((x,k)=>`<button data-o="${k}"><span>${x.t}</span></button>`).join("")}</div><div class="msg" id="msg"></div>${hintHTML(i)}`;
+  <div class="opts">${r.opts.map((x,k)=>`<button data-o="${k}"><span>${x.t}</span></button>`).join("")}</div><div class="msg" id="msg"></div>`;
  shell(`<div class="k">Door ${r.door} · ${r.place}</div><h2>${r.boxName}</h2><p style="margin-top:-6px"><b>Your task:</b> ${r.instr}</p>${body}`);
  ovb.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const x=r.opts[b.dataset.o];if(x.ok)solve(i);else bad("Not quite. Think about what the evidence shows, and try again.")});const cg=$("#codeGo"),ci=$("#codeIn");if(cg){const go=()=>{if(ci.value.trim()===r.lock.a){S.code[i]=1;SFX.unlock();renderOv()}else{$("#codeMsg").textContent="Wrong code. Check your clues.";SFX.wrong();ci.value=""}};cg.onclick=go;ci.onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>ci.focus(),50)}bindCommon(i);return}
 S.pchk=S.pchk||{};const CHECKS0=[["Is the company properly registered?",1,"Yes. It has a registration number (48211) in Cairo."],
@@ -903,7 +891,7 @@ if(o.k==="video"){const i=o.room,r=ROOMS[i],pl=S.capIdx>=0;
  shell(`<div class="k">Door 5 · ${r.place}</div><h2>Call recording</h2><div class="src">📁 Source: ${r.clues.tv.src}</div><div class="note" style="margin-top:10px">${r.note}</div><p><b>Your task:</b> ${r.instr}</p>
  <p style="margin:0 0 10px;background:#eef2f8;border-radius:8px;padding:10px 12px;font-size:15px"><b>Context:</b> Sara (Carter Solutions) supplies both companies and set up this call. Omar works for NileServ, a competitor that sells the same services.</p><div class="task"><span class="tasktag">🎯 Your task</span>Play the call. Tap the caption where the talk moves from general news to <b>prices</b> or <b>customers</b>.</div><div class="video">${pl?`<div class="caps">${CAPS.slice(0,S.capIdx+1).map((c,k)=>`<button class="cap ${S.mark===k?"mark":""}" data-k="${k}"><span class="ts">${c[0]}</span><span><b>${c[1]}:</b> ${c[2]}</span></button>`).join("")}</div>
  <p style="font-size:14px;color:#aab3c8;margin:10px 0 0">${S.capIdx<CAPS.length-1?"Playing… turn your sound on to hear it.":S.markOk?"Moment marked. Now open the evidence box.":"Tap the caption where the conversation crosses the line."}</p>`:`<button id="pv" style="background:#fff;color:#0d0f14;font-weight:600">▶ Play the call (audio + captions)</button>`}</div>
- <div class="msg ${S.markOk?"good":""}" id="msg">${S.markOk?"Yes. This is where it crosses the line: Omar shares NileServ's future price rise and asks for ours. Then Sara suggests the two companies stop competing for each other's customers. David should have stopped the call right here, said clearly he won't discuss this, left, and reported it.":""}</div>${S.markOk?"":hintHTML(i)}`);
+ <div class="msg ${S.markOk?"good":""}" id="msg">${S.markOk?"Yes. This is where it crosses the line: Omar shares NileServ's future price rise and asks for ours. Then Sara suggests the two companies stop competing for each other's customers. David should have stopped the call right here, said clearly he won't discuss this, left, and reported it.":""}</div>`);
  const pv=$("#pv");if(pv)pv.onclick=()=>{S.capIdx=0;renderOv();const ovRef=S.ov;speakLines(CAPS.map(c=>c[2].replace(/^\(laughs\) /,"")),k=>({Omar:.7,Sara:1.45,David:1}[CAPS[k][1]]||1),k=>{S.capIdx=k;if(S.ov===ovRef)renderOv()},()=>{S.capIdx=CAPS.length-1;markFound(i,"tv");if(S.ov===ovRef)renderOv()})};
  ovb.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(S.markOk)return;const k=+b.dataset.k;S.mark=k;if(CAPS[k][3]){S.markOk=1;renderOv()}else{renderOv();bad(k<3?"Not yet. That's still ordinary industry talk.":k===3?"Sara is steering the call, but nothing sensitive has been shared yet. What comes next?":"It crossed the line earlier than that. Look again.")}});bindCommon(i);return}
 if(o.k==="desk"){if(S.got.length<5){shell(`<h2>Speak Up desk</h2><p>This is where you report what you found. Come back when you have all five pieces of evidence (${S.got.length}/5 so far).</p>`);return}report();return}
