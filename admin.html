@@ -455,7 +455,9 @@ tbody tr.clickable:hover{background:#f8f6ee}
   }
 
   function csvCell(v) {
-    const s = v == null ? "" : String(v);
+    let s = v == null ? "" : String(v);
+    // Block spreadsheet formula injection from player-typed text (=, +, -, @, tab, CR at the start)
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
   }
@@ -531,12 +533,13 @@ tbody tr.clickable:hover{background:#f8f6ee}
     return err && err.message ? err.message : "Sign-in failed. Please try again.";
   }
 
-  async function fetchAll(table, cols, orderCol, ascending) {
+  async function fetchAll(table, cols, orderCol, ascending, tieCol) {
     const out = [];
     const step = 1000;
     for (let from = 0; from < 20000; from += step) {
       let q = sb.from(table).select(cols).range(from, from + step - 1);
       if (orderCol) q = q.order(orderCol, { ascending });
+      if (tieCol) q = q.order(tieCol, { ascending: true }); // stable paging across 1000-row pages
       const { data, error } = await q;
       if (error) throw error;
       if (!data || !data.length) break;
@@ -553,8 +556,8 @@ tbody tr.clickable:hover{background:#f8f6ee}
     $("#refreshBtn").disabled = true;
     try {
       const [runs, rooms, settings] = await Promise.all([
-        fetchAll("runs", RUN_COLS, "started_at", false),
-        fetchAll("run_rooms", ROOM_COLS, "room", true),
+        fetchAll("runs", RUN_COLS, "started_at", false, "id"),
+        fetchAll("run_rooms", ROOM_COLS, "run_id", true, "room"),
         fetchAll("room_settings", SETTING_COLS, "room", true)
       ]);
       const byRun = {};
