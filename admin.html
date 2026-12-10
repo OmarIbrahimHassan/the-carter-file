@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Closed · Admin Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16171b;
+  --mute:#5d5f66;
+  --line:#dcdcd6;
+  --paper:#fbfaf6;
+  --bg:#eff1f5;
+  --manila:#efdcaf;
+  --manink:#4a3a14;
+  --red:#c8102e;
+  --ok:#1d7a46;
+  --warn:#9a6700;
+  --navy:#22304f;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--bg);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3,.brand{font-family:"Special Elite",monospace;font-weight:400;letter-spacing:.02em;margin:0}
+button,input,select{font:inherit;color:var(--ink)}
+button{
+  cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;padding:8px 16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+button:hover:not(:disabled){background:#f5f5f2}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+button.primary:hover:not(:disabled){background:#2a2d36}
+button.ghost{background:transparent;border-color:transparent;color:var(--mute)}
+button.ghost:hover:not(:disabled){background:rgba(22,23,27,.06);color:var(--ink)}
+button.sm{min-height:44px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,tr[tabindex]:focus-visible{
+  outline:3px solid var(--red);outline-offset:2px;
+}
+input,select{
+  min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Layout */
+.topbar{
+  background:var(--ink);color:#fff;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar .brand{font-size:20px;display:flex;align-items:center;gap:10px}
+.topbar .brand b{color:var(--red)}
+.topbar .tag{font:600 11px/1 "IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.14);padding:4px 8px;border-radius:99px;color:#ffd166}
+.topbar .acct{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.topbar .email{opacity:.88;word-break:break-all}
+.topbar button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.topbar button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:24px 18px 48px}
+.center-card{
+  max-width:440px;margin:56px auto;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:28px;box-shadow:0 12px 30px rgba(22,23,27,.08);
+}
+.center-card h1{font-size:26px;margin-bottom:6px}
+.center-card .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.field input{width:100%}
+.msg{min-height:22px;font-size:14px;font-weight:500;margin-top:8px}
+.msg.bad{color:var(--red)}
+.msg.good{color:var(--ok)}
+.muted{color:var(--mute);font-size:13px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-list{display:flex;gap:8px;flex-wrap:wrap}
+.tab-list button{background:#fff;border-color:var(--line);color:var(--ink)}
+.tab-list button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+
+/* Cards */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .lb{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.kpi .val{font-size:30px;font-weight:600;margin-top:4px;line-height:1.15}
+.kpi .hint{font-size:13px;color:var(--mute);margin-top:4px}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:16px}
+.filters .f{display:flex;flex-direction:column;gap:4px}
+.filters label{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.filters .grow{flex:1 1 200px}
+.filters .grow input{width:100%}
+.filters .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#f5f5f0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover{background:#f8f6ee}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.ok{background:#e5f5ec;color:var(--ok)}
+.pill.warn{background:#fff4d6;color:var(--warn)}
+.pill.bad{background:#fdecee;color:var(--red)}
+.pill.neu{background:#eceef2;color:var(--mute)}
+.pass-ok{color:var(--ok);font-weight:700}
+.pass-no{color:var(--red);font-weight:700}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+.pager .btns{display:flex;gap:8px}
+
+/* Topics bars */
+.topic-grid{display:grid;gap:14px}
+.topic-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.topic-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.topic-head h3{font-size:19px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.metrics{grid-template-columns:1fr}}
+.metric .ml{font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.metric .mv{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:12px;color:var(--mute);margin-top:2px}
+.bar{height:8px;border-radius:99px;background:#e8e9ee;overflow:hidden;margin-top:6px;position:relative}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--navy)}
+.bar > i.ok{background:var(--ok)}
+.bar > i.warn{background:#d99a00}
+.bar > i.auto{position:absolute;top:0;left:0;background:var(--red)}
+
+/* Room targets */
+.target-note{background:var(--manila);color:var(--manink);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px;border-left:4px solid var(--manink)}
+.target-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.target-row input{width:110px;font-variant-numeric:tabular-nums}
+.row-msg{font-size:13px;font-weight:500}
+.row-msg.ok{color:var(--ok)}
+.row-msg.bad{color:var(--red)}
+
+/* Detail modal */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(16,19,28,.55);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.on{display:flex}
+.modal{
+  background:var(--paper);border-radius:14px;max-width:860px;width:100%;
+  max-height:calc(100vh - 32px);overflow:auto;padding:24px;position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal-close{position:absolute;top:14px;right:14px}
+.detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.detail-meta .dl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
+.detail-meta .dv{font-size:15px;font-weight:600;margin-top:2px}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.quiz-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.quiz-box .qt{font-weight:600;font-size:13px}
+.quiz-box .qs{font-size:13px;color:var(--mute);margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qdots{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.qdot{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px}
+.qdot.ok{background:#e5f5ec;color:var(--ok)}
+.qdot.bad{background:#fdecee;color:var(--red)}
+
+.empty{padding:36px 16px;text-align:center;color:var(--mute)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">CASE <b>CLOSED</b> <span class="tag">Admin Portal</span></div>
+  <div class="acct hidden" id="acctBar">
+    <span class="email" id="userEmail"></span>
+    <button id="signOutBtn" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Loading -->
+  <section id="viewLoading" class="center-card" aria-live="polite">
+    <h1>Loading…</h1>
+    <p class="sub">Checking your session.</p>
+  </section>
+
+  <!-- Screen 1: Sign in -->
+  <section id="viewSignIn" class="center-card hidden">
+    <h1>Admin sign in</h1>
+    <p class="sub">Risk &amp; Compliance portal for Case Closed results and room target times.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required autocomplete="username" placeholder="name@company.com">
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Password">
+      </div>
+      <div class="msg bad" id="loginMsg" role="alert"></div>
+      <div style="margin-top:16px">
+        <button type="submit" class="primary" id="loginBtn" style="width:100%">Sign in</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Screen 2: No access -->
+  <section id="viewNoAccess" class="center-card hidden">
+    <h1>No access</h1>
+    <p class="sub">Your account doesn't have access. Contact the project owner.</p>
+    <button type="button" class="primary" id="noAccessSignOut" style="width:100%">Sign out</button>
+  </section>
+
+  <!-- Admin App -->
+  <section id="viewAdmin" class="hidden">
+    <div class="tabs">
+      <div class="tab-list" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" id="tabResults" aria-selected="true" data-tab="results">Results</button>
+        <button type="button" role="tab" id="tabTopics" aria-selected="false" data-tab="topics">Topics</button>
+        <button type="button" role="tab" id="tabTargets" aria-selected="false" data-tab="targets">Room targets</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="muted" id="loadStamp"></span>
+        <button type="button" id="refreshBtn" class="sm">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="msg bad hidden" id="globalErr" role="alert" style="margin-bottom:14px"></div>
+
+    <!-- Screen 3: Results -->
+    <div id="paneResults" role="tabpanel" aria-labelledby="tabResults">
+      <div class="kpis" id="kpiRow"></div>
+
+      <div class="panel">
+        <div class="filters">
+          <div class="f">
+            <label for="fFrom">From date</label>
+            <input id="fFrom" type="date">
+          </div>
+          <div class="f">
+            <label for="fTo">To date</label>
+            <input id="fTo" type="date">
+          </div>
+          <div class="f">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option value="all">All</option>
+              <option value="finished">Finished</option>
+              <option value="in_progress">In progress</option>
+              <option value="not_finished">Not finished (&gt;24h)</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="fPassed">Passed</label>
+            <select id="fPassed">
+              <option value="all">All</option>
+              <option value="yes">Passed (✓)</option>
+              <option value="no">Below pass (✗)</option>
+            </select>
+          </div>
+          <div class="f grow">
+            <label for="fSearch">Search ID or name</label>
+            <input id="fSearch" type="search" placeholder="Employee ID or full name…">
+          </div>
+          <div class="actions">
+            <button type="button" id="clearFiltersBtn" class="ghost sm">Clear</button>
+            <button type="button" id="exportCsvBtn" class="primary sm">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Started</th>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th class="num">Score</th>
+                <th>Passed</th>
+                <th class="num">Total time</th>
+              </tr>
+            </thead>
+            <tbody id="runsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pager" id="pager">
+          <span id="pagerInfo"></span>
+          <div class="btns">
+            <button type="button" id="prevPageBtn" class="sm">← Previous</button>
+            <button type="button" id="nextPageBtn" class="sm">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Topics -->
+    <div id="paneTopics" class="hidden" role="tabpanel" aria-labelledby="tabTopics">
+      <div class="panel">
+        <div class="filters" style="margin-bottom:14px">
+          <div class="f">
+            <label for="tFrom">From date</label>
+            <input id="tFrom" type="date">
+          </div>
+          <div class="f">
+            <label for="tTo">To date</label>
+            <input id="tTo" type="date">
+          </div>
+          <div class="actions">
+            <button type="button" id="tClearBtn" class="ghost sm">All dates</button>
+          </div>
+        </div>
+        <p class="muted" id="topicsSummary" style="margin:0 0 14px"></p>
+        <div class="topic-grid" id="topicsGrid"></div>
+      </div>
+    </div>
+
+    <!-- Screen 5: Room targets -->
+    <div id="paneTargets" class="hidden" role="tabpanel" aria-labelledby="tabTargets">
+      <div class="panel">
+        <div class="target-note">When a player spends longer than this in a room, the room's hint appears automatically. Time never affects the score.</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Room</th>
+                <th>Topic</th>
+                <th>Target (mm:ss)</th>
+                <th>Last updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="targetsBody"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin:12px 0 0">Allowed range: 0:30 to 120:00. Leave blank (or click Clear) for no target.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Run Detail Modal -->
+<div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal">
+    <button type="button" class="modal-close sm" id="detailClose" aria-label="Close details">✕ Close</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+  const SB = {
+    url: "https://kbcjbzujvvmntdmfqueo.supabase.co",
+    key: "sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb"
+  };
+  const MAX_SCORE = 243;
+  const PAGE_SIZE = 50;
+  const TOPICS = [
+    { room: 1, topic: "Conflict of Interest" },
+    { room: 2, topic: "Gifts & Hospitality" },
+    { room: 3, topic: "Supplier Due Diligence" },
+    { room: 4, topic: "Facilitation Payment" },
+    { room: 5, topic: "Competition Law" }
+  ];
+  const RUN_COLS = "id, employee_id, full_name, game_version, started_at, finished_at, score, passed, rank, quiz_correct, quiz";
+  const ROOM_COLS = "run_id, room, topic, points, max_points, first_try, wrong_answers, hint_used, auto_hint, seconds, completed_at";
+  const SETTING_COLS = "room, topic, target_seconds, updated_at, updated_by";
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+  const sb = window.supabase.createClient(SB.url, SB.key);
+
+  const state = {
+    user: null,
+    isAdmin: false,
+    tab: "results",
+    runs: [],
+    roomsByRun: {},
+    settings: [],
+    filters: { from: "", to: "", status: "all", passed: "all", search: "" },
+    page: 1,
+    filtered: []
+  };
+
+  /* ---------- Formatting & helpers ---------- */
+  function fmtDateTime(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d)) return "—";
+    return d.toLocaleString(undefined, {
+      year: "numeric", month: "short", day: "2-digit",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+
+  function fmtDur(secs) {
+    if (secs == null || !isFinite(secs) || secs < 0) return "—";
+    const s = Math.round(secs);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function fmtTargetInput(secs) {
+    if (secs == null) return "";
+    const m = Math.floor(secs / 60);
+    const r = secs % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function parseTargetInput(raw) {
+    const t = String(raw || "").trim();
+    if (!t) return { ok: true, value: null };
+    const m = t.match(/^(\d{1,3}):(\d{2})$/);
+    if (!m) return { ok: false, error: "Use mm:ss (e.g. 2:30) or leave blank for No target." };
+    const mins = parseInt(m[1], 10);
+    const secs = parseInt(m[2], 10);
+    if (secs >= 60) return { ok: false, error: "Seconds must be 00–59." };
+    const total = mins * 60 + secs;
+    if (total < 30 || total > 7200) return { ok: false, error: "Target must be between 0:30 and 120:00." };
+    return { ok: true, value: total };
+  }
+
+  function runStatus(run, nowMs = Date.now()) {
+    if (run.finished_at) return { key: "finished", label: "Finished", cls: "ok" };
+    const age = nowMs - new Date(run.started_at).getTime();
+    if (age > 24 * 3600 * 1000) return { key: "not_finished", label: "Not finished", cls: "bad" };
+    return { key: "in_progress", label: "In progress", cls: "warn" };
+  }
+
+  function runTotalSeconds(run) {
+    if (run.finished_at && run.started_at) {
+      return Math.max(0, Math.round((new Date(run.finished_at) - new Date(run.started_at)) / 1000));
+    }
+    return null;
+  }
+
+  function inDateRange(iso, from, to) {
+    if (!from && !to) return true;
+    const t = new Date(iso).getTime();
+    if (isNaN(t)) return false;
+    if (from) {
+      const f = new Date(from + "T00:00:00").getTime();
+      if (t < f) return false;
+    }
+    if (to) {
+      const e = new Date(to + "T23:59:59.999").getTime();
+      if (t > e) return false;
+    }
+    return true;
+  }
+
+  function csvCell(v) {
+    const s = v == null ? "" : String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCsv(runs, roomsByRun) {
+    const headers = [
+      "Started", "Finished", "Employee ID", "Full Name", "Status",
+      "Score", "Max Score", "Passed", "Rank", "Quiz Correct", "Quiz Total",
+      "Total Seconds", "Total Time", "Game Version"
+    ];
+    for (let r = 1; r <= 5; r++) {
+      headers.push(
+        `R${r} Points`, `R${r} Max`, `R${r} First Try`,
+        `R${r} Wrong Answers`, `R${r} Hint`, `R${r} Seconds`
+      );
+    }
+    const lines = [headers.map(csvCell).join(",")];
+    const nowMs = Date.now();
+    for (const run of runs) {
+      const st = runStatus(run, nowMs);
+      const secs = runTotalSeconds(run);
+      const row = [
+        run.started_at ? fmtDateTime(run.started_at) : "",
+        run.finished_at ? fmtDateTime(run.finished_at) : "",
+        run.employee_id || "",
+        run.full_name || "",
+        st.label,
+        run.score != null ? run.score : "",
+        MAX_SCORE,
+        run.passed == null ? "" : (run.passed ? "Yes" : "No"),
+        run.rank || "",
+        run.quiz_correct != null ? run.quiz_correct : "",
+        10,
+        secs != null ? secs : "",
+        secs != null ? fmtDur(secs) : "",
+        run.game_version || ""
+      ];
+      const byRoom = {};
+      (roomsByRun[run.id] || []).forEach(rr => { byRoom[rr.room] = rr; });
+      for (let r = 1; r <= 5; r++) {
+        const rr = byRoom[r];
+        if (rr) {
+          row.push(
+            rr.points, rr.max_points, rr.first_try ? "Yes" : "No",
+            rr.wrong_answers,
+            rr.hint_used ? (rr.auto_hint ? "Auto" : "Manual") : "No",
+            rr.seconds != null ? rr.seconds : ""
+          );
+        } else {
+          row.push("", "", "", "", "", "");
+        }
+      }
+      lines.push(row.map(csvCell).join(","));
+    }
+    return "\uFEFF" + lines.join("\r\n");
+  }
+
+  /* ---------- Views & Auth ---------- */
+  function showView(name) {
+    ["viewLoading", "viewSignIn", "viewNoAccess", "viewAdmin"].forEach(id => {
+      $("#" + id).classList.toggle("hidden", id !== name);
+    });
+    const signedIn = !!state.user && (name === "viewNoAccess" || name === "viewAdmin");
+    $("#acctBar").classList.toggle("hidden", !signedIn);
+    if (signedIn) $("#userEmail").textContent = state.user.email || "";
+  }
+
+  function friendlyAuthError(err) {
+    const m = String(err && err.message || "").toLowerCase();
+    if (m.includes("invalid login")) return "Wrong email or password. Please try again.";
+    if (m.includes("email not confirmed")) return "This account's email is not confirmed yet.";
+    if (m.includes("fetch") || m.includes("network")) return "Could not reach the server. Check your connection and try again.";
+    return err && err.message ? err.message : "Sign-in failed. Please try again.";
+  }
+
+  async function fetchAll(table, cols, orderCol, ascending) {
+    const out = [];
+    const step = 1000;
+    for (let from = 0; from < 20000; from += step) {
+      let q = sb.from(table).select(cols).range(from, from + step - 1);
+      if (orderCol) q = q.order(orderCol, { ascending });
+      const { data, error } = await q;
+      if (error) throw error;
+      if (!data || !data.length) break;
+      out.push(...data);
+      if (data.length < step) break;
+    }
+    return out;
+  }
+
+  async function loadAdminData() {
+    const errEl = $("#globalErr");
+    errEl.classList.add("hidden");
+    errEl.textContent = "";
+    $("#refreshBtn").disabled = true;
+    try {
+      const [runs, rooms, settings] = await Promise.all([
+        fetchAll("runs", RUN_COLS, "started_at", false),
+        fetchAll("run_rooms", ROOM_COLS, "room", true),
+        fetchAll("room_settings", SETTING_COLS, "room", true)
+      ]);
+      const byRun = {};
+      for (const rr of rooms) {
+        if (!byRun[rr.run_id]) byRun[rr.run_id] = [];
+        byRun[rr.run_id].push(rr);
+      }
+      state.runs = runs;
+      state.roomsByRun = byRun;
+      state.settings = settings;
+      $("#loadStamp").textContent = "Updated " + new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+      renderAllTabs();
+    } catch (err) {
+      errEl.textContent = "Could not load data: " + (err && err.message ? err.message : "unknown error");
+      errEl.classList.remove("hidden");
+    } finally {
+      $("#refreshBtn").disabled = false;
+    }
+  }
+
+  async function handleSession(session) {
+    if (!session || !session.user) {
+      state.user = null;
+      state.isAdmin = false;
+      state.runs = [];
+      state.roomsByRun = {};
+      state.settings = [];
+      showView("viewSignIn");
+      setTimeout(() => { const el = $("#loginEmail"); if (el) el.focus(); }, 30);
+      return;
+    }
+    state.user = session.user;
+    showView("viewLoading");
+    try {
+      const { data: adminRow, error } = await sb
+        .from("admins")
+        .select("user_id, email")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+      if (error || !adminRow) {
+        state.isAdmin = false;
+        showView("viewNoAccess");
+        return;
+      }
+      state.isAdmin = true;
+      showView("viewAdmin");
+      await loadAdminData();
+    } catch (_) {
+      state.isAdmin = false;
+      showView("viewNoAccess");
+    }
+  }
+
+  async function doSignOut() {
+    closeDetail();
+    await sb.auth.signOut();
+    await handleSession(null);
+  }
+
+  /* ---------- Results tab ---------- */
+  function applyFilters() {
+    const { from, to, status, passed, search } = state.filters;
+    const q = search.trim().toLowerCase();
+    const nowMs = Date.now();
+    state.filtered = state.runs.filter(run => {
+      if (!inDateRange(run.started_at, from, to)) return false;
+      const st = runStatus(run, nowMs);
+      if (status !== "all" && st.key !== status) return false;
+      if (passed === "yes" && run.passed !== true) return false;
+      if (passed === "no" && run.passed !== false) return false;
+      if (q) {
+        const hay = `${run.employee_id || ""} ${run.full_name || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const maxPage = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+    if (state.page > maxPage) state.page = maxPage;
+  }
+
+  function renderResults() {
+    applyFilters();
+    const list = state.filtered;
+    const fin = list.filter(r => r.finished_at != null);
+    const passedCount = fin.filter(r => r.passed === true).length;
+    const passRate = fin.length ? Math.round((passedCount / fin.length) * 100) + "%" : "—";
+    const avgScore = fin.length
+      ? (fin.reduce((a, r) => a + (r.score || 0), 0) / fin.length).toFixed(1)
+      : "—";
+
+    $("#kpiRow").innerHTML = `
+      <div class="kpi"><div class="lb">Players started</div><div class="val">${list.length}</div><div class="hint">Matching current filters</div></div>
+      <div class="kpi"><div class="lb">Finished</div><div class="val">${fin.length}</div><div class="hint">${list.length ? Math.round(fin.length / list.length * 100) + "% completion" : "No runs yet"}</div></div>
+      <div class="kpi"><div class="lb">Pass rate</div><div class="val">${passRate}</div><div class="hint">${fin.length ? `${passedCount} of ${fin.length} passed` : "No finished runs"}</div></div>
+      <div class="kpi"><div class="lb">Average score</div><div class="val">${avgScore === "—" ? "—" : avgScore + " <span class='muted'>/ 243</span>"}</div><div class="hint">Across finished runs</div></div>
+    `;
+
+    const tbody = $("#runsBody");
+    const total = list.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const start = (state.page - 1) * PAGE_SIZE;
+    const slice = list.slice(start, start + PAGE_SIZE);
+    const nowMs = Date.now();
+
+    if (!slice.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty">No runs match the current filters.</td></tr>`;
+    } else {
+      tbody.innerHTML = slice.map(run => {
+        const st = runStatus(run, nowMs);
+        const secs = runTotalSeconds(run);
+        const scoreTxt = run.score != null ? `<b>${run.score}</b> / ${MAX_SCORE}` : "—";
+        const passTxt = run.passed === true
+          ? `<span class="pass-ok" aria-label="Passed">✓</span>`
+          : run.passed === false
+            ? `<span class="pass-no" aria-label="Below pass mark">✗</span>`
+            : `<span class="muted">—</span>`;
+        return `<tr class="clickable" tabindex="0" data-run="${esc(run.id)}">
+          <td>${esc(fmtDateTime(run.started_at))}</td>
+          <td><b>${esc(run.employee_id)}</b></td>
+          <td>${esc(run.full_name)}</td>
+          <td><span class="pill ${st.cls}">${st.label}</span></td>
+          <td class="num">${scoreTxt}</td>
+          <td>${passTxt}</td>
+          <td class="num">${esc(fmtDur(secs))}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    $("#pagerInfo").textContent = total
+      ? `Showing ${start + 1}–${Math.min(total, start + PAGE_SIZE)} of ${total} · Page ${state.page} of ${totalPages}`
+      : "0 runs";
+    $("#prevPageBtn").disabled = state.page <= 1;
+    $("#nextPageBtn").disabled = state.page >= totalPages;
+    $("#exportCsvBtn").disabled = total === 0;
+  }
+
+  /* ---------- Detail modal ---------- */
+  function openDetail(runId) {
+    const run = state.runs.find(r => r.id === runId);
+    if (!run) return;
+    const st = runStatus(run);
+    const secs = runTotalSeconds(run);
+    const byRoom = {};
+    (state.roomsByRun[run.id] || []).forEach(rr => { byRoom[rr.room] = rr; });
+
+    const roomRows = TOPICS.map(t => {
+      const rr = byRoom[t.room];
+      if (!rr) {
+        return `<tr>
+          <td>${t.room}. ${esc(t.topic)}</td>
+          <td class="num muted">—</td><td class="muted">—</td><td class="num muted">—</td>
+          <td class="muted">—</td><td class="num muted">—</td>
+        </tr>`;
+      }
+      const hintLabel = rr.hint_used ? (rr.auto_hint ? "Auto" : "Manual") : "No";
+      return `<tr>
+        <td>${t.room}. ${esc(rr.topic || t.topic)}</td>
+        <td class="num"><b>${rr.points}</b> / ${rr.max_points}</td>
+        <td>${rr.first_try ? `<span class="pass-ok">✓ Yes</span>` : `<span class="pass-no">✗ No</span>`}</td>
+        <td class="num">${rr.wrong_answers}</td>
+        <td>${rr.hint_used ? `<span class="pill ${rr.auto_hint ? "bad" : "warn"}">${hintLabel}</span>` : `<span class="muted">No</span>`}</td>
+        <td class="num">${esc(fmtDur(rr.seconds))}</td>
+      </tr>`;
+    }).join("");
+
+    let quizSection = `<p class="muted" style="margin:8px 0 0">Quiz not completed yet.</p>`;
+    if (Array.isArray(run.quiz) && run.quiz.length) {
+      const byTopic = {};
+      TOPICS.forEach(t => { byTopic[t.topic] = []; });
+      run.quiz.forEach(item => {
+        const key = item.topic || "Other";
+        if (!byTopic[key]) byTopic[key] = [];
+        byTopic[key].push(item);
+      });
+      quizSection = `<div class="quiz-grid">${Object.entries(byTopic).filter(([, arr]) => arr.length).map(([topic, arr]) => {
+        const ok = arr.filter(x => x.correct).length;
+        const pct = Math.round((ok / arr.length) * 100);
+        return `<div class="quiz-box">
+          <div class="qt">${esc(topic)}</div>
+          <div class="qs"><span>${ok} / ${arr.length} correct</span><b>${pct}%</b></div>
+          <div class="qdots">${arr.map(x => `<span class="qdot ${x.correct ? "ok" : "bad"}">Q${esc(x.q)} ${x.correct ? "✓" : "✗"}</span>`).join("")}</div>
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    $("#detailContent").innerHTML = `
+      <div class="muted" style="text-transform:uppercase;letter-spacing:.05em;font-weight:600">Run details</div>
+      <h2 id="detailTitle" style="font-size:24px;margin-top:4px;padding-right:84px">${esc(run.full_name)} <span class="muted" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px">(${esc(run.employee_id)})</span></h2>
+      <div class="detail-meta">
+        <div><div class="dl">Status</div><div class="dv"><span class="pill ${st.cls}">${st.label}</span></div></div>
+        <div><div class="dl">Score</div><div class="dv">${run.score != null ? `${run.score} / ${MAX_SCORE}` : "—"}</div></div>
+        <div><div class="dl">Result</div><div class="dv">${run.passed === true ? `<span class="pass-ok">✓ Passed</span>` : run.passed === false ? `<span class="pass-no">✗ Below pass</span>` : "—"}</div></div>
+        <div><div class="dl">Rank</div><div class="dv">${esc(run.rank || "—")}</div></div>
+        <div><div class="dl">Quiz</div><div class="dv">${run.quiz_correct != null ? `${run.quiz_correct} / 10` : "—"}</div></div>
+        <div><div class="dl">Total time</div><div class="dv">${esc(fmtDur(secs))}</div></div>
+        <div><div class="dl">Started</div><div class="dv" style="font-size:13px">${esc(fmtDateTime(run.started_at))}</div></div>
+        <div><div class="dl">Version</div><div class="dv">${esc(run.game_version || "—")}</div></div>
+      </div>
+
+      <h3 style="font-size:18px;margin-bottom:8px">Rooms (1–5)</h3>
+      <div class="tbl-wrap" style="margin-bottom:18px">
+        <table style="min-width:540px">
+          <thead>
+            <tr>
+              <th>Room &amp; Topic</th>
+              <th class="num">Points</th>
+              <th>First try</th>
+              <th class="num">Wrong</th>
+              <th>Hint</th>
+              <th class="num">Time</th>
+            </tr>
+          </thead>
+          <tbody>${roomRows}</tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:18px;margin-bottom:4px">Quiz by topic</h3>
+      ${quizSection}
+    `;
+    $("#detailModal").classList.add("on");
+    $("#detailClose").focus();
+  }
+
+  function closeDetail() {
+    $("#detailModal").classList.remove("on");
+  }
+
+  /* ---------- Topics tab ---------- */
+  function renderTopics() {
+    const { from, to } = state.filters;
+    const finRuns = state.runs.filter(r => r.finished_at != null && inDateRange(r.started_at, from, to));
+    const rangeTxt = (from || to)
+      ? `Showing ${finRuns.length} finished run${finRuns.length === 1 ? "" : "s"} (${from || "start"} to ${to || "today"}).`
+      : `Showing all ${finRuns.length} finished run${finRuns.length === 1 ? "" : "s"}.`;
+    $("#topicsSummary").textContent = rangeTxt;
+
+    if (!finRuns.length) {
+      $("#topicsGrid").innerHTML = `<div class="empty">No finished runs in the selected date range.</div>`;
+      return;
+    }
+
+    $("#topicsGrid").innerHTML = TOPICS.map(t => {
+      const roomRows = [];
+      let qTotal = 0, qOk = 0;
+      for (const run of finRuns) {
+        const rr = (state.roomsByRun[run.id] || []).find(x => x.room === t.room);
+        if (rr) roomRows.push(rr);
+        if (Array.isArray(run.quiz)) {
+          run.quiz.forEach(item => {
+            if (item.topic === t.topic) {
+              qTotal++;
+              if (item.correct) qOk++;
+            }
+          });
+        }
+      }
+      const n = roomRows.length;
+      const avgPct = n ? Math.round(roomRows.reduce((a, r) => a + (r.max_points ? (r.points / r.max_points) * 100 : 0), 0) / n) : null;
+      const firstPct = n ? Math.round(roomRows.filter(r => r.first_try).length / n * 100) : null;
+      const hintCnt = roomRows.filter(r => r.hint_used).length;
+      const autoCnt = roomRows.filter(r => r.auto_hint).length;
+      const hintPct = n ? Math.round(hintCnt / n * 100) : null;
+      const autoPct = n ? Math.round(autoCnt / n * 100) : null;
+      const timed = roomRows.filter(r => r.seconds != null);
+      const avgSecs = timed.length ? Math.round(timed.reduce((a, r) => a + r.seconds, 0) / timed.length) : null;
+      const quizPct = qTotal ? Math.round(qOk / qTotal * 100) : null;
+
+      return `<div class="topic-card">
+        <div class="topic-head">
+          <h3>Room ${t.room} · ${esc(t.topic)}</h3>
+          <span class="muted">${n} room record${n === 1 ? "" : "s"} · ${qTotal} quiz answer${qTotal === 1 ? "" : "s"}</span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="ml">Avg room score</div>
+            <div class="mv">${avgPct != null ? avgPct + "%" : "—"}</div>
+            <div class="bar"><i class="${avgPct >= 75 ? "ok" : avgPct >= 60 ? "warn" : ""}" style="width:${avgPct || 0}%"></i></div>
+            <div class="ms">Points / max points</div>
+          </div>
+          <div class="metric">
+            <div class="ml">First try</div>
+            <div class="mv">${firstPct != null ? firstPct + "%" : "—"}</div>
+            <div class="bar"><i class="ok" style="width:${firstPct || 0}%"></i></div>
+            <div class="ms">${n ? `${roomRows.filter(r => r.first_try).length} of ${n}` : "—"}</div>
+          </div>
+          <div class="metric">
+            <div class="ml">Hint used</div>
+            <div class="mv">${hintPct != null ? hintPct + "%" : "—"}</div>
+            <div class="bar"><i class="warn" style="width:${hintPct || 0}%"></i><i class="auto" style="width:${autoPct || 0}%" title="Auto-hint"></i></div>
+            <div class="ms">${n ? `${hintCnt} used (${autoCnt} auto · ${autoPct}%)` : "—"}</div>
+          </div>
+          <div class="metric">
+            <div class="ml">Avg time</div>
+            <div class="mv">${esc(fmtDur(avgSecs))}</div>
+            <div class="ms">${timed.length ? `Across ${timed.length} room${timed.length === 1 ? "" : "s"}` : "—"}</div>
+          </div>
+          <div class="metric">
+            <div class="ml">Quiz correct</div>
+            <div class="mv">${quizPct != null ? quizPct + "%" : "—"}</div>
+            <div class="bar"><i class="${quizPct >= 75 ? "ok" : "warn"}" style="width:${quizPct || 0}%"></i></div>
+            <div class="ms">${qTotal ? `${qOk} of ${qTotal}` : "No quiz data"}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  /* ---------- Room targets tab ---------- */
+  function renderTargets() {
+    const byRoom = {};
+    state.settings.forEach(s => { byRoom[s.room] = s; });
+    $("#targetsBody").innerHTML = TOPICS.map(t => {
+      const row = byRoom[t.room] || { room: t.room, topic: t.topic, target_seconds: null, updated_at: null };
+      return `<tr data-target-row="${t.room}">
+        <td><b>Room ${t.room}</b></td>
+        <td>${esc(row.topic || t.topic)}</td>
+        <td>
+          <div class="target-row">
+            <input type="text" id="tgtIn-${t.room}" value="${esc(fmtTargetInput(row.target_seconds))}" placeholder="No target" aria-label="Room ${t.room} target time (mm:ss)" inputmode="numeric">
+            <button type="button" class="ghost sm" data-clear-tgt="${t.room}">Clear</button>
+          </div>
+          <div class="row-msg" id="tgtMsg-${t.room}" aria-live="polite"></div>
+        </td>
+        <td class="muted" id="tgtUpd-${t.room}">${esc(fmtDateTime(row.updated_at))}</td>
+        <td><button type="button" class="primary sm" data-save-tgt="${t.room}">Save</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  async function saveTarget(room) {
+    const inp = $("#tgtIn-" + room);
+    const msg = $("#tgtMsg-" + room);
+    const btn = document.querySelector(`[data-save-tgt="${room}"]`);
+    const parsed = parseTargetInput(inp.value);
+    if (!parsed.ok) {
+      msg.className = "row-msg bad";
+      msg.textContent = parsed.error;
+      inp.focus();
+      return;
+    }
+    msg.className = "row-msg";
+    msg.textContent = "Saving…";
+    btn.disabled = true;
+    const nowIso = new Date().toISOString();
+    try {
+      const { error } = await sb
+        .from("room_settings")
+        .update({
+          target_seconds: parsed.value,
+          updated_at: nowIso,
+          updated_by: state.user.id
+        })
+        .eq("room", room);
+      if (error) throw error;
+      const existing = state.settings.find(s => s.room === room);
+      if (existing) {
+        existing.target_seconds = parsed.value;
+        existing.updated_at = nowIso;
+      }
+      inp.value = fmtTargetInput(parsed.value);
+      $("#tgtUpd-" + room).textContent = fmtDateTime(nowIso);
+      msg.className = "row-msg ok";
+      msg.textContent = parsed.value == null ? "Saved (No target) ✓" : `Saved (${fmtTargetInput(parsed.value)}) ✓`;
+    } catch (err) {
+      msg.className = "row-msg bad";
+      msg.textContent = "Save failed: " + (err && err.message ? err.message : "check permissions");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* ---------- Tabs & events ---------- */
+  function setTab(tab) {
+    state.tab = tab;
+    ["results", "topics", "targets"].forEach(k => {
+      const cap = k[0].toUpperCase() + k.slice(1);
+      $("#tab" + cap).setAttribute("aria-selected", String(k === tab));
+      $("#pane" + cap).classList.toggle("hidden", k !== tab);
+    });
+    if (tab === "results") renderResults();
+    else if (tab === "topics") renderTopics();
+    else renderTargets();
+  }
+
+  function renderAllTabs() {
+    renderResults();
+    renderTopics();
+    renderTargets();
+  }
+
+  function syncDateInputs() {
+    $("#fFrom").value = state.filters.from;
+    $("#tFrom").value = state.filters.from;
+    $("#fTo").value = state.filters.to;
+    $("#tTo").value = state.filters.to;
+  }
+
+  $("#loginForm").onsubmit = async e => {
+    e.preventDefault();
+    const email = ($("#loginEmail").value || "").trim();
+    const password = $("#loginPass").value || "";
+    const msg = $("#loginMsg");
+    const btn = $("#loginBtn");
+    if (!email || !password) {
+      msg.textContent = "Enter both your email and password.";
+      return;
+    }
+    msg.textContent = "";
+    btn.disabled = true;
+    btn.textContent = "Signing in…";
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.textContent = friendlyAuthError(error);
+        return;
+      }
+      $("#loginPass").value = "";
+      await handleSession(data.session);
+    } catch (err) {
+      msg.textContent = friendlyAuthError(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sign in";
+    }
+  };
+
+  $("#signOutBtn").onclick = doSignOut;
+  $("#noAccessSignOut").onclick = doSignOut;
+  $("#refreshBtn").onclick = loadAdminData;
+
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.onclick = () => setTab(b.dataset.tab);
+  });
+
+  $("#fFrom").onchange = e => { state.filters.from = e.target.value; state.page = 1; syncDateInputs(); renderResults(); renderTopics(); };
+  $("#fTo").onchange = e => { state.filters.to = e.target.value; state.page = 1; syncDateInputs(); renderResults(); renderTopics(); };
+  $("#tFrom").onchange = e => { state.filters.from = e.target.value; state.page = 1; syncDateInputs(); renderResults(); renderTopics(); };
+  $("#tTo").onchange = e => { state.filters.to = e.target.value; state.page = 1; syncDateInputs(); renderResults(); renderTopics(); };
+  $("#fStatus").onchange = e => { state.filters.status = e.target.value; state.page = 1; renderResults(); };
+  $("#fPassed").onchange = e => { state.filters.passed = e.target.value; state.page = 1; renderResults(); };
+  $("#fSearch").oninput = e => { state.filters.search = e.target.value; state.page = 1; renderResults(); };
+
+  $("#clearFiltersBtn").onclick = () => {
+    state.filters = { from: "", to: "", status: "all", passed: "all", search: "" };
+    state.page = 1;
+    syncDateInputs();
+    $("#fStatus").value = "all";
+    $("#fPassed").value = "all";
+    $("#fSearch").value = "";
+    renderResults();
+    renderTopics();
+  };
+  $("#tClearBtn").onclick = () => {
+    state.filters.from = "";
+    state.filters.to = "";
+    state.page = 1;
+    syncDateInputs();
+    renderResults();
+    renderTopics();
+  };
+
+  $("#prevPageBtn").onclick = () => { if (state.page > 1) { state.page--; renderResults(); } };
+  $("#nextPageBtn").onclick = () => {
+    const maxPage = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+    if (state.page < maxPage) { state.page++; renderResults(); }
+  };
+
+  $("#exportCsvBtn").onclick = () => {
+    applyFilters();
+    const csv = buildCsv(state.filtered, state.roomsByRun);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `case-closed-results-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  $("#runsBody").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-run]");
+    if (tr) openDetail(tr.dataset.run);
+  });
+  $("#runsBody").addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      const tr = e.target.closest("tr[data-run]");
+      if (tr) { e.preventDefault(); openDetail(tr.dataset.run); }
+    }
+  });
+
+  $("#targetsBody").addEventListener("click", e => {
+    const clr = e.target.closest("[data-clear-tgt]");
+    if (clr) {
+      const r = +clr.dataset.clearTgt;
+      $("#tgtIn-" + r).value = "";
+      $("#tgtMsg-" + r).textContent = "";
+      return;
+    }
+    const sv = e.target.closest("[data-save-tgt]");
+    if (sv) saveTarget(+sv.dataset.saveTgt);
+  });
+  $("#targetsBody").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const tr = e.target.closest("tr[data-target-row]");
+      if (tr) { e.preventDefault(); saveTarget(+tr.dataset.targetRow); }
+    }
+  });
+
+  $("#detailClose").onclick = closeDetail;
+  $("#detailModal").addEventListener("click", e => { if (e.target === $("#detailModal")) closeDetail(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && $("#detailModal").classList.contains("on")) closeDetail(); });
+
+  /* ---------- Boot ---------- */
+  sb.auth.getSession().then(({ data }) => handleSession(data && data.session));
+})();
+</script>
+</body>
+</html>
