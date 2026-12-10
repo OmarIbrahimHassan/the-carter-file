@@ -21,7 +21,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Claude owns the schema (Supabase connector). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
 
 ## Tech
-- One file, `index.html` (~963 lines, ~170 KB, many long lines). No build step.
+- One file, `index.html` (~994 lines, ~174 KB, many long lines). No build step.
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
 - Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
 - Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
@@ -32,6 +32,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Camera: orbit (`camYawT`/`camPitchT`/`camDistT`) with wall ray `camRay`. Follow camera eases behind hero (`yaw+π`) while moving forward (`CAM_FOLLOW=2.4`, paused `CAM_PAUSE=2s` after drag or ←/→ `CAM_TURN=1.8` turn); `C` recenters (`CAM_RECENTER=8`, pitch `0.3`); standing still by a non-door interactable for `0.4s` nudges ≤30° (`NUDGE_MAX`) toward it.
 - Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`). `vis(it)` decides what can be used where.
 - Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat`.
+- Tracking hookup in `index.html`: `const SB={url,key}` + `TRACK` (in-memory only, never localStorage) + 8 s fail-safe `sbRpc()` calling `start_run`, `get_room_targets`, `save_room`, `finish_run` via plain `fetch`. `QUIZ[k][4]` holds the room topic string.
 - Game state is the single object `S`.
 
 ## Scoring (must match docs/GAME_DESIGN.md)

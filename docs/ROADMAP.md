@@ -29,6 +29,8 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 - Room 3 check "Is the company properly registered? → Yes".
 - Room 3 quote shown as empty (brief said vague). Now consistent in all three places; check 5 answer reworded: "No. The \"Services included\" field is empty, and no scope or sites are given." (R-01)
 - Room 5: Sara as go-between for two competitors.
+- Start-form retention note: "Your ID, name and results are kept for 12 months for compliance training records." (BRIEF-004)
+- Case Closed offline save fallback note: "Your results could not be saved. Please tell Risk & Compliance." (BRIEF-004)
 - **Waiting:** the real "How to report" channels.
 
 ## Decisions needed

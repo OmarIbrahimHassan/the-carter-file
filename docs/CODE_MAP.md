@@ -1,6 +1,6 @@
 # CODE_MAP — where things live in `index.html`
 
-_Line numbers are as of 2026-12-09 (963 lines) and will drift. Search for the **anchor** first, then read only that range. Update this file when code moves._
+_Line numbers are as of 2026-12-10 (994 lines) and will drift. Search for the **anchor** first, then read only that range. Update this file when code moves._
 
 ## Head and HUD
 | Lines | Anchor | What |
@@ -18,15 +18,15 @@ _Line numbers are as of 2026-12-09 (963 lines) and will drift. Search for the **
 | 257–263 | `const PLAIN=` | Plain-language topic, summary and rule text per room (merged into ROOMS) |
 | 264 | `ROOMS[0].links=` | Clue connections for the evidence board (R1, R5) |
 | 265–266 | `const DLG=` | Phone chats with David (rooms 3 and 4; keys are room index 2, 3) |
-| 267 | `const MAXPTS=` | Score total and pass mark |
-| 268–269 | `allFound`, `nFound` | Room completion checks |
-| 270–272 | `const PORTAL=` | Room 3 supplier record tabs (profile, checks, quote) |
-| 273 | `const CAPS=` | Room 5 call captions; 4th element `1` marks the line that crosses |
-| 274 | `const QUIZ=` | 10 quiz questions: [question, options, correct index, explanation] |
-| 275–276 | `const ORDER=`, `const ACTIONS=` | Report step 2 incidents and actions |
-| 278 | `const S=` | All game state |
-| 280–283 | `const TMR=` / `function tmark` | Hidden `?timer` play-time HUD and splits |
-| 285–292 | `function award`, `HINT1`, `markFound` | Points pop-ups, hint texts (`HINT1`/`useHint`), clue found |
+| 267–273 | `const GAME_VER=` / `const SB=` / `const MAXPTS=` | Game version, Supabase config (`SB`), in-memory `TRACK` state, fail-safe `sbRpc()`, `roomMax()`, `MAXPTS`/`PASS` |
+| 274–275 | `allFound`, `nFound` | Room completion checks |
+| 276–278 | `const PORTAL=` | Room 3 supplier record tabs (profile, checks, quote) |
+| 279 | `const CAPS=` | Room 5 call captions; 4th element `1` marks the line that crosses |
+| 280 | `const QUIZ=` | 10 quiz questions: [question, options, correct index, explanation, topic] |
+| 281–282 | `const ORDER=`, `const ACTIONS=` | Report step 2 incidents and actions |
+| 284 | `const S=` | All game state (including `autoHint`, `roomPts`, `roomStart`, `roomSecs`, `wrongCnt`, `quizLog`) |
+| 287–290 | `const TMR=` / `function tmark` | Hidden `?timer` play-time HUD and splits |
+| 291–298 | `function award`, `HINT1`, `useHint`, `markFound` | Points pop-ups & per-room point attribution, hint texts (`HINT1`/`useHint` manual + auto), clue found |
 | 294–311 | `phoneRender`, `phoneMsg`, `ROOMMSG`, `speakLines` | Phone UI, messages on entering rooms, speech synthesis |
 | 312–336 | `function objective`, `hud`, `TLINE`, `notebook` | Objective text, HUD, notebook timeline and deductions |
 
@@ -50,15 +50,15 @@ _Line numbers are as of 2026-12-09 (963 lines) and will drift. Search for the **
 ## Input, loop, sound
 | Lines | Anchor | What |
 |---|---|---|
-| 645–677 | `/* ---------- MOVEMENT` | Walkable areas, collision `ok()`, unlock, keyboard (`C` recenter)/joystick/pointer drag, `findNear`, `label`, `interact` |
-| 679–747 | `/* ---------- LOOP` | Main loop: `WALK`/`RUN` & `CAM_*`/`NUDGE_*` constants, substepped collision, follow camera, ←/→ turn, C recenter, look-at nudge, camera wall collision, glow, guide target |
-| 749–813 | `/* ================= SOUND` | `SFX`: effects, procedural music `THEMES`, mute, hint button, drama, phone and sound buttons |
+| 651–685 | `/* ---------- MOVEMENT` | Walkable areas, collision `ok()`, unlock, `keyOf(e)` keyboard (`C` recenter)/joystick/pointer drag, `findNear`, `label`, `interact` |
+| 687–756 | `/* ---------- LOOP` | Main loop: `WALK`/`RUN` & `CAM_*`/`NUDGE_*` constants, substepped collision, follow camera, ←/→ turn, C recenter, look-at nudge, camera wall collision, auto-hint target-time check, glow, guide target |
+| 758–822 | `/* ================= SOUND` | `SFX`: effects, procedural music `THEMES`, mute, hint button, drama, `showHint`, phone and sound buttons |
 
 ## Overlays and ending
 | Lines | Anchor | What |
 |---|---|---|
-| 815–834 | `/* ================= OVERLAYS` | `openOv`, `closeOv`, `fadeTo`, `enterRoom`, `exitRoom`, `solve`, `bad`, `cardHTML`, `bindCommon` |
-| 836–920 | `function renderOv` | Switch on `o.k`: `reveal`, `screen`, `termlocked`, `reset`, `clue` (all modes), `board`, `box`, `portal` (+ `CHECKS0`), `video`, `desk`, `closed` |
-| 922–939 | `function report` | Speak Up desk: timeline, findings, quiz |
-| 941–955 | `function summaryHTML`, `closedOv` | Per-room table, Case Closed screen, How to report (empty) |
-| 957–958 | `drawScreen();hud()` | Boot |
+| 824–845 | `/* ================= OVERLAYS` | `openOv`, `flush`, `saveRoomResult`, `closeOv`, `fadeTo`, `enterRoom`, `exitRoom`, `solve`, `bad`, `cardHTML`, `bindCommon` |
+| 847–947 | `function renderOv` | Switch on `o.k`: `start` (ID/name form), `reveal`, `screen`, `termlocked`, `reset`, `clue` (all modes), `board`, `box`, `portal` (+ `CHECKS0`), `video`, `desk`, `closed` |
+| 949–966 | `function report` | Speak Up desk: timeline, findings, quiz (logs `quizLog` with topics) |
+| 968–987 | `function summaryHTML`, `closedOv` | Per-room table, Case Closed screen, once-only `finish_run` call, offline save note, How to report (empty) |
+| 989–990 | `openOv({k:"start"})` | Boot (shows start form before play) |

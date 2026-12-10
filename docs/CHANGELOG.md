@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.4.0 · 2026-12-10
+- Start-screen sign-in form (Employee ID + Full name required, with 12-month retention notice), Supabase completion tracking (`start_run`, `save_room`, `finish_run`, `get_room_targets`) with offline fail-safe notice, per-question quiz topic mapping, and automatic room hint when a player passes an admin-set target time (R-18, R-21, D-011–D-013, D-018, D-020).
+
 ## 0.3.1 · 2026-12-10
 - Keyboard controls (WASD, E, C) now work on any keyboard layout, including Arabic: letter keys are read by physical position.
 
