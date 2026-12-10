@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.3.1 · 2026-12-10
+- Keyboard controls (WASD, E, C) now work on any keyboard layout, including Arabic: letter keys are read by physical position.
+
 ## 0.3.0 · 2026-12-09
 - Camera improvements (R-23, D-019): follow camera swings behind the character while moving forward (pauses ~2 s after drag or arrow turns; stays steady on pure strafe/backpedal), ←/→ turn the view, C recenters behind the character, gentle look-at nudge (≤30°) toward nearby clues/desks/screens when standing still (never doors), and updated controls hint.
 

@@ -649,8 +649,10 @@ const LOBBYBLOCKS=[[-3.3,3.3,-8,VOISZ+.85]];const LOBBYCIRC=[[0,TZ,2.5],[spx,spz
 const ok=(x,z)=>AREAS.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)&&(S.inside>=0||x>=14||(x>10&&z>2.4&&z<7.6)||(Math.hypot(x,z-LZ)<LBR-.75&&!LOBBYCIRC.some(([cx,cz,r])=>Math.hypot(x-cx,z-cz)<r+.3)))&&!blocks.concat(LOBBYBLOCKS).some(([a,b,c,d])=>x>a-.3&&x<b+.3&&z>c-.3&&z<d+.3);
 function unlock(n){S.unlocked=Math.max(S.unlocked,n);AREAS=areas();doors.forEach((d,i)=>{if(i<S.unlocked){d.lamp.material.color.set(0x33dd77);d.lamp.material.emissive.set(0x33dd77)}})}
 
-const keys={},clearKeys=()=>{for(const k in keys)keys[k]=0};addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(S.ov){if(k==="escape")closeOv();return}if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))return;keys[k]=1;keys.shift=e.shiftKey?1:0;if(k==="c"&&!S.trans&&!e.repeat){recenter=1;camPause=0;nudgeBase=null;nudgeT=0}if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
-addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=0;keys.shift=e.shiftKey?1:0});addEventListener("blur",clearKeys);
+/* Letter keys by physical position (e.code), so WASD/E/C work on Arabic, French or any layout */
+const keyOf=e=>/^Key[A-Z]$/.test(e.code||"")?e.code.slice(3).toLowerCase():(e.key||"").toLowerCase();
+const keys={},clearKeys=()=>{for(const k in keys)keys[k]=0};addEventListener("keydown",e=>{const k=keyOf(e);if(S.ov){if(k==="escape")closeOv();return}if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable))return;keys[k]=1;keys.shift=e.shiftKey?1:0;if(k==="c"&&!S.trans&&!e.repeat){recenter=1;camPause=0;nudgeBase=null;nudgeT=0}if(["e","enter"," "].includes(k)){e.preventDefault();interact()}if(k.startsWith("arrow"))e.preventDefault()});
+addEventListener("keyup",e=>{keys[keyOf(e)]=0;keys.shift=e.shiftKey?1:0});addEventListener("blur",clearKeys);
 let joy={x:0,y:0};const J=$("#joy"),K=$("#knob");
 const jm=e=>{const t=e.touches[0],r=J.getBoundingClientRect();let dx=t.clientX-r.left-60,dy=t.clientY-r.top-60;const l=Math.hypot(dx,dy);if(l>45){dx*=45/l;dy*=45/l}joy={x:dx/45,y:dy/45};K.style.transform=`translate(${dx}px,${dy}px)`};
 J.addEventListener("touchstart",e=>{e.preventDefault();jm(e)},{passive:false});J.addEventListener("touchmove",e=>{e.preventDefault();jm(e)},{passive:false});J.addEventListener("touchend",()=>{joy={x:0,y:0};K.style.transform=""});
