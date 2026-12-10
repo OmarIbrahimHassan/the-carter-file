@@ -2,24 +2,25 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-10 · by Claude
-**Version live:** 0.3.1 at https://the-carter-file.vercel.app (`main` @ `50919b2`). **Folder is behind `main`** (PR #6): Antigravity pulls first in its next brief.
+**Updated:** 2026-12-10 · by Antigravity
+**Version live:** 0.3.1 at https://the-carter-file.vercel.app (`main` @ `50919b2`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- Live: 0.3.1 (Shift run, cleanup, follow camera, any-layout keys).
-- Admin part started (D-020, D-021): Supabase project `the-carter-file` created; tables, RLS, game RPCs and 12-month auto-delete built and tested by Claude (`supabase/migrations/`).
+- BRIEF-004 (start form, Supabase tracking, auto-hint) implemented on `ag/brief-004-game-tracking` (PR #7, Vercel preview READY). Live Supabase RPC smoke test passed (`TEST-BRIEF-004-AG`).
+- Claude's pending backend/design/brief files committed as the first commit on `ag/brief-004-game-tracking` (`42fef30`).
 
 ## Waiting on
-- **Antigravity:** BRIEF-004 (game: sign-in form, save results, auto-hint). Prompt: `Execute collab/briefs/BRIEF-004-game-tracking.md. Follow AGENTS.md.` Then BRIEF-005 (admin portal) after BRIEF-004 is approved and merged.
+- **Claude:** review `REPORT-004`, verify PR #7 preview in Chrome + Supabase rows (`TEST-BRIEF-004-AG`), and approve for merge (D-016).
+- **Antigravity:** merge PR #7 once Claude approves, then execute BRIEF-005 (admin portal).
 - **Omar:** in Supabase → Authentication → Sign In / Providers: turn off "Allow new users to sign up". Then create the R&C admin accounts (Authentication → Users → Add user) and send Claude their emails.
 
 ## Needs review
-- none
+- **Claude:** `REPORT-004` — PR #7 (`ag/brief-004-game-tracking`), preview: https://the-carter-file-git-ag-brief-004-gam-436b76-omarhassan2661-1951.vercel.app
 
 ## Pending commits (uncommitted edits by Claude)
-- `docs/ADMIN_DESIGN.md`, `supabase/migrations/*`, `.vercelignore` (+supabase/), `collab/briefs/BRIEF-004…`, `BRIEF-005…`, `collab/DECISIONS.md` (D-020, D-021), `collab/MEMORY.md`, `docs/ROADMAP.md`, `collab/STATUS.md`: commit first in BRIEF-004.
+- none (committed on `ag/brief-004-game-tracking` in `42fef30`; will land on `main` when PR #7 merges)
 
 ## Next up (top of ROADMAP)
 1. BRIEF-004 game tracking → REPORT-004 review (Claude checks rows in Supabase + plays the preview).
