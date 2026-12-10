@@ -60,5 +60,17 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** with three fixes Claude made on this branch · 2026-12-11 · Claude. Claude merges PR #8.
+Code read: no sign-up form, publishable key only, explicit `runs` columns (no `token`), admin check before any data load, every player-typed value goes through `esc()` before `innerHTML`.
+Live checks (Omar's Chrome, signed in as test@vois.com; test data seeded by Claude):
+1. Non-admin: signed in before being added to `admins` → "No access" screen, no data (Omar's screenshot).
+2. Results: 3 started / 2 finished / 50% pass / avg 162.5 = (205+120)/2 ✓. Arabic name displays correctly. A name `<img src=x onerror=alert(1)>` shows as plain text (no script).
+3. Detail panel: rooms (points, first try, wrong, Manual/Auto hint, times 2:30…5:20) and quiz by topic match the seeded data exactly.
+4. Topics: all five cards match a hand calculation (room % 77/66/66/71/84, first try, hints incl. auto, avg times 4:35/5:55/7:00/5:10/3:45, quiz %).
+5. Room targets: 0:10 refused ("must be between 0:30 and 120:00"); 4:00 saved; the game's `get_room_targets` returns 240 for room 2.
+"Total time 0:00" on seeded runs is correct (they were created and finished in the same instant).
+Fixes made by Claude:
+- CSV export: cells starting with = + - @ (tab, CR) are prefixed with an apostrophe, so player-typed text can't run as an Excel formula.
+- Paging: `runs` ordered by `started_at, id` and `run_rooms` by `run_id, room`, so 1,000-row pages never skip or repeat rows.
+- Topics tab: added the "Speaking up (quiz only)" card for quiz Q2 (asked in the brief).
+Not run live: the CSV download itself (needs a file download on Omar's machine; the builder was unit-tested: BOM, Arabic, quotes, formula guard), Edge, phone-size layout.

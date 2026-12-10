@@ -12,12 +12,11 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - BRIEF-005 (admin portal at `/admin`, `admin.html`) implemented on `ag/brief-005-admin-portal` (PR #8, Vercel preview READY). `index.html` untouched.
 
 ## Waiting on
-- **Claude:** review `REPORT-005` and test PR #8 preview (`/admin`) with test admin / non-admin accounts and test runs.
-- **Antigravity:** merge PR #8 once Claude approves (D-016).
-- **Omar:** Supabase → Authentication: turn off "Allow new users to sign up"; create R&C admin users and send Claude their emails.
+- **Omar:** sign in at https://the-carter-file.vercel.app/admin (test@vois.com) and look around; send Claude the real R&C admin emails after creating their users. Confirm public sign-up is off.
+- **Antigravity:** `git checkout main && git pull` before the next brief.
 
 ## Needs review
-- **Claude:** `REPORT-005` — PR #8 (`ag/brief-005-admin-portal`), preview: https://the-carter-file-git-ag-brief-005-adm-bdb380-omarhassan2661-1951.vercel.app/admin
+- none (REPORT-005 approved and merged by Claude 2026-12-11)
 
 ## Pending commits (uncommitted edits by Claude)
 - none
