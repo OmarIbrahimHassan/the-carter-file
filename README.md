@@ -8,9 +8,10 @@ Open `index.html` in Chrome or Edge (needs an internet connection for Three.js a
 ## Repo map
 ```
 index.html                 the game (single file, Three.js 0.147)
+admin.html                 R&C admin portal served at /admin (results, topics, CSV, room targets)
 AGENTS.md                  standing rules for Antigravity (auto-loaded) and Claude
 CLAUDE.md                  Claude's role and session routine
-vercel.json / .vercelignore  hosting: only the game is deployed
+vercel.json / .vercelignore  hosting: only the game and /admin portal are deployed
 collab/
   STATUS.md                where we are, the edit lock, resume prompts
   MEMORY.md                stable facts and gotchas (read before code)

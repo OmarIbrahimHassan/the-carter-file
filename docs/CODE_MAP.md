@@ -62,3 +62,24 @@ _Line numbers are as of 2026-12-10 (994 lines) and will drift. Search for the **
 | 949–966 | `function report` | Speak Up desk: timeline, findings, quiz (logs `quizLog` with topics) |
 | 968–987 | `function summaryHTML`, `closedOv` | Per-room table, Case Closed screen, once-only `finish_run` call, offline save note, How to report (empty) |
 | 989–990 | `openOv({k:"start"})` | Boot (shows start form before play) |
+
+---
+
+# CODE_MAP — `admin.html` (Admin Portal at `/admin`)
+
+_Line numbers as of 2026-12-10 (1,077 lines). Self-contained single file; no build step._
+
+| Lines | Anchor | What |
+|---|---|---|
+| 1–169 | `<style>` | Styles matching the game (IBM Plex Sans, Special Elite, KPI cards, scrollable tables, topic bars, detail modal, ≥44 px targets, reduced motion) |
+| 171–212 | `class="topbar"` / `id="viewSignIn"` / `id="viewNoAccess"` | Persistent header (email + Sign out), loading card, Sign in form (no sign-up), No access screen |
+| 214–341 | `id="viewAdmin"` | Tab bar (Results, Topics, Room targets) + all 3 tab panels |
+| 343–348 | `id="detailModal"` | Run detail modal (5 rooms table + quiz by topic) |
+| 350–385 | `@supabase/supabase-js` | Pinned `@supabase/supabase-js@2.120.0`, `SB` config, `TOPICS`, explicit column lists (`RUN_COLS` excludes `token`), `state` |
+| 387–514 | `/* ---------- Formatting` | Date/duration formatting, `parseTargetInput` (0:30–120:00), `runStatus` (>24 h Not finished), `buildCsv` (UTF-8 BOM, per-room columns) |
+| 516–615 | `/* ---------- Views & Auth` | View switching, friendly auth errors, paginated `fetchAll`, `loadAdminData`, `handleSession` (`admins` check), `doSignOut` |
+| 617–692 | `/* ---------- Results tab` | Filter/search/paging (50/page), 4 KPI summary cards, runs table |
+| 694–783 | `/* ---------- Detail modal` | `openDetail` / `closeDetail`: run metadata, 5-room breakdown, quiz by topic |
+| 785–863 | `/* ---------- Topics tab` | 5-topic aggregates over finished runs in date range (avg room %, first try %, hint/auto %, avg time, quiz %) + CSS bars |
+| 865–927 | `/* ---------- Room targets tab` | 5-row mm:ss target editor, validation, per-row `room_settings` update |
+| 929–1075 | `/* ---------- Tabs & events` / `/* ---------- Boot` | Form submit, filter/tab/CSV/modal/target event handlers, initial `getSession()` boot |

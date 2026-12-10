@@ -18,7 +18,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 ## Supabase (admin part)
 - Project `the-carter-file`, ref `kbcjbzujvvmntdmfqueo`, URL https://kbcjbzujvvmntdmfqueo.supabase.co, Frankfurt, free plan (pauses after ~1 week idle). Publishable key `sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb` (public by design). No secret key anywhere in the repo.
 - Tables `runs`, `run_rooms`, `room_settings`, `admins`, all RLS on. Players write only through RPCs `start_run`, `save_room`, `finish_run`, `get_room_targets` (token-checked). Admins read via RLS (`is_admin()`). `runs.token` is never readable. Daily cron deletes runs >12 months.
-- Claude owns the schema (Supabase connector). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
+- Claude owns the schema (Supabase connector). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, `@supabase/supabase-js@2.120.0` from jsdelivr, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
 
 ## Tech
 - One file, `index.html` (~994 lines, ~174 KB, many long lines). No build step.

@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 0.5.0 · 2026-12-10
+- Added the R&C admin portal at `/admin` (`admin.html`, R-20, R-21, D-012, D-018, D-020): Supabase email/password sign-in with `admins` RLS gate, Results dashboard (KPIs, filters, search, 50-row paging, run detail modal, UTF-8 BOM CSV export), Topics breakdown with bars, and per-room target time editor (`0:30`–`120:00` or No target).
+
 ## 0.4.0 · 2026-12-10
 - Start-screen sign-in form (Employee ID + Full name required, with 12-month retention notice), Supabase completion tracking (`start_run`, `save_room`, `finish_run`, `get_room_targets`) with offline fail-safe notice, per-question quiz topic mapping, and automatic room hint when a player passes an admin-set target time (R-18, R-21, D-011–D-013, D-018, D-020).
 
