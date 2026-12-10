@@ -14,6 +14,7 @@ The player is one employee. A lobby announcement says Carter Solutions is the ne
 3. **Fictional:** all names, companies and amounts are invented.
 
 ## How it plays
+- **Start form (required):** Before play begins, players enter their Employee ID (1–40 chars) and Full name (1–80 chars) and see a 12-month retention notice. The game starts a tracked run in Supabase and fetches admin-configured room target times; if Supabase is unreachable, the player can still play and the Case Closed screen notes that results could not be saved.
 - Browser game; third-person character; WASD/↑↓ to walk (hold Shift to run), ←/→ to turn, C to recenter, drag to look, scroll to zoom, E/click to interact. The camera follows behind while moving forward (pauses ~2 s after drag/arrow turns) and gently nudges (≤30°) toward nearby clues when standing still. Touch: joystick, drag to look, and an Interact button.
 - **Lobby:** round VOIS-style atrium (marble, wood slats, red light walls, central tree, `_VOIS` wall). Announcement screen starts the case; Speak Up desk ends it.
 - **Corridor:** five doors; each unlocks when the room before is solved.
@@ -21,7 +22,8 @@ The player is one employee. A lobby announcement says Carter Solutions is the ne
 - **Evidence box** opens once every clue is found; the player picks what should have happened.
 - **Notebook:** deductions, timeline, evidence collected; some rooms ask to connect two clues.
 - **Phone:** messages from David and colleagues; in Rooms 3 and 4 the last clue is a chat with David.
-- **Hints:** one fixed hint per room, on request.
+- **Hints & auto-hint:** one fixed hint per room, on request (no score cost). If an admin has set a target time for a room and the player passes it without having used the hint, the hint appears automatically with a gentle "Taking a while? Here's a hint." prompt (no score change).
+- **Tracking:** each completed room saves points, max points, first-try status, wrong-answer count, hint/auto-hint flags, and elapsed seconds via Supabase RPC (`save_room`); Case Closed saves total score, rank, quiz count, and per-question topic results once (`finish_run`).
 - **Sound:** a music theme per room, sound effects, spoken voicemails and calls (browser voices) with captions.
 
 ## The five rooms

@@ -127,3 +127,15 @@ Context: Drag-only camera is awkward for non-gamers; S makes the character face 
 Decision: Follow camera on by default (no setting). ←/→ turn the view instead of strafing. C recenters. Small look-at nudge (≤30°) toward a clue when standing next to it. No pinch zoom for now. No pointer-lock / first-person mouse look.
 Consequences: BRIEF-003. Controls hint changes. Pinch zoom stays a candidate for the mobile pass (R-13).
 
+## D-020 · Start the admin part now
+2026-12-10 · accepted · Omar · Supersedes the order in D-012 ("game edits first")
+Context: Omar chose the admin side over further game edits (self-hosting libraries, mobile, save progress, how-to-play card, performance, accessibility stay on the ROADMAP).
+Decision: Build tracking (R-18), admin portal (R-20) and room target times (R-21) next, following `docs/ADMIN_DESIGN.md`.
+Consequences: Backend first (tables + RLS + functions + retention), then game hookup, then portal. The publishable Supabase key may live in the page (it is public by design, RLS protects data); the secret/service-role key never goes in the repo or the page.
+
+## D-021 · Supabase setup for the admin part
+2026-12-10 · accepted · Omar
+Context: Choices from docs/ADMIN_DESIGN.md.
+Decision: New free Supabase project `the-carter-file` (Frankfurt). Admins use email + password; Omar creates accounts in the dashboard, Claude adds them to `admins`; public sign-up off. Claude builds and owns the backend (migrations in `supabase/migrations/`); Antigravity builds the game hookup and the portal. Unfinished runs are recorded.
+Consequences: Free projects pause after about a week with no activity (wake from the dashboard; consider Pro before rollout). Any schema change goes through Claude as a new migration file.
+

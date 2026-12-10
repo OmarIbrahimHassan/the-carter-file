@@ -2,32 +2,33 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-09 · by Claude
-**Version live:** 0.2.1 at https://the-carter-file.vercel.app (`main` @ `bfae3b8`). Folder is in sync with `main`.
+**Updated:** 2026-12-10 · by Antigravity
+**Version live:** 0.3.1 at https://the-carter-file.vercel.app (`main` @ `50919b2`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** free
 
 ## Now
-- BRIEF-003 (follow camera, ←/→ turning, C recenter, look-at nudge) implemented on `ag/brief-003-follow-camera` (PR #5, Vercel preview READY).
-- Claude's pending doc edits committed as the first commit on `ag/brief-003-follow-camera` (`f8a62f7`).
+- BRIEF-004 (start form, Supabase tracking, auto-hint) implemented on `ag/brief-004-game-tracking` (PR #7, Vercel preview READY). Live Supabase RPC smoke test passed (`TEST-BRIEF-004-AG`).
+- Claude's pending backend/design/brief files committed as the first commit on `ag/brief-004-game-tracking` (`42fef30`).
 
 ## Waiting on
-- **Antigravity:** commit Claude's review on `ag/brief-003-follow-camera`, merge PR #5, pull `main`.
-- **Omar:** play the new camera; next game edits.
+- **Antigravity:** `git checkout main && git pull`, then BRIEF-005 (admin portal). Prompt: `Execute collab/briefs/BRIEF-005-admin-portal.md. Follow AGENTS.md.`
+- **Omar:** Supabase → Authentication: turn off "Allow new users to sign up"; create R&C admin users and send Claude their emails.
 
 ## Needs review
-- none (REPORT-003 approved by Claude 2026-12-09)
+- none (REPORT-004 approved and merged by Claude 2026-12-10)
 
 ## Pending commits (uncommitted edits by Claude)
-- `collab/reports/REPORT-003.md` (Claude review), `collab/STATUS.md`: commit on `ag/brief-003-follow-camera` before merging PR #5.
+- none (committed on `ag/brief-004-game-tracking` in `42fef30`; will land on `main` when PR #7 merges)
 
 ## Next up (top of ROADMAP)
-1. BRIEF-003 → REPORT-003 review (Claude tests the preview in Chrome) → merge.
-2. Next game edits from Omar; candidates R-11, R-13, R-14, R-15, R-16.
+1. BRIEF-004 game tracking → REPORT-004 review (Claude checks rows in Supabase + plays the preview).
+2. BRIEF-005 admin portal → REPORT-005 review.
+3. Parked game edits: R-24 self-host libs, R-13 mobile, R-11 save progress, R-25 how-to-play, R-15, R-14.
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.
-- Tracking (Supabase, ID + name required, admin portal) comes after all game edits (D-012). Keep 12 months (D-013).
+- Free Supabase project pauses after ~1 week idle: wake it from the dashboard; consider Pro before rollout.
 
 ---
 

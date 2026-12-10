@@ -15,8 +15,13 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - **Vercel:** Hobby account `omarhassan2661-1951`, project `the-carter-file`, Git integration (no `.vercel/` folder). Created 2026-12-09 by Claude through Omar's Chrome (Claude in Chrome; Omar's Vercel login lives there, not in the built-in browser). Production: https://the-carter-file.vercel.app (deploys `main`). Every pushed branch gets a preview (`the-carter-file-<hash>-omarhassan2661-1951.vercel.app`); previews may ask for a Vercel login. Claude reads deployments with the Vercel connector (`open_deployments`, projectId `the-carter-file`, filter by `branch`); it cannot create projects or change settings, so dashboard changes go through Omar's Chrome.
 - Vercel only deploys a branch on a push after the project exists: to get a preview for an older branch, push a new commit (Claude's classifier blocks force-push; use an empty commit).
 
+## Supabase (admin part)
+- Project `the-carter-file`, ref `kbcjbzujvvmntdmfqueo`, URL https://kbcjbzujvvmntdmfqueo.supabase.co, Frankfurt, free plan (pauses after ~1 week idle). Publishable key `sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb` (public by design). No secret key anywhere in the repo.
+- Tables `runs`, `run_rooms`, `room_settings`, `admins`, all RLS on. Players write only through RPCs `start_run`, `save_room`, `finish_run`, `get_room_targets` (token-checked). Admins read via RLS (`is_admin()`). `runs.token` is never readable. Daily cron deletes runs >12 months.
+- Claude owns the schema (Supabase connector). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
+
 ## Tech
-- One file, `index.html` (~963 lines, ~170 KB, many long lines). No build step.
+- One file, `index.html` (~994 lines, ~174 KB, many long lines). No build step.
 - Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
 - Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
 - Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
@@ -27,6 +32,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Camera: orbit (`camYawT`/`camPitchT`/`camDistT`) with wall ray `camRay`. Follow camera eases behind hero (`yaw+π`) while moving forward (`CAM_FOLLOW=2.4`, paused `CAM_PAUSE=2s` after drag or ←/→ `CAM_TURN=1.8` turn); `C` recenters (`CAM_RECENTER=8`, pitch `0.3`); standing still by a non-door interactable for `0.4s` nudges ≤30° (`NUDGE_MAX`) toward it.
 - Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`). `vis(it)` decides what can be used where.
 - Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat`.
+- Tracking hookup in `index.html`: `const SB={url,key}` + `TRACK` (in-memory only, never localStorage) + 8 s fail-safe `sbRpc()` calling `start_run`, `get_room_targets`, `save_room`, `finish_run` via plain `fetch`. `QUIZ[k][4]` holds the room topic string.
 - Game state is the single object `S`.
 
 ## Scoring (must match docs/GAME_DESIGN.md)
@@ -39,6 +45,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Cleared in BRIEF-002 (0.2.1). Minor leftovers left untouched (outside BRIEF-002 scope): `pen`, `opts[k].c`, `.code` / `.itm .code` CSS.
 
 ## Gotchas
+- Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone.
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
 - On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.
 - Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
