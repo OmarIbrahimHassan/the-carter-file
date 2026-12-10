@@ -71,5 +71,15 @@
 ---
 
 ## Claude review
-_Filled by Claude._ Verdict: approved / changes needed · Date ·
-- …
+Verdict: **approved** with two small fixes Claude made on this branch (`fix(brief-004): …`) · 2026-12-10 · Claude. Claude merges PR #7.
+Code read: room points are tagged with their room (pending awards carry the room index), `save_room` waits until the reveal's pending points are flushed, Room 3 reset can't double count (`S.awarded`), `finish_run` is sent once, all calls have an 8 s timeout and only `console.warn`. Play again reloads the page, so each run gets a fresh start form. Room max values [37, 32, 32, 35, 37] + 70 = 243 ✓.
+Live checks on the preview (Omar's Chrome) and in Supabase:
+1. Start form shows first; empty Start → "Please enter your employee ID"; typing W/A/S/D/E/C in the ID field doesn't move the hero; submit → overlay closes and a `runs` row appears (ID, name, version 0.4.0, unfinished).
+2. Auto-hint: with Room 1 target set to 30 s, the hint popped up by itself ~30 s after first entry ("Taking a while? Here's a hint."), button turned to "Show hint", score unchanged (0 → 0).
+3. Antigravity's smoke-test row had a full finished run with room 1 saved and a 10-item quiz array; `passed` true at 243.
+4. No `[sb]` warnings; no game errors (only the Vercel preview toolbar noise).
+Fixes made by Claude:
+- The empty pink error bar under the form is now hidden until there is an error (`.sform .msg:empty{display:none}`).
+- Quiz Q2 ("You notice warning signs… best first step?") is general speak-up, so it is tagged `Speaking up` instead of Conflict of Interest; otherwise R&C's per-topic quiz stats would mix it into Conflict of Interest. BRIEF-005 now shows it as a sixth line.
+Not run live: a full room completed through gameplay, offline fallback, Case Closed save. Accepted on code reading; they will be exercised again in the BRIEF-005 review with real test runs.
+Clean-up: all `TEST-%` runs deleted and the Room 1 target reset to "no target" by Claude.

@@ -12,12 +12,11 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - Claude's pending backend/design/brief files committed as the first commit on `ag/brief-004-game-tracking` (`42fef30`).
 
 ## Waiting on
-- **Claude:** review `REPORT-004`, verify PR #7 preview in Chrome + Supabase rows (`TEST-BRIEF-004-AG`), and approve for merge (D-016).
-- **Antigravity:** merge PR #7 once Claude approves, then execute BRIEF-005 (admin portal).
-- **Omar:** in Supabase → Authentication → Sign In / Providers: turn off "Allow new users to sign up". Then create the R&C admin accounts (Authentication → Users → Add user) and send Claude their emails.
+- **Antigravity:** `git checkout main && git pull`, then BRIEF-005 (admin portal). Prompt: `Execute collab/briefs/BRIEF-005-admin-portal.md. Follow AGENTS.md.`
+- **Omar:** Supabase → Authentication: turn off "Allow new users to sign up"; create R&C admin users and send Claude their emails.
 
 ## Needs review
-- **Claude:** `REPORT-004` — PR #7 (`ag/brief-004-game-tracking`), preview: https://the-carter-file-git-ag-brief-004-gam-436b76-omarhassan2661-1951.vercel.app
+- none (REPORT-004 approved and merged by Claude 2026-12-10)
 
 ## Pending commits (uncommitted edits by Claude)
 - none (committed on `ag/brief-004-game-tracking` in `42fef30`; will land on `main` when PR #7 merges)
