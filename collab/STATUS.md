@@ -5,9 +5,10 @@ _Update this at the start and end of every session or brief. Keep it under one s
 **Updated:** 2026-12-23 · by Claude
 **Version live:** 1.0.0 at https://the-carter-file.vercel.app (`main`, 2026-12-23). To go back: 0.5.0 is `main` @ `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on `index.html`:** free
+**Lock on `index.html`:** claude · scoring and controls (branch `claude/scoring-and-controls`, waiting for Omar) · 2026-12-23
 
 ## Now
+- **Version 1.1** (D-023, proposed) is on `claude/scoring-and-controls`, not merged: scoring explained, movement and camera reworked after the first testers.
 - **Version 1.0** (D-022) merged to `main` on Omar's approval. Previews never save results.
 - BRIEF-005 (admin portal at `/admin`) is live since 0.5.0; unchanged by 1.0.
 

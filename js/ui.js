@@ -127,11 +127,11 @@ function key(k,e){const typing=e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.targ
  if(S.ov){if(k==="escape"){e.preventDefault();closeOv()}return true}if(typing)return true;if(!S.started)return true;
  if(k==="escape"){if(P.inShot())P.endShot();else if($("#phone").classList.contains("on"))phoneToggle(false);else if($("#nb").classList.contains("open"))nbToggle(false);else openOv({k:"menu"});return true}
  if(e.repeat)return false;if(k==="n"){nbToggle();return true}if(k==="p"){phoneToggle();return true}if(k==="f"){scan();return true}return false}
-/** Click or tap on an object that is close enough. */
-function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<3){bd=d;b=it}}if(b)use(b)}
+/** Click or tap: an object is walked to and opened, the floor is walked to. */
+function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<14){bd=d;b=it}}if(!S.started||S.trans||P.inShot())return;const h=P.heroPos();if(b){if(Math.hypot(h.x-b.x,h.z-b.z)<1.5||!P.walkTo(b.x,b.z,()=>use(b)))use(b);return}const f=P.floorAt(e.clientX,e.clientY);if(f)P.walkTo(f.x,f.z)}
 
 /* ---------- first steps: shown only until the player has done each thing ---------- */
-const seen=new Set();let tip=null;const TIPS=COARSE?{move:"Drag the circle on the left to walk. Push it further to run.",look:"Drag anywhere else to look around.",scan:"Press <b>Look around</b> to light up what you can inspect."}:{move:"<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, hold <kbd>Shift</kbd> to run",look:"Drag the mouse to look around",scan:"<kbd>F</kbd> lights up what you can inspect"};
+const seen=new Set();let tip=null;const TIPS=COARSE?{move:"Tap where you want to go, or drag the circle on the left to walk",look:"Drag anywhere else to look around.",scan:"Press <b>Look around</b> to light up what you can inspect."}:{move:"<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, hold <kbd>Shift</kbd> to run, or click where you want to go",look:"Drag the mouse to look around",scan:"<kbd>F</kbd> lights up what you can inspect"};
 export function coach(k,ms=14000){if(seen.has(k)||tip)return;tip=k;$("#coach").innerHTML=`<div class="c">${TIPS[k]}</div>`;clearTimeout(coach.tm);coach.tm=setTimeout(()=>coachDone(k),ms)}
 function coachDone(k){seen.add(k);if(tip===k){tip=null;$("#coach").innerHTML="";if(k==="move")setTimeout(()=>coach("look",9000),500)}}
 const coachRoom=()=>setTimeout(()=>coach("scan"),900);

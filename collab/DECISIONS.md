@@ -145,3 +145,9 @@ Consequences: Free projects pause after about a week with no activity (wake from
 Context: Omar asked for major improvements to everything: performance, gameplay, design, character motion and realism. The single file could not hold animated people or prepared lighting.
 Decision: Keep Three.js 0.147 (D-006) and no build step, but replace the single file (D-003) with plain ES modules plus self-hosted engine, fonts and assets. Use the Microsoft Rocketbox characters and motion capture (MIT). Lighting is computed ahead of time and stored with the rooms. Results are written only from the live address, so previews never touch real records. Progress survives a refresh in the same tab (sessionStorage); the name and employee ID are never stored on the device.
 Consequences: The game needs a web server to run locally (opening the file directly no longer works). Case wording, answers, scoring and the saved data are the same as 0.5.0. Covers R-11, R-14 to R-16, R-24, R-25 and most of R-13.
+
+## D-023 · Controls after the first testers: click to walk, calmer camera
+2026-12-23 · proposed · Claude (Omar accepts it by approving the merge) · Adjusts D-019
+Context: A tester said the motion or controls feel a bit off, and Omar asked for a better experience. Measured in 1.0: 305 leg steps a minute when running, a quarter of a second between the mouse and the picture, and a camera that turned by itself (24 degrees on average) at every clue.
+Decision: Speeds 2.0 m/s in rooms, 2.3 in the lobby and corridor, 4.2 running, each with a gait captured near that speed. The mouse is direct. The nudge from D-019 stays, but only brings in a clue that is at the edge of the picture. Add click or tap to walk. Add "Camera help" on or off.
+Consequences: Keyboard and stick controls stay the same, so nobody has to learn anything new.
