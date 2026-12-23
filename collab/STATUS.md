@@ -5,7 +5,7 @@ _Update this at the start and end of every session or brief. Keep it under one s
 **Updated:** 2026-12-10 · by Antigravity
 **Version live:** 0.4.0 at https://the-carter-file.vercel.app (`main` @ `1eaa711`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on `index.html`:** free
+**Lock on `index.html`:** claude · v1 rebuild · 2026-12-23
 
 ## Now
 - BRIEF-004 (start form, Supabase tracking, auto-hint) merged to `main` (`1eaa711`, v0.4.0 live).

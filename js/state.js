@@ -1,0 +1,33 @@
+// Game state, scoring, result saving and "carry on where you left off". Scoring rules are the same as version 0.5.0 (243 points, pass 146).
+import {ROOMS,HINT1} from "./content.js";
+export const GAME_VER="1.0.0";
+export const SB={url:"https://kbcjbzujvvmntdmfqueo.supabase.co",key:"sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb"};
+/** Results are only written from the live address. Previews and local copies run in practice mode, so test plays never mix with real results.
+ *  Add the final company address here when the game moves. */
+export const SAVE_HOSTS=["the-carter-file.vercel.app"];
+export const SAVING=SAVE_HOSTS.includes(location.hostname);
+export const TRACK={id:null,token:null,failed:0,targets:{},savedRoom:{},finished:0};
+export async function sbRpc(fn,body={}){if(!SAVING)return {ok:false,practice:true};const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);try{const res=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});if(!res.ok){console.warn("[sb]",fn,res.status);return {ok:false}}const txt=await res.text();return {ok:true,data:txt?JSON.parse(txt):null}}catch(err){console.warn("[sb]",fn,err&&err.message||err);return {ok:false}}finally{clearTimeout(tm)}}
+
+export const fresh=()=>({linked:new Set(),dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},autoHint:{},roomPts:{},roomStart:{},roomSecs:{},wrongCnt:{},quizLog:{},lost:0,inside:-1,pend:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),solved:{},nudged:{},tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],tlDone:0,repDone:0,step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,pchk:{},started:0,char:"emp_a"});
+export const S=fresh();
+
+export const roomMax=i=>Object.keys(ROOMS[i].clues).length*3+5+10+5+(ROOMS[i].links||[]).length*5;
+export const MAXPTS=ROOMS.reduce((a,r,i)=>a+roomMax(i),0)+10+10+10*5,PASS=Math.round(MAXPTS*.6);
+export const allFound=i=>Object.keys(ROOMS[i].clues).every(id=>S.opened[i].has(id))&&(!ROOMS[i].video||S.markOk)&&(ROOMS[i].links||[]).every(l=>S.linked.has(i+":"+l[0]));
+export const nFound=i=>Object.keys(ROOMS[i].clues).filter(id=>S.opened[i].has(id)).length;
+export const rankOf=s=>s>=MAXPTS*.9?"Compliance Champion":s>=MAXPTS*.75?"Risk Spotter":s>=PASS?"Risk Aware":"Keep practising";
+
+export function saveRoomResult(i){if(TRACK.savedRoom[i]||!TRACK.id||!TRACK.token||TRACK.failed)return;TRACK.savedRoom[i]=1;
+ sbRpc("save_room",{p_run_id:TRACK.id,p_token:TRACK.token,p_room:i+1,p_points:Math.max(0,Math.min(100,S.roomPts[i]||0)),p_max_points:roomMax(i),p_first_try:!S.wrong[i],p_wrong_answers:Math.min(50,S.wrongCnt[i]||0),p_hint_used:!!S.hintUsed[i],p_auto_hint:!!S.autoHint[i],p_seconds:S.roomSecs[i]!=null?S.roomSecs[i]:0}).then(r=>{if(!r.ok)TRACK.savedRoom[i]=0;keep()})}
+
+/* Progress survives a refresh, in this browser tab only (sessionStorage). The name and employee ID are never stored on the device. */
+const KEY="cc-run",SETS=["linked","awarded"];
+export function keep(){if(!S.started||S.trans)return;try{if(S.done&&TRACK.finished){sessionStorage.removeItem(KEY);return}const o={...S,ov:null,trans:0,pend:[],at:Date.now()};SETS.forEach(k=>o[k]=[...S[k]]);o.opened=S.opened.map(s=>[...s]);const now=performance.now();o.roomStart={};for(const k in S.roomStart)o.roomStart[k]=now-S.roomStart[k];
+  // points that were waiting to pop up are banked so a refresh never loses them
+  for(const [n,,rm] of S.pend){o.score=Math.max(0,o.score+n);if(rm!=null)o.roomPts={...o.roomPts,[rm]:(o.roomPts[rm]||0)+n}}
+  sessionStorage.setItem(KEY,JSON.stringify({v:1,S:o,T:TRACK}))}catch(_){}}
+export function peek(){try{const r=JSON.parse(sessionStorage.getItem(KEY)||"null");return r&&r.v===1&&r.S.read&&!r.S.done?r:null}catch(_){return null}}
+export function restore(r){Object.assign(S,r.S);SETS.forEach(k=>S[k]=new Set(r.S[k]));S.opened=r.S.opened.map(a=>new Set(a));const now=performance.now();for(const k in S.roomStart)S.roomStart[k]=now-S.roomStart[k];S.pend=[];S.ov=null;S.qa=null;Object.assign(TRACK,r.T)}
+export function forget(){try{sessionStorage.removeItem(KEY)}catch(_){}}
+addEventListener("pagehide",keep);
