@@ -16,9 +16,11 @@ if(TMR){const e=document.createElement("div");e.id="tmr";e.style.cssText="positi
 
 /* ---------- points ---------- */
 export function pop(txt,sub,cls=""){const d=document.createElement("div");d.className="pop "+cls;d.innerHTML=(txt?`<b>${txt}</b>`:"")+(sub?`<span>${sub}</span>`:"");$("#pops").appendChild(d);setTimeout(()=>d.remove(),2300)}
-export function award(n,why,rm){n>0?SFX.point():SFX.wrong();if(n<0)S.lost+=-n;S.score=Math.max(0,S.score+n);const ri=rm!=null?rm:(S.ov&&S.ov.room!=null?S.ov.room:S.inside);if(ri>=0&&ri<5)S.roomPts[ri]=(S.roomPts[ri]||0)+n;const c=$("#sc");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");pop((n>0?"+":"−")+Math.abs(n),why,n<0?"neg":"");hud()}
-export function flush(){S.pend.forEach(([n,w,rm],k)=>setTimeout(()=>award(n,w,rm),150+k*500));const n=S.pend.length;S.pend=[];return n}
-export function wrongIn(i){S.wrong[i]=1;S.wrongCnt[i]=(S.wrongCnt[i]||0)+1}
+/** The score never goes below 0, so what is recorded is what really changed: rooms, penalties and total always agree. */
+export function award(n,why,rm){n>0?SFX.point():SFX.wrong();const d=Math.max(0,S.score+n)-S.score;if(n<0)S.lost-=d;S.score+=d;const ri=rm!=null?rm:(S.ov&&S.ov.room!=null?S.ov.room:S.inside);if(ri>=0&&ri<5)S.roomPts[ri]=(S.roomPts[ri]||0)+d;const c=$("#sc");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");pop((n>0?"+":"−")+Math.abs(n),why,n<0?"neg":"");hud()}
+export function flush(){const l=S.pend;S.pend=[];l.forEach((e,k)=>{S.fly.push(e);setTimeout(()=>{S.fly.splice(S.fly.indexOf(e),1);award(...e)},150+k*500)});return l.length}
+/** The first mistake in a room also costs its first-try bonus. Say so when it happens. */
+export function wrongIn(i){if(!S.wrong[i]&&!S.solved[i])pop("","First-try bonus lost: 5 points","neg");S.wrong[i]=1;S.wrongCnt[i]=(S.wrongCnt[i]||0)+1}
 export function markFound(i,id){S.opened[i].add(id);if(id==="talk")$("#phoneBtn").classList.remove("ring");setTimeout(()=>phoneNudge(i),50);const k=i+":"+id;if(!S.awarded.has(k)){S.awarded.add(k);S.pend.push([3,"Clue found",i]);const nb=$("#nb");nb.classList.remove("flash");void nb.offsetWidth;nb.classList.add("flash")}
  if(!S.bonus[i]&&Object.keys(ROOMS[i].clues).every(x=>S.opened[i].has(x))){S.bonus[i]=1;S.pend.push([5,"Room fully searched",i])}hud()}
 
