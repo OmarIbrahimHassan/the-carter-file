@@ -34,7 +34,7 @@ start(o){const C=[["emp_a","Employee one"],["emp_b","Employee two"],["emp_c","Em
   const r=await sbRpc("start_run",{p_employee_id:id,p_full_name:name,p_game_version:GAME_VER});
   if(r.ok&&r.data&&r.data.run_id&&r.data.token){TRACK.id=r.data.run_id;TRACK.token=r.data.token;TRACK.failed=0;sbRpc("get_room_targets",{}).then(t=>{if(t.ok&&Array.isArray(t.data))t.data.forEach(row=>{if(row&&row.room>=1&&row.room<=5&&row.target_seconds!=null)TRACK.targets[row.room-1]=row.target_seconds})})}
   else if(!r.practice)TRACK.failed=1;
-  o.go()}},
+  btn.textContent="Opening the office…";o.go()}},
 resume(o){shell(`<div class="eb">VOIS Compliance Training</div><h2 style="font-size:clamp(34px,4vw,50px)">Welcome back</h2><p>You were part-way through the case: ${o.n} of 5 pieces of evidence, ${o.score} points.</p><div class="row"><button class="primary" id="rgo">Carry on</button><button id="rnew">Start again</button></div>`,0);$("#rgo").onclick=o.go;$("#rnew").onclick=o.fresh;setTimeout(()=>{const e=$("#rgo");e&&e.focus()},60)},
 
 screen(){shell(`<div class="eb">Company news · today</div><p style="font-weight:600">You are an employee in the same department as David Carter.</p><h2>New partnership: Carter Solutions joins as our facilities supplier</h2>

@@ -14,18 +14,19 @@ const title=()=>P.playShot([[V(7.6,2.5,11.4),V(-1,1.7,-3),V(4.2,2.1,12.6),V(-1.4
 
 async function boot(){
  if(!P.initGL()){$("#load").innerHTML=`<div class="nogl"><h2>This device can't show the 3D office</h2><p>Case Closed needs WebGL 2. Open it in an up-to-date Chrome, Edge, Safari or Firefox, and check that hardware acceleration is switched on in the browser settings.</p></div>`;return}
- const run=peek();if(run)S.char=run.S.char||"emp_a";let n=0;const jobs=[document.fonts?Promise.all(["400 20px 'IBM Plex Sans'","600 20px 'IBM Plex Sans'","600 20px Caveat"].map(f=>document.fonts.load(f).catch(()=>{}))):0,P.loadPack("anim_m"),P.loadPack("anim_f"),P.setHero(S.char)];
- const N=jobs.length+2,tick=()=>bar(.06+.9*(++n)/N);jobs.forEach(j=>Promise.resolve(j).then(tick));await jobs[0];
- const lob=P.ready("lobby").then(tick),cor=P.ready("corr").then(tick);await Promise.all([...jobs,lob,cor]);
- bar(1,"Ready");P.buildInter();B.classList.remove("boot");B.classList.add("title");P.hero.root.visible=false;bind();P.setLive(tickCall);hud();phoneRender();title();
- if(run){const o={k:"resume",n:run.S.got.length,score:run.S.score,go:()=>resume(run),fresh:()=>{forget();openOv(start())}};openOv(o)}else openOv(start());
- $("#load").classList.add("off");setTimeout(()=>$("#load").remove(),900);window.__ready=1}
+ // The form is there straight away; the office finishes opening behind it.
+ const run=peek();if(run)S.char=run.S.char||"emp_a";B.classList.remove("boot");B.classList.add("title");$("#load").classList.add("behind");hud();
+ if(run)openOv({k:"resume",n:run.S.got.length,score:run.S.score,go:()=>resume(run),fresh:()=>{forget();openOv(start())}});else openOv(start());
+ let n=0;const tick=()=>bar(.08+.9*(++n)/6);const fonts=document.fonts?Promise.all(["400 20px 'IBM Plex Sans'","600 20px 'IBM Plex Sans'","600 20px Caveat"].map(f=>document.fonts.load(f).catch(()=>{}))):0;
+ office=(async()=>{const jobs=[P.loadPack("anim_m"),P.loadPack("anim_f"),P.setHero(S.char),fonts];jobs.forEach(j=>Promise.resolve(j).then(tick));await fonts;await Promise.all([...jobs,P.ready("lobby").then(tick),P.ready("corr").then(tick)]);
+  P.buildInter();bind();P.setLive(tickCall);phoneRender();if(!S.started)title();$("#load").classList.add("off");setTimeout(()=>$("#load").remove(),900);window.__ready=1})();await office}
+let office=null;
 const start=()=>({k:"start",pick:m=>P.loadModel(m),go:begin});
 
-async function begin(){await P.setHero(S.char);hideOv();S.started=1;B.classList.remove("title");B.classList.add("cine");P.place(0,1.9,Math.PI);P.endShot();P.ready("r1").catch(()=>{});tmark("Start");
+async function begin(){await office;await P.setHero(S.char);hideOv();S.started=1;B.classList.remove("title");B.classList.add("cine");P.place(0,1.9,Math.PI);P.endShot();P.ready("r1").catch(()=>{});tmark("Start");
  P.playShot([[V(3.6,1.7,-1.0),V(3.0,1.45,-3.8),V(2.0,1.65,-.6),V(2.7,1.45,-3.8),3.2,40],[V(-2.4,2.6,7.2),V(0,1.6,-6),V(-.6,1.95,4.9),V(0,1.6,-6),2.8,48]],{done(){B.classList.remove("cine");hud();coach("move");keep()}});hud()}
 
-async function resume(r){restore(r);await P.setHero(S.char);for(let i=1;i<=S.unlocked;i++)dyn["open"+i]=S.solved[i-1]?"done":true;if(S.read){const n=S.got.length;dyn.lobbyNote=n<5?`Door ${n+1} · ${ROOMS[n].place} is open`:"Report at the Speak Up desk";P.davidGone()}redrawAll();
+async function resume(r){$("#rgo").disabled=true;$("#rgo").textContent="Opening the office…";await office;restore(r);await P.setHero(S.char);for(let i=1;i<=S.unlocked;i++)dyn["open"+i]=S.solved[i-1]?"done":true;if(S.read){const n=S.got.length;dyn.lobbyNote=n<5?`Door ${n+1} · ${ROOMS[n].place} is open`:"Report at the Speak Up desk";P.davidGone()}redrawAll();
  const at=S.inside;if(at>=0){await P.ready("r"+(at+1))}else S.inside=-1;hideOv();S.started=1;B.classList.remove("title");P.endShot();if(at>=0){P.spawnIn(at);SFX.amb(at)}else if(S.got.length>=5)P.place(13.2,5,-Math.PI/2);else if(S.got.length||S.unlocked)P.place(12.2,5,Math.PI/2);else P.place(0,1.9,Math.PI);hud();phoneRender();if(S.unlocked&&S.got.length<5)P.ready("r"+(S.got.length+1)).catch(()=>{})}
 
-boot().catch(e=>{console.error(e);$("#loadT").textContent="The office could not load. Check your connection and reload the page."});
+boot().catch(e=>{console.error(e);const m="The office could not load. Check your connection and reload the page.";const l=$("#loadT"),s=$("#startMsg");if(l)l.textContent=m;if(s)s.textContent=m});

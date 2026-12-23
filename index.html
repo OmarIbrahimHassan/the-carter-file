@@ -6,9 +6,39 @@
 <meta name="theme-color" content="#0d0d0d">
 <title>Case Closed</title>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="vendor/three.module.js">
-<link rel="modulepreload" href="js/main.js">
 <link rel="stylesheet" href="css/game.css">
+<!-- fetch everything the lobby needs at once instead of one after another -->
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/call.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/furniture.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/mats.js">
+<link rel="modulepreload" href="js/panels.js">
+<link rel="modulepreload" href="js/people.js">
+<link rel="modulepreload" href="js/play.js">
+<link rel="modulepreload" href="js/signs.js">
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/world.js">
+<link rel="modulepreload" href="vendor/BufferGeometryUtils.js">
+<link rel="modulepreload" href="vendor/GLTFLoader.js">
+<link rel="modulepreload" href="vendor/SkeletonUtils.js">
+<link rel="modulepreload" href="vendor/meshopt_decoder.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="preload" href="assets/people/anim_m.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/anim_f.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/emp_a.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/david.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/recep.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/col_a.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/col_b.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/col_c.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/people/col_d.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/bake/lobby.bin" as="fetch" crossorigin>
+<link rel="preload" href="assets/bake/corr.bin" as="fetch" crossorigin>
 </head>
 <body class="boot">
 <div id="vig" aria-hidden="true"></div>
