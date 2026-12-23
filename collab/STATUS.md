@@ -3,7 +3,7 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-23 · by Claude
-**Version live:** 0.4.0 at https://the-carter-file.vercel.app (`main` @ `1eaa711`)
+**Version live:** 0.5.0 at https://the-carter-file.vercel.app (`main` @ `87647f3`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on `index.html`:** claude · v1 rebuild (branch, waiting for Omar) · 2026-12-23
 
