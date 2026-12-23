@@ -74,7 +74,7 @@ export function davidGone(){for(const n of ["david","col_d"]){const p=people.fin
 export const inter=[];
 export function buildInter(){inter.length=0;ROOMS.forEach((r,i)=>{for(const id in REACH[i]){const [x,z]=r.L(...REACH[i][id]);inter.push({type:id==="box"?"box":id==="term"?"term":"clue",room:i,id,clue:r.clues[id]||{obj:"Team workstation"},x,z,prop:id,rad:1.25})}
   const [ex,ez]=r.L(0,-.8),[ix,iz]=r.L(0,.75);inter.push({type:"enter",room:i,x:ex,z:ez,prop:"door"+(i+1),rad:1.3});inter.push({type:"exit",room:i,x:ix,z:iz,prop:"exit",rad:1.1})});
- inter.push({type:"screen",x:0,z:VOISZ+2.6,prop:"screen",rad:2.6});inter.push({type:"desk",x:SPX+Math.sin(SPRY)*1.75,z:SPZ+Math.cos(SPRY)*1.75,prop:"desk",rad:1.7})}
+ inter.push({type:"screen",x:0,z:VOISZ+2.6,prop:"screen",rad:3.5});inter.push({type:"desk",x:SPX+Math.sin(SPRY)*1.75,z:SPZ+Math.cos(SPRY)*1.75,prop:"desk",rad:1.7})}
 const Zof=it=>it.type==="enter"?zones.corr:it.type==="screen"||it.type==="desk"?zones.lobby:zones["r"+(it.room+1)];
 export const propOf=it=>{const Z=Zof(it);return Z&&Z.props&&Z.props[it.prop]};
 export const centerOf=it=>{const Z=Zof(it);if(!Z||!Z.props)return null;const s=it.type==="clue"||it.type==="term"?LOOK[it.room][it.id]:null;if(s&&Z.screens[s]&&it.id!=="pin")return new THREE.Vector3().setFromMatrixPosition(Z.screens[s].matrixWorld);const p=Z.props[it.prop];return p?p.center:null};

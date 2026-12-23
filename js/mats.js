@@ -26,7 +26,7 @@ export function baked(kind,zu,glow){const S=SURF[kind];
   sh.fragmentShader=`varying vec3 vBake;varying vec2 vRm;varying vec3 vWp;varying vec3 vWn;uniform vec3 uBoxMin,uBoxMax,uBoxPos;uniform float uGlow,uDim;
 `+sh.fragmentShader
    .replace("#include <color_fragment>",`diffuseColor.rgb*=vColor.rgb*vColor.rgb;${kind==="carpet"||kind==="fabric"?"diffuseColor.rgb*=3.1;":""}`)
-   .replace("#include <roughnessmap_fragment>",`float roughnessFactor=vRm.x;${S.uv&&["oak","walnut","marble"].includes(kind)?"roughnessFactor*=1.25-.45*dot(diffuseColor.rgb,vec3(.33));":""}`)
+   .replace("#include <roughnessmap_fragment>",`float roughnessFactor=vRm.x;${S.uv&&["oak","ash","walnut","marble"].includes(kind)?"roughnessFactor*=1.25-.45*dot(diffuseColor.rgb,vec3(.33));":""}`)
    .replace("#include <metalnessmap_fragment>","float metalnessFactor=vRm.y;")
    .replace("#include <lights_fragment_begin>",`GeometricContext geometry;geometry.position=-vViewPosition;geometry.normal=normal;geometry.viewDir=normalize(vViewPosition);vec3 iblIrradiance=vec3(0.);vec3 irradiance=vec3(0.);vec3 radiance=vec3(0.);vec3 clearcoatRadiance=vec3(0.);`)
    .replace("#include <lights_fragment_maps>",`vec3 bk=vBake*uDim;${kind==="leaf"?"bk*=1.15;":""}

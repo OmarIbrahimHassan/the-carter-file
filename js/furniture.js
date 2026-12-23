@@ -14,10 +14,10 @@ export function chair(k,x,z,ry,c=0x3a3f47){k.at(x,0,z,ry,k=>{
  for(const s of [-1,1]){k.box(.032,.20,.032,s*.29,.56,.04,{...DARK});k.box(.075,.028,.25,s*.29,.67,0,{...DARK,r:.012});k.box(.1,.02,.05,s*.255,.455,.04,DARK)}})}
 export function meetChair(k,x,z,ry,c=0x4a4f57){k.at(x,0,z,ry,k=>{for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]])k.tube([[a*.23,0,b*.22],[a*.2,.22,b*.19],[a*.17,.43,b*.15]],.011,{...BLKM,seg:6,sub:2});
  k.box(.48,.06,.46,0,.46,0,{m:"fabric",c,r:.028,step:.12});k.at(0,.49,.2,0,k=>k.box(.46,.38,.04,0,.21,.03,{m:"fabric",c,r:.019,step:.12}),-.16);for(const s of [-1,1])k.tube([[s*.17,.43,.16],[s*.2,.55,.23],[s*.2,.74,.27]],.01,{...BLKM,seg:6,sub:2})})}
-export function table(k,x,z,ry,w,d,{top="oak",c,leg=BLKM}={}){k.at(x,0,z,ry,k=>{k.box(w,.038,d,0,.741,0,{m:top,c,r:.01,step:.16});k.box(w-.14,.05,d-.14,0,.70,0,{...leg});
+export function table(k,x,z,ry,w,d,{top="ash",c,leg=BLKM}={}){k.at(x,0,z,ry,k=>{k.box(w,.038,d,0,.741,0,{m:top,c,r:.01,step:.16});k.box(w-.14,.05,d-.14,0,.70,0,{...leg});
  for(const s of [-1,1])k.at(s*(w/2-.42),0,0,0,k=>{for(const q of [-1,1])k.box(.05,.68,.05,0,.345,q*(d/2-.16),leg);k.box(.05,.035,d-.3,0,.018,0,leg);k.box(.05,.04,d-.3,0,.66,0,leg)})})}
 /** Desk: user sits on the -z side... set flip so the user side is +z. */
-export function desk(k,x,z,ry,w=1.9,d=.86,{top="oak",c,ped=1,screenC}={}){k.at(x,0,z,ry,k=>{k.box(w,.03,d,0,.745,0,{m:top,c,r:.008,step:.14});
+export function desk(k,x,z,ry,w=1.9,d=.86,{top="ash",c,ped=1,screenC}={}){k.at(x,0,z,ry,k=>{k.box(w,.03,d,0,.745,0,{m:top,c,r:.008,step:.14});
  for(const s of [-1,1]){k.box(.055,.70,.055,s*(w/2-.07),.375,-d/2+.1,{c:COL.white,ro:.4});k.box(.055,.70,.055,s*(w/2-.07),.375,d/2-.1,{c:COL.white,ro:.4});k.box(.055,.045,d-.1,s*(w/2-.07),.70,0,{c:COL.white,ro:.4})}
  k.box(w-.2,.05,.05,0,.70,d/2-.1,{c:COL.white,ro:.4});
  if(ped)k.at(w/2-.36,0,.06,0,k=>{k.box(.40,.55,.56,0,.30,0,{c:0xe4e3df,ro:.5});for(let i=0;i<3;i++){k.box(.38,.165,.014,0,.12+i*.178,-.285,{c:0xf3f2ef,ro:.5,r:.005});k.box(.12,.012,.014,0,.175+i*.178,-.296,STEEL)}});
@@ -51,7 +51,7 @@ export function armchair(k,x,z,ry,c=0x8a1f26){k.at(x,0,z,ry,k=>{k.box(.70,.13,.6
 export function roundTable(k,x,z,r=.45,h=.40,o={}){k.cyl(r,r,.028,x,h,z,{m:o.m||"walnut",c:o.c,seg:40,r:.008});k.cyl(.022,.022,h-.03,x,h/2,z,BLKM);k.cyl(r*.55,r*.58,.016,x,.008,z,{...BLKM,seg:30})}
 /** Low cabinet with the evidence box on top. Front faces -z. */
 export function evidence(k,x,z,ry,cab=1,y=.72){k.at(x,0,z,ry,k=>{if(cab){k.box(1.0,.66,.46,0,.37,0,{m:"walnut",r:.006,step:.2});k.box(.96,.04,.42,0,.02,.01,DARK);for(const s of [-1,1]){k.box(.485,.60,.016,s*.247,.37,-.235,{m:"walnut",r:.004,c:0xf4e8dc,step:.2});k.box(.012,.14,.016,s*.03,.45,-.25,{...STEEL})}}
- k.prop("box",k=>{k.box(.36,.25,.29,0,y+.125,0,{c:0x222429,ro:.75,r:.006,step:.12});k.box(.38,.055,.31,0,y+.255,0,{c:0x1a1b1f,ro:.7,r:.008,step:.12});k.box(.14,.075,.004,0,y+.13,-.147,{c:0xf6f5f1,ro:.9,r:0});k.box(.14,.018,.005,0,y+.158,-.1475,{c:COL.red,ro:.7,r:0});k.box(.045,.03,.012,0,y+.232,-.158,{...STEEL,r:.003})});
+ k.prop("box",k=>{k.box(.36,.25,.29,0,y+.125,0,{c:0x3b4049,ro:.7,r:.006,step:.12});k.box(.38,.055,.31,0,y+.255,0,{c:0x2f333b,ro:.65,r:.008,step:.12});k.box(.14,.075,.004,0,y+.13,-.147,{c:0xf6f5f1,ro:.9,r:0});k.box(.14,.018,.005,0,y+.158,-.1475,{c:COL.red,ro:.7,r:0});k.box(.045,.03,.012,0,y+.232,-.158,{...STEEL,r:.003})});
  if(cab)smallPlant(k,-.36,.70,.02,1)})}
 /** Ceiling light panel plus its light source for the baker. */
 export function panel(k,x,z,w=1.2,d=.3,e=5,h=3,c=0xfff3e2){k.box(w+.05,.03,d+.05,x,h-.006,z,{c:0xe8e8e6,ro:.5,r:.004});k.quad(w,d,x,h-.0225,z,{m:"glow",c,e:Math.min(e,2.6),rx:PI/2,step:2});k.light(x,h-.03,z,w,d,c,e,0)}

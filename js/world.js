@@ -157,7 +157,7 @@ function room2(){return inRoom(1,{floor:"oak",uo:.3,win:[[1.2,5.7,.0,2.75]],sun:
  F.evidence(k,5.62,1.45,PI/2);F.ficus(k,5.2,9.1,1.5);F.monstera(k,-5.25,1.05,1.15,0xefeeea);F.ficus(k,-5.35,9.1,1.3);F.frame(k,5.985,1.65,4.4,-PI/2,1.5,1.0,"artR2")})}
 
 function room3(){return inRoom(2,{floor:"carpet",floorC:0x8794a3,win:[[-5.4,-.35,.75,2.7],[.35,5.4,.75,2.7]],blind:.32,sun:[.55,.75,.42],sunC:[8,7.4,6.4],skyE:3.3,wallC:0xf5f5f3,accent:{side:-1,c:0xffffff}},k=>{
- for(const [x,key] of [[-3.5,"desk1"],[0,"portal"],[3.5,"inbox"]]){F.desk(k,x,6.75,0,2.1,.9,{top:"oak",screenC:0x77808b});
+ for(const [x,key] of [[-3.5,"desk1"],[0,"portal"],[3.5,"inbox"]]){F.desk(k,x,6.75,0,2.1,.9,{top:"ash",screenC:0x77808b});
   if(key==="portal"){k.prop("term",k=>k.at(x,.76,6.98,0,k=>{k.box(.30,.014,.20,0,.007,.05,{c:0x1c1d20,ro:.42,me:.6});k.box(.045,.30,.025,0,.16,.085,{c:0x1c1d20,ro:.42,me:.6});k.box(1.0,.58,.024,0,.44,.05,{c:0x101113,ro:.4,r:.006})}));k.screen("portal",.98,.56,x,.76+.44,6.98+.0365,PI)}else F.monitor(k,key,x,.76,6.95,0,.66,.38);
   F.keyboard(k,x-.05,.76,6.55)}
  F.chair(k,-3.35,5.95,PI+.2,0x44525f);F.chair(k,1.15,5.75,PI-.95,0x44525f);F.chair(k,3.5,6.02,PI,0x44525f);

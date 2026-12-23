@@ -20,6 +20,7 @@ const jobs={
   const info=(u,v)=>{const i=Math.floor(u*N),fu=u*N-i,[a,b]=pl[i];const second=v>=a&&v<b;const id=i*2+(second?1:0);const d=Math.min(Math.abs(v-a),Math.abs(v-b),1-Math.abs(v-a),1-Math.abs(v-b));const ex=Math.min(fu,1-fu)/N;return {i,fu,id,e:Math.min(ex,d)}};
   const at=(u,v)=>{const q=info(u,v),t=hash(q.id,11,3),w=wood((q.fu*.34+t*.6)%1,(v+t)%1,20+q.id,hex(0xc9a679),hex(0xb38c60),hex(0x967045));const tone=.86+hash(q.id,5,2)*.24,warm=(hash(q.id,9,2)-.5)*.07;const gap=ss(0,.0016,q.e);return {c:[w.c[0]*(tone+warm)*mix(.35,1,gap),w.c[1]*tone*mix(.35,1,gap),w.c[2]*(tone-warm)*mix(.35,1,gap)],h:w.h*.25+gap*1.4}};
   await save('oak',1024,1024,(u,v)=>at(u,v).c,80);await normal('oak_n',1024,1024,(u,v)=>at(u,v).h,1.5,80)},
+ async ash(){await save('ash',512,1024,(u,v)=>wood(u,v,37,hex(0xd6bb94),hex(0xc4a378),hex(0xa9845a)).c,80)},
  async walnut(){await save('walnut',512,1024,(u,v)=>{const w=wood(u,v,71,hex(0x8a5a38),hex(0x6a4227),hex(0x47291a));return w.c},80)},
  async marble(){ // 4.8 m tile of 8 slabs (1.2 x 2.4 m), warm white with grey veining
   const slab=(u,v)=>{const a=Math.floor(u*4),b=Math.floor(v*2);return {id:a+b*4+1,fu:u*4-a,fv:v*2-b,e:Math.min(Math.min(u*4-a,1-u*4+a)/4,Math.min(v*2-b,1-v*2+b)/2)}};

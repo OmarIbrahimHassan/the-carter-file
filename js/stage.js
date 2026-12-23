@@ -19,7 +19,7 @@ async function build(n){const Z=zones[n];let bake=null,hdr=null;try{const r=awai
  if(bake){const nx=hdr.getUint16(4,true),nz=hdr.getUint16(6,true);Z.probe={nx,nz,d:bake.subarray(o),...z.probes}}
  // screens and printed matter
  const pg={};for(const s of z.screens){const {t,alpha}=make(s.key,s.w,s.h,places);const m=new THREE.MeshBasicMaterial({map:t,toneMapped:s.lit,transparent:alpha});const q=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h),m);q.applyMatrix4(s.m);q.updateMatrix();q.matrixAutoUpdate=false;q.name="screen:"+s.key;
-  if(s.lit&&!alpha||s.lit){const e=s.m.elements;const c=amb(Z,e[12],e[14],[e[8],e[9],e[10]]);m.color.setRGB(c[0],c[1],c[2]).multiplyScalar(1.12)}else if(!alpha)m.color.setScalar(.92);Z.group.add(q);Z.screens[s.key]=q}
+  if(s.lit&&!alpha||s.lit){const e=s.m.elements;const c=amb(Z,e[12],e[14],[e[8],e[9],e[10]]);m.color.setRGB(c[0],c[1],c[2]).multiplyScalar(1.12);if(/^lab[12]/.test(s.key)){m.color.setScalar(1);m.toneMapped=false}}else if(!alpha)m.color.setScalar(.92);Z.group.add(q);Z.screens[s.key]=q}
  // glass
  const gm=new THREE.MeshStandardMaterial({color:0xbfd4e2,transparent:true,opacity:.13,roughness:.04,metalness:0,envMap:dummy,envMapIntensity:.9,depthWrite:false});Z.glassM=gm;for(const g of z.glass){const q=new THREE.Mesh(new THREE.PlaneGeometry(g.w,g.h),gm);q.applyMatrix4(g.m);Z.group.add(q)}
  sky(Z,z);

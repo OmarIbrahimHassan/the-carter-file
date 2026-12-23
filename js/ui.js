@@ -20,7 +20,7 @@ export function award(n,why,rm){n>0?SFX.point():SFX.wrong();if(n<0)S.lost+=-n;S.
 export function flush(){S.pend.forEach(([n,w,rm],k)=>setTimeout(()=>award(n,w,rm),150+k*500));const n=S.pend.length;S.pend=[];return n}
 export function wrongIn(i){S.wrong[i]=1;S.wrongCnt[i]=(S.wrongCnt[i]||0)+1}
 export function markFound(i,id){S.opened[i].add(id);if(id==="talk")$("#phoneBtn").classList.remove("ring");setTimeout(()=>phoneNudge(i),50);const k=i+":"+id;if(!S.awarded.has(k)){S.awarded.add(k);S.pend.push([3,"Clue found",i]);const nb=$("#nb");nb.classList.remove("flash");void nb.offsetWidth;nb.classList.add("flash")}
- if(!S.bonus[i]&&Object.keys(ROOMS[i].clues).every(x=>S.opened[i].has(x))){S.bonus[i]=1;S.pend.push([5,"Room fully searched",i])}notebook()}
+ if(!S.bonus[i]&&Object.keys(ROOMS[i].clues).every(x=>S.opened[i].has(x))){S.bonus[i]=1;S.pend.push([5,"Room fully searched",i])}hud()}
 
 /* ---------- hints ---------- */
 export function useHint(i,auto=0){if(S.hintUsed[i])return 0;SFX.hint();S.hintUsed[i]=1;if(auto)S.autoHint[i]=1;hud();return 1}

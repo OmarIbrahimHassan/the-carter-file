@@ -4,7 +4,7 @@ import * as THREE from "../vendor/three.module.js";
 
 // Metres per texture repeat, base roughness / metalness and average albedo (used by the light baker) for each surface.
 export const SURF={
- solid:{},oak:{uv:1.9,ro:.42,avg:[.40,.25,.14]},walnut:{uv:1.6,ro:.48,avg:[.17,.09,.05]},marble:{uv:4.8,ro:.16,avg:[.62,.60,.57]},
+ solid:{},oak:{uv:1.9,ro:.42,avg:[.40,.25,.14]},ash:{uv:1.6,ro:.44,avg:[.52,.36,.22]},walnut:{uv:1.6,ro:.48,avg:[.17,.09,.05]},marble:{uv:4.8,ro:.16,avg:[.62,.60,.57]},
  carpet:{uv:2,ro:.97,avg:[.68,.68,.68]},fabric:{uv:.5,ro:.95,avg:[.68,.68,.68]},plaster:{uv:3,ro:.93,avg:[.86,.86,.86]},ceil:{uv:2.4,ro:.95,avg:[.85,.85,.85]},
  leaf:{alpha:1,ro:.6,avg:[.08,.16,.06]},moss:{uv:1.4,ro:.95,avg:[.06,.13,.05]},glow:{}};
 
