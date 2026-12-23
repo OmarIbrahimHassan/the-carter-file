@@ -2,6 +2,16 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 1.0.0 · 2026-12-23
+- New office: every room rebuilt with natural materials, soft pre-computed light, reflections and a view outside.
+- Real people: 12 animated characters with motion-captured movement who blink, look at you and talk. Players choose one of four. David leaves the lobby after his announcement; the meeting-room TV shows the call with all three people.
+- Camera moves in on each clue while its panel is open, steers round walls, and opens each room with a short establishing shot.
+- New interface in the VOIS style: distance marker to the next goal, "look around" (F), clearer notebook, phone chat, menu with graphics, sound, camera and text size.
+- Carry on after a refresh. Preview copies never save results.
+- Runs without outside services: engine and fonts are self-hosted.
+- Fixed: the results table now adds up to 243 (the five points for connecting evidence in Doors 1 and 5 were missing). Removed the note telling players the quiz is a draft.
+- Case wording, answers, scoring and saved data are unchanged.
+
 ## 0.5.0 · 2026-12-10
 - Added the R&C admin portal at `/admin` (`admin.html`, R-20, R-21, D-012, D-018, D-020): Supabase email/password sign-in with `admins` RLS gate, Results dashboard (KPIs, filters, search, 50-row paging, run detail modal, UTF-8 BOM CSV export), Topics breakdown with bars, and per-room target time editor (`0:30`–`120:00` or No target).
 

@@ -15,6 +15,7 @@ The player is one employee. A lobby announcement says Carter Solutions is the ne
 
 ## How it plays
 - **Start form (required):** Before play begins, players enter their Employee ID (1–40 chars) and Full name (1–80 chars) and see a 12-month retention notice. The game starts a tracked run in Supabase and fetches admin-configured room target times; if Supabase is unreachable, the player can still play and the Case Closed screen notes that results could not be saved.
+- Players pick one of four characters on the start screen. The camera moves in on a clue while its panel is open, F lights up what can be inspected, N opens the notebook, P the phone, Esc the menu. A refresh in the same tab offers to carry on.
 - Browser game; third-person character; WASD/↑↓ to walk (hold Shift to run), ←/→ to turn, C to recenter, drag to look, scroll to zoom, E/click to interact. The camera follows behind while moving forward (pauses ~2 s after drag/arrow turns) and gently nudges (≤30°) toward nearby clues when standing still. Touch: joystick, drag to look, and an Interact button.
 - **Lobby:** round VOIS-style atrium (marble, wood slats, red light walls, central tree, `_VOIS` wall). Announcement screen starts the case; Speak Up desk ends it.
 - **Corridor:** five doors; each unlocks when the room before is solved.

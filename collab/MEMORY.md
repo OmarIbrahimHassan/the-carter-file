@@ -20,29 +20,22 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Tables `runs`, `run_rooms`, `room_settings`, `admins`, all RLS on. Players write only through RPCs `start_run`, `save_room`, `finish_run`, `get_room_targets` (token-checked). Admins read via RLS (`is_admin()`). `runs.token` is never readable. Daily cron deletes runs >12 months.
 - Claude owns the schema (Supabase connector). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, `@supabase/supabase-js@2.120.0` from jsdelivr, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
 
-## Tech
-- One file, `index.html` (~994 lines, ~174 KB, many long lines). No build step.
-- Three.js **0.147.0** from jsdelivr + `examples/js/environments/RoomEnvironment.js`. Fonts: Special Elite, IBM Plex Sans (Google Fonts). Needs internet.
-- Everything runs inside one `{ … }` block in a single `<script>`. No modules, no globals except `window.__nb`.
-- Sound is fully procedural WebAudio (`SFX`, music themes per room `THEMES[-1..4]`). Voices use `speechSynthesis`, so they differ per browser/OS. Captions and transcripts are always shown.
-- Play timer: add `?timer` to the URL to show elapsed time and splits (`TMR`, `tmark()` right after `const $=`; hooks in `enterRoom`, `solve`, `closedOv`). Hidden otherwise.
-- Mute state is the only thing saved (`localStorage` key `cc-mute`). Progress is lost on refresh.
-- World coordinates: lobby is a circle (radius `LBR`=11.6, centre z `LZ`=4); corridor runs x 14→66 between z 2 and 8; rooms alternate sides (`side:-1` north, `+1` south) at `cx` 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
-- Collision: `ok(x,z)` checks walkable `AREAS` and `blocks` rectangles. New furniture in rooms needs `r.block(...)`.
-- Camera: orbit (`camYawT`/`camPitchT`/`camDistT`) with wall ray `camRay`. Follow camera eases behind hero (`yaw+π`) while moving forward (`CAM_FOLLOW=2.4`, paused `CAM_PAUSE=2s` after drag or ←/→ `CAM_TURN=1.8` turn); `C` recenters (`CAM_RECENTER=8`, pitch `0.3`); standing still by a non-door interactable for `0.4s` nudges ≤30° (`NUDGE_MAX`) toward it.
-- Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`). `vis(it)` decides what can be used where.
-- Overlays: `openOv({k:...})` → `renderOv()` switch on `o.k`. Clue mini-games are `mode`s: `pages`, `find`, `tap`, `wall`, `flip`, `magnify`, `diff`, `audio`, `chat`.
-- Tracking hookup in `index.html`: `const SB={url,key}` + `TRACK` (in-memory only, never localStorage) + 8 s fail-safe `sbRpc()` calling `start_run`, `get_room_targets`, `save_room`, `finish_run` via plain `fetch`. `QUIZ[k][4]` holds the room topic string.
-- Game state is the single object `S`.
+## Tech (1.0)
+- Plain ES modules, no build step, Three.js **0.147.0** in `vendor/`. `docs/CODE_MAP.md` says what each file does. Needs a web server locally.
+- Results are saved only when the page is on a host in `SAVE_HOSTS` (`js/state.js`). Add the final company address there when the game moves, or nothing is recorded.
+- Lighting is baked per vertex into `assets/bake/`. If geometry changes without a new bake, the console says "out of date" and that room uses flat light.
+- Quality follows the frame rate (`Q` in `js/play.js`): five levels of resolution and shadow size.
+- Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`); `vis(it)` decides what can be used where. Panels: `openOv({k:...})`, drawn by `js/panels.js`.
+- Letter keys use `keyOf(e)` (physical position). Voices use `speechSynthesis`, so they differ per browser. Captions are always shown.
+- Stored on the device: sound, graphics, camera and text-size settings (localStorage) and the run in progress (sessionStorage, no name or ID).
+- Add `?timer` for the play timer.
+- World coordinates: lobby circle radius 11.6, centre z 4; corridor x 11 to 66, z 2 to 8; rooms alternate sides at x 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 
 ## Scoring (must match docs/GAME_DESIGN.md)
 - Per clue 3; room fully searched +5; evidence collected +10; first try +5; each connection (`links`) +5.
 - Report: timeline +10 (−2 per wrong check), findings +10 (−2 per wrong submit), quiz 10 × 5.
 - Wrong decision −3. Room 3 "Help David push it through" −3 and resets the room.
 - Total `MAXPTS` = 243, `PASS` = 60% = 146. Ranks: ≥90% Compliance Champion, ≥75% Risk Spotter, ≥pass Risk Aware, else Keep practising.
-
-## Dead or leftover code
-- Cleared in BRIEF-002 (0.2.1). Minor leftovers left untouched (outside BRIEF-002 scope): `pen`, `opts[k].c`, `.code` / `.itm .code` CSS.
 
 ## Gotchas
 - Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone.
@@ -51,5 +44,3 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
 - Merging (D-016): agents merge their own PRs (never push straight to `main`); Claude merges via `gh api -X PUT repos/OmarIbrahimHassan/the-carter-file/pulls/N/merge`. Each merge gets a CHANGELOG entry.
 - Claude's small edits (D-008): made in the folder (uncommitted) **and** pushed as a `claude/<slug>` branch from Claude's cloud clone. After Omar merges, Antigravity discards those identical local copies (`git checkout -- <files>`) before `git pull`, or the pull refuses.
-- Line numbers in `docs/CODE_MAP.md` drift after edits. Search for the anchor names listed there first.
-- Comments in the room builders still use old names ("Procurement team room", "Finance payments desk"); the player-facing names are in `ROOMS[i].place`.
