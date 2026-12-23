@@ -7,6 +7,8 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 |---|---|---|---|
 | R-03 | Agree the first enhancement theme with Omar (pick from "Next") | O | todo |
 
+| R-26 | Version 1.0 (D-022): review the preview and approve the merge | O | waiting |
+
 ## Next (candidates — Omar picks)
 | ID | Item | Who | Notes |
 |---|---|---|---|
@@ -21,9 +23,13 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 | R-21 | Per-room target time set by an admin in the portal | AG | Auto-hint in BRIEF-004, editor in BRIEF-005. A target, not a limit: when a player passes it, a hint appears automatically. No effect on score (D-018) |
 | R-24 | Self-host Three.js + fonts (company networks may block CDNs) | AG | Parked (D-020) |
 | R-25 | "How to play" card at the start | AG | Parked (D-020) |
+| R-27 | Recorded or studio-quality voices for the voicemail, voice note and call | O | Costs money. Browser voices differ per computer |
+| R-28 | Test on a real phone and on a low-end office laptop | O + C | Touch controls are built but not tried on a device |
 | R-19 | Offline / LMS package (self-hosted Three.js and fonts; SCORM if R&C uses an LMS) | AG | Ask R&C how staff will open it |
 
 ## Needs R&C review (D-007)
+- 1.0: the quiz no longer tells players "Draft questions written for this prototype, not from the brief." The questions themselves are unchanged and still need approval.
+- 1.0: David, Sara and Omar now have faces, and the Family Day photos show them. Check that the casting is acceptable.
 - "Why it matters" texts and the long rule texts in `PLAIN`.
 - The 10 quiz questions.
 - Room 3 check "Is the company properly registered? → Yes".

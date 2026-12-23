@@ -3,7 +3,7 @@
 Antigravity loads this file automatically. Claude reads it too. Keep it short and stable; anything that changes often belongs in `collab/STATUS.md` or `collab/MEMORY.md`.
 
 ## What this is
-*Case Closed* is a single-file 3D browser game (Three.js r147, no build step) that teaches regular VOIS Egypt employees to spot five compliance risks and speak up. The client is Risk & Compliance. The owner is Omar.
+*Case Closed* is a 3D browser game (Three.js r147, no build step) that teaches regular VOIS Egypt employees to spot five compliance risks and speak up. The client is Risk & Compliance. The owner is Omar.
 
 ## Who does what
 - **Claude** plans, writes briefs, reviews, keeps the shared files up to date, and makes small edits.
@@ -14,7 +14,7 @@ Antigravity loads this file automatically. Claude reads it too. Keep it short an
 1. `collab/STATUS.md`: where things stand and who holds the lock.
 2. `collab/MEMORY.md`: stable facts and gotchas.
 3. The brief you were given (`collab/briefs/BRIEF-NNN-*.md`).
-4. `docs/CODE_MAP.md`: then read **only the line ranges you need** from `index.html`. Do not read the whole file unless the brief says so.
+4. `docs/CODE_MAP.md`: then read only the files you need.
 5. `collab/DECISIONS.md` and `docs/GAME_DESIGN.md` only when the task touches a past decision or the game content.
 
 ## How to work a brief
@@ -38,13 +38,13 @@ If the brief turns out to be wrong or much bigger than expected, stop, write wha
 5. The "How to report" section stays empty until Risk & Compliance supplies the real channels.
 
 ## Code conventions
-- One file: `index.html`. No frameworks, no bundler. External scripts only from `cdn.jsdelivr.net` and fonts from Google Fonts.
-- Three.js is pinned to **0.147.0** (it uses `examples/js`). Do not upgrade without a decision in `collab/DECISIONS.md`.
-- Content lives in data at the top of the script (`ROOMS`, `PLAIN`, `DLG`, `PORTAL`, `CAPS`, `QUIZ`, `ORDER`, `ACTIONS`, `HINT1`). Change content there, not in rendering code.
+- Plain ES modules in `js/`, one job per file (see `docs/CODE_MAP.md`). No frameworks, no bundler, no outside scripts or fonts: everything is self-hosted (D-022).
+- Three.js is pinned to **0.147.0** (self-hosted in `vendor/`). Do not upgrade without a decision in `collab/DECISIONS.md`.
+- Content lives in data in `js/content.js` (`ROOMS`, `PLAIN`, `DLG`, `PORTAL`, `CAPS`, `QUIZ`, `ORDER`, `ACTIONS`, `HINT1`). Change content there, not in rendering code.
 - Points come from `MAXPTS`/`PASS`. If you change scoring, update `docs/GAME_DESIGN.md` and the scoring section in `collab/MEMORY.md`.
-- Keep the existing code style (compact, helpers `B`, `C`, `Sp`, `G`, `ctex`, `plane`, `txt`).
+- Keep the existing code style (compact).
 - Accessibility: buttons at least 44px high, visible focus, captions or transcripts for all audio, `prefers-reduced-motion` respected.
-- After a change that moves code, update the line ranges in `docs/CODE_MAP.md`.
+- After a change that moves code, update `docs/CODE_MAP.md`. After changing rooms, furniture or lights, re-run `tools/bake.mjs` for that room.
 
 ## Never
 - Never commit secrets (Supabase keys, Vercel tokens). Use Vercel environment variables.

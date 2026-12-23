@@ -2,16 +2,18 @@
 
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
-**Updated:** 2026-12-10 · by Antigravity
+**Updated:** 2026-12-23 · by Claude
 **Version live:** 0.4.0 at https://the-carter-file.vercel.app (`main` @ `1eaa711`)
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on `index.html`:** claude · v1 rebuild · 2026-12-23
+**Lock on `index.html`:** claude · v1 rebuild (branch, waiting for Omar) · 2026-12-23
 
 ## Now
+- **Version 1.0** (D-022, proposed) is on `claude/v1-rebuild`, not merged. Preview: https://the-carter-file-git-claude-v1-rebuild-omarhassan2661-1951.vercel.app (Vercel login). Play-tested end to end; previews never save results.
 - BRIEF-004 (start form, Supabase tracking, auto-hint) merged to `main` (`1eaa711`, v0.4.0 live).
 - BRIEF-005 (admin portal at `/admin`, `admin.html`) implemented on `ag/brief-005-admin-portal` (PR #8, Vercel preview READY). `index.html` untouched.
 
 ## Waiting on
+- **Omar:** play the 1.0 preview and say yes or no to putting it live.
 - **Omar:** sign in at https://the-carter-file.vercel.app/admin (test@vois.com) and look around; send Claude the real R&C admin emails after creating their users. Confirm public sign-up is off.
 - **Antigravity:** `git checkout main && git pull` before the next brief.
 
