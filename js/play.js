@@ -105,7 +105,7 @@ let focus=null,focusW=0,shot=null,shift=0;const fPos=new THREE.Vector3(),fLook=n
 const smax=(ox,oy,oz,dx,dy,dz,far)=>{let t=far;const Zs=S.inside>=0?[zones["r"+(S.inside+1)]]:[zones.lobby,zones.corr];for(const Z of Zs){if(!Z||!Z.z)continue;for(const b of Z.z.cols){let a=0,c=t,hit=true;for(const [o,d,mn,mx] of [[ox,dx,b.min.x-.16,b.max.x+.16],[oy,dy,b.min.y-.1,b.max.y+.1],[oz,dz,b.min.z-.16,b.max.z+.16]]){if(Math.abs(d)<1e-6){if(o<mn||o>mx){hit=false;break}continue}let t0=(mn-o)/d,t1=(mx-o)/d;if(t0>t1)[t0,t1]=[t1,t0];a=Math.max(a,t0);c=Math.min(c,t1);if(a>c){hit=false;break}}if(hit&&a>.001&&a<t)t=a}}const top=S.inside>=0||ox>11?2.86:4.95;if(dy>1e-4)t=Math.min(t,(top-oy)/dy);if(dy<-1e-4)t=Math.min(t,(.22-oy)/dy);return Math.max(.35,t)};
 export function place(x,z,ry,pitch=.17){hero.root.position.set(x,0,z);vel.set(0,0,0);gs=0;path=null;hero.speed=0;yaw=ry;hero.root.rotation.y=ry;camYawT=ry+PI;camPitchT=pitch;snap=1;recenter=0;camPause=0;nudge=null}
 /** Just inside a room, facing in; and back in the corridor, facing away from the door or on towards the next one. */
-export function spawnIn(i){const r=ROOMS[i];let q=r.L(0,1.7);for(const a of [[0,1.9],[0,1.5],[1.1,1.7],[-1.1,1.7],[1.8,1.7],[-1.8,1.7]]){const b=r.L(...a);if(ok(b[0],b[1])){q=b;break}}place(q[0],q[1],r.side<0?PI:0)}
+export function spawnIn(i){const r=ROOMS[i];let q=r.L(0,1.7);for(const a of [[0,2.6],[0,1.9],[0,1.5],[1.1,1.7],[-1.1,1.7],[1.8,1.7],[-1.8,1.7]]){const b=r.L(...a);if(ok(b[0],b[1])){q=b;break}}place(q[0],q[1],r.side<0?PI:0)}
 export function spawnOut(i,on){const r=ROOMS[i],[x,z]=r.L(on?-.0:0,-1.7);place(x,z,on?PI/2:r.side<0?0:PI)}
 export const heroPos=()=>hero.root.position;
 
@@ -120,7 +120,7 @@ export function route(ax,az,bx,bz){if(!ok(bx,bz)){let b=null,bd=1.3;for(let r=.2
  if(!end)return null;const pts=[[bx,bz]];for(let e=end;e&&(e[0]||e[1]);e=from.get(key(e[0]+2048,e[1]+2048)))pts.unshift([ax+e[0]*G,az+e[1]*G]);
  const out=[];let cx=ax,cz=az,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!clear(cx,cz,...pts[j]))j--;out.push(pts[j]);[cx,cz]=pts[j];i=j+1}return out}
 /** Walk there round the furniture, then call done. Any key or stick movement takes over again. */
-export function walkTo(x,z,done){const p=hero.root.position,r=route(p.x,p.z,x,z);if(!r)return false;let l=0,a=p.x,b=p.z;for(const [c,d] of r){l+=Math.hypot(c-a,d-b);a=c;b=d}path={pts:r,done,run:l>6,stall:0,tries:0,last:1e9};used.move=1;
+export function walkTo(x,z,done){const p=hero.root.position,r=route(p.x,p.z,x,z);if(!r)return false;let l=0,a=p.x,b=p.z;for(const [c,d] of r){l+=Math.hypot(c-a,d-b);a=c;b=d}path={pts:r,done,run:l>6,far:l>4.5,stall:0,tries:0,last:1e9};used.move=1;
  if(!ring){ring=new THREE.Mesh(new THREE.RingGeometry(.2,.26,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xe60000,transparent:true,depthWrite:false,toneMapped:false}));ring.renderOrder=3;scene.add(ring)}ring.position.set(a,.02,b);ringT=1.1;return true}
 export const walking=()=>!!path;export const stopWalk=()=>{path=null};
 function steer(dt,mv){const p=hero.root.position;let [x,z]=path.pts[0],d=Math.hypot(x-p.x,z-p.z);const last=path.pts.length===1;if(d<(last?.1:.3)){if(!last){path.pts.shift();[x,z]=path.pts[0];d=Math.hypot(x-p.x,z-p.z)}else{const f=path.done;path=null;f&&f();return [0,0,0]}}
@@ -170,7 +170,7 @@ function frame(dt,cb){time+=dt;const t=time;
   if(free){if(drag)camPause=Math.max(camPause,.6);else if(camPause>0)camPause-=dt;if(Math.abs(turnV)>.01){camYawT+=turnV*dt;camYaw+=turnV*dt;if(turn){camPause=1.5;recenter=0}}
    if(recenter){camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-8*dt));camPitchT=damp(camPitchT,.17,8,dt);if(Math.abs(adiff(yaw+PI,camYawT))<.01)recenter=0}
    // forward and sideways together bends the path gently; it no longer swings the whole view round
-   else if((assist&&fz>.05||path)&&sp>.3&&camPause<=0&&!turn)camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-(path?1.7:.75)*dt));
+   else if(assist&&(fz>.05||path&&path.far)&&sp>.3&&camPause<=0&&!turn)camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-(path?1.7:.75)*dt));
    // a clue at the edge of the picture is brought just inside it; one already in view leaves the camera alone
    const can=assist&&near&&near.type!=="enter"&&near.type!=="exit";if(!can||go){nudge=null;if(nudgeT>-5||go)nudgeT=0}else if(camPause<=0&&!turn){nudgeT+=dt;if(nudgeT>.45){const c=near.c;if(c){if(nudge==null){const raw=adiff(Math.atan2(c.x-P.x,c.z-P.z)+PI,camYawT),m=Math.max(0,Math.abs(raw)-.44);nudge=camYawT+Math.sign(raw)*Math.min(m,PI/6)}camYawT+=adiff(nudge,camYawT)*(1-Math.exp(-2.2*dt))}}}}
   // the hand moves the picture at once; only the camera's own moves are eased
