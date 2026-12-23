@@ -46,8 +46,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 let stopper=()=>{};export const stopSpeech=()=>stopper();
 export function speakLines(lines,pitchOf,onLine,onDone){stopSpeech();let k=0,stop=false;const ss=window.speechSynthesis;SFX.duck(1);
  function next(){if(stop)return;if(k>=lines.length){SFX.duck(0);onDone();return}const txt=lines[k];onLine(k);let fired=false;const go=()=>{if(fired||stop)return;fired=true;k++;next()};const quiet=SFX.muted;
-  try{if(ss&&window.SpeechSynthesisUtterance&&!quiet){const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.96;u.pitch=pitchOf(k);const v=pickVoice(pitchOf(k)>1.2);if(v)u.voice=v;u.onend=go;u.onerror=go;ss.speak(u)}}catch(_){}
-  setTimeout(go,900+txt.length*75)}
+  try{if(ss&&window.SpeechSynthesisUtterance&&!quiet){const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.96;u.pitch=pitchOf(k);const v=pickVoice(pitchOf(k)>1.2);if(v)u.voice=v;u.onend=go;ss.speak(u)}}catch(_){}
+  // if the browser has no voice or refuses to speak, the captions still run at reading pace
+  setTimeout(go,quiet?900+txt.length*62:1700+txt.length*92)}
  next();stopper=()=>{stop=true;stopper=()=>{};SFX.duck(0);try{ss&&ss.cancel()}catch(_){}}}
 function pickVoice(female){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));const g=female?/female|samantha|sonia|libby|jenny|aria|zira|hazel|karen|moira|susan/i:/\bmale|daniel|ryan|guy|george|david|mark|alex|oliver|thomas/i;const m=v.filter(x=>g.test(x.name)&&(female||!/female/i.test(x.name)));return m.find(x=>/natural|neural|enhanced|premium/i.test(x.name))||m[0]||null}catch(_){return null}}
 
