@@ -141,7 +141,7 @@ Consequences: Free projects pause after about a week with no activity (wake from
 
 
 ## D-022 · Version 1.0: rebuilt office, people and interface, split into several files
-2026-12-23 · proposed · Claude (Omar accepts it by approving the merge)
+2026-12-23 · accepted · Omar (approved the merge on 2026-12-23)
 Context: Omar asked for major improvements to everything: performance, gameplay, design, character motion and realism. The single file could not hold animated people or prepared lighting.
 Decision: Keep Three.js 0.147 (D-006) and no build step, but replace the single file (D-003) with plain ES modules plus self-hosted engine, fonts and assets. Use the Microsoft Rocketbox characters and motion capture (MIT). Lighting is computed ahead of time and stored with the rooms. Results are written only from the live address, so previews never touch real records. Progress survives a refresh in the same tab (sessionStorage); the name and employee ID are never stored on the device.
 Consequences: The game needs a web server to run locally (opening the file directly no longer works). Case wording, answers, scoring and the saved data are the same as 0.5.0. Covers R-11, R-14 to R-16, R-24, R-25 and most of R-13.

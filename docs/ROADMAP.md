@@ -7,7 +7,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 |---|---|---|---|
 | R-03 | Agree the first enhancement theme with Omar (pick from "Next") | O | todo |
 
-| R-26 | Version 1.0 (D-022): review the preview and approve the merge | O | waiting |
+| R-26 | Version 1.0 (D-022): review the preview and approve the merge | O | done 2026-12-23 |
 
 ## Next (candidates — Omar picks)
 | ID | Item | Who | Notes |

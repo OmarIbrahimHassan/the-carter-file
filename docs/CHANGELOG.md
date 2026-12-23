@@ -2,7 +2,7 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
-## 1.0.0 · on branch, not merged
+## 1.0.0 · 2026-12-23
 - New office: every room rebuilt with natural materials, soft pre-computed light, reflections and a view outside.
 - Real people: 12 animated characters with motion-captured movement who blink, look at you and talk. Players choose one of four. David leaves the lobby after his announcement; the meeting-room TV shows the call with all three people.
 - Camera moves in on each clue while its panel is open, steers round walls, and opens each room with a short establishing shot.
