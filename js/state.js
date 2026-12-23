@@ -1,6 +1,6 @@
 // Game state, scoring, result saving and "carry on where you left off". Scoring rules are the same as version 0.5.0 (243 points, pass 146).
 import {ROOMS,HINT1} from "./content.js";
-export const GAME_VER="1.1.0";
+export const GAME_VER="1.2.0";
 export const SB={url:"https://kbcjbzujvvmntdmfqueo.supabase.co",key:"sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb"};
 /** Results are only written from the live address. Previews and local copies run in practice mode, so test plays never mix with real results.
  *  Add the final company address here when the game moves. */
@@ -9,7 +9,7 @@ export const SAVING=SAVE_HOSTS.includes(location.hostname);
 export const TRACK={id:null,token:null,failed:0,targets:{},savedRoom:{},finished:0};
 export async function sbRpc(fn,body={}){if(!SAVING)return {ok:false,practice:true};const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);try{const res=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});if(!res.ok){console.warn("[sb]",fn,res.status);return {ok:false}}const txt=await res.text();return {ok:true,data:txt?JSON.parse(txt):null}}catch(err){console.warn("[sb]",fn,err&&err.message||err);return {ok:false}}finally{clearTimeout(tm)}}
 
-export const fresh=()=>({linked:new Set(),dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},autoHint:{},roomPts:{},roomStart:{},roomSecs:{},wrongCnt:{},quizLog:{},lost:0,inside:-1,pend:[],fly:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),solved:{},nudged:{},tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],tlDone:0,repDone:0,step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,pchk:{},started:0,char:"emp_a"});
+export const fresh=()=>({linked:new Set(),dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},autoHint:{},roomPts:{},roomStart:{},roomSecs:{},wrongCnt:{},quizLog:{},lost:0,inside:-1,pend:[],fly:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),solved:{},nudged:{},tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],tlDone:0,repDone:0,step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,pchk:{},started:0,char:"emp_a",learn:{on:0,done:{},uses:0}});
 export const S=fresh();
 
 export const roomMax=i=>Object.keys(ROOMS[i].clues).length*3+5+10+5+(ROOMS[i].links||[]).length*5;
@@ -33,3 +33,9 @@ export function restore(r){Object.assign(S,r.S);SETS.forEach(k=>S[k]=new Set(r.S
  Object.assign(TRACK,r.T)}
 export function forget(){try{sessionStorage.removeItem(KEY)}catch(_){}}
 addEventListener("pagehide",keep);
+
+/* Finished rounds stay in this browser so players can look at their results again. Numbers and dates only: no name, no employee ID. */
+const RKEY="cc-results",nums=o=>Array.isArray(o)?o.map(nums):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,nums(v)])):+o||0;
+export function pastResults(){try{const l=JSON.parse(localStorage.getItem(RKEY)||"[]");return Array.isArray(l)?l.filter(r=>r&&r.at&&Array.isArray(r.rooms)&&r.rooms.length===ROOMS.length).map(nums):[]}catch(_){return []}}
+export function addResult(r){try{localStorage.setItem(RKEY,JSON.stringify([r,...pastResults()].slice(0,20)));return true}catch(_){return false}}
+export function clearResults(){try{localStorage.removeItem(RKEY)}catch(_){}}

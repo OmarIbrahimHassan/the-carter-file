@@ -2,6 +2,12 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 1.2.0 · 2026-12-24
+- Running is faster: 6 m/s in the lobby and corridor and 4.6 in rooms (was 4.2 everywhere), so the captured full run now shows. Nothing was added to the download for it.
+- New "How to play" guide with pictures before the start, and behind a Help button (H) at any time. New short practice: walk, look, run, open something, each step waiting until the player has done it, then a few tips in the corridor and Door 1. Both can be skipped.
+- New "My scores" on the start screen and in the menu: finished rounds are kept in this browser with the full result. No name or employee ID is stored on the device.
+- A run is registered when the guide is finished, not when the form is sent.
+
 ## 1.1.0 · 2026-12-23
 - Scoring screen: a new "Where you lost points" list names each room, what was lost and why, and adds up to the full amount missing from 243. Room points are shown after penalties, the same figure as in the admin portal. Losing the first-try bonus is now said when it happens. Point values are unchanged.
 - Fixed: a refresh right after closing a clue could lose its points, an answered quiz question could be answered a second time, and a room that failed to save is sent again.

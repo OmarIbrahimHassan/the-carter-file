@@ -151,3 +151,9 @@ Consequences: The game needs a web server to run locally (opening the file direc
 Context: A tester said the motion or controls feel a bit off, and Omar asked for a better experience. Measured in 1.0: 305 leg steps a minute when running, a quarter of a second between the mouse and the picture, and a camera that turned by itself (24 degrees on average) at every clue.
 Decision: Speeds 2.0 m/s in rooms, 2.3 in the lobby and corridor, 4.2 running, each with a gait captured near that speed. The mouse is direct. The nudge from D-019 stays, but only brings in a clue that is at the edge of the picture. Add click or tap to walk. Add "Camera help" on or off.
 Consequences: Keyboard and stick controls stay the same, so nobody has to learn anything new.
+
+## D-024 · Help for people who don't play games, past scores on the device, faster running
+2026-12-24 · accepted · Omar (asked for all three; approved the merge on 2026-12-24)
+Context: Omar played 1.1. Running looked slow, the how-to was not enough for non-gamers, and a result could not be found again after leaving it.
+Decision: Run at 6 m/s (4.6 in rooms) with the captured full run. A four-page picture guide and a practice that waits for the player. Finished rounds are kept in localStorage (last 20, numbers and dates only).
+Consequences: Past scores show only in the same browser. A look-up by employee ID was not built: the game has no sign-in, so anyone could read a colleague's result. That needs a decision by Omar and a database change.

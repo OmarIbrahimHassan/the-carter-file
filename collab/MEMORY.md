@@ -27,7 +27,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Quality follows the frame rate (`Q` in `js/play.js`): five levels of resolution and shadow size.
 - Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`); `vis(it)` decides what can be used where. Panels: `openOv({k:...})`, drawn by `js/panels.js`.
 - Letter keys use `keyOf(e)` (physical position). Voices use `speechSynthesis`, so they differ per browser. Captions are always shown.
-- Stored on the device: sound, graphics, camera and text-size settings (localStorage) and the run in progress (sessionStorage, no name or ID).
+- Stored on the device: sound, graphics, camera and text-size settings (localStorage) and the run in progress (sessionStorage, no name or ID). From 1.2 also the last 20 finished results (localStorage `cc-results`, numbers and dates only).
 - Add `?timer` for the play timer.
 - World coordinates: lobby circle radius 11.6, centre z 4; corridor x 11 to 66, z 2 to 8; rooms alternate sides at x 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 

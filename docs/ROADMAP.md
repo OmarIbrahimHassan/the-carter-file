@@ -7,6 +7,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 |---|---|---|---|
 | R-03 | Agree the first enhancement theme with Omar (pick from "Next") | O | todo |
 
+| R-30 | Version 1.2 (D-024): faster running, how-to-play guide and practice (covers R-25), past scores | O | done 2026-12-24 |
 | R-29 | Version 1.1 (D-023): scoring explained on the final screen; movement, camera and click to walk | C | done 2026-12-23 |
 | R-26 | Version 1.0 (D-022): review the preview and approve the merge | O | done 2026-12-23 |
 

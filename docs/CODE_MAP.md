@@ -10,7 +10,8 @@ _One file per job. Search for the names below; most files are short. `admin.html
 | `js/state.js` | `S` (game state), scoring (`MAXPTS`, `PASS`, `roomMax`, `rankOf`), saving (`SB`, `SAVE_HOSTS`, `SAVING`, `sbRpc`, `saveRoomResult`), carry on after a refresh (`keep`, `peek`, `restore`) |
 | `js/main.js` | Start-up, title screen, starting and resuming a run |
 | `js/ui.js` | Score, objective, notebook, phone, hints, markers, prompts, opening and closing panels, moving between rooms (`enterRoom`, `exitRoom`), `use()` |
-| `js/panels.js` | What each panel shows: clue types, evidence board, onboarding request, call, report, quiz, results, menu |
+| `js/learn.js` | How to play: the picture guide (`guide`) and the practice steps and tips (`LESSONS`, `learnTick`) |
+| `js/panels.js` | What each panel shows: clue types, evidence board, onboarding request, call, report, quiz, results, menu, past scores |
 | `js/play.js` | Renderer, adaptive quality (`Q`), player movement, collision (`ok`, `BLOCKS`), camera, colleagues (`CAST`), what can be used and from where (`REACH`, `LOOK`), camera focus on a clue (`focusOn`) |
 | `js/people.js` | Animated people: blending idle, walk and run, blinking, gaze, smile, lip movement |
 | `js/call.js` | The live video call on the meeting-room TV |
