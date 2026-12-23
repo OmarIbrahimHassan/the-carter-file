@@ -2,6 +2,13 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 1.1.0 · 2026-12-23
+- Scoring screen: a new "Where you lost points" list names each room, what was lost and why, and adds up to the full amount missing from 243. Room points are shown after penalties, the same figure as in the admin portal. Losing the first-try bonus is now said when it happens. Point values are unchanged.
+- Fixed: a refresh right after closing a clue could lose its points, an answered quiz question could be answered a second time, and a room that failed to save is sent again.
+- Movement: four captured gaits (walk, brisk walk, jog, run) instead of two sped-up ones, quicker starts and stops, no sideways skating, and slipping along walls instead of sticking.
+- Camera: the mouse moves the picture at once, a wider view, and far less moving by itself. "Camera help" can be switched off in the menu.
+- Click or tap the floor to walk there, or an object to walk over and open it.
+
 ## 1.0.0 · 2026-12-23
 - New office: every room rebuilt with natural materials, soft pre-computed light, reflections and a view outside.
 - Real people: 12 animated characters with motion-captured movement who blink, look at you and talk. Players choose one of four. David leaves the lobby after his announcement; the meeting-room TV shows the call with all three people.

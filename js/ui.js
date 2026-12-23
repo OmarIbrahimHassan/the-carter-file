@@ -16,9 +16,11 @@ if(TMR){const e=document.createElement("div");e.id="tmr";e.style.cssText="positi
 
 /* ---------- points ---------- */
 export function pop(txt,sub,cls=""){const d=document.createElement("div");d.className="pop "+cls;d.innerHTML=(txt?`<b>${txt}</b>`:"")+(sub?`<span>${sub}</span>`:"");$("#pops").appendChild(d);setTimeout(()=>d.remove(),2300)}
-export function award(n,why,rm){n>0?SFX.point():SFX.wrong();if(n<0)S.lost+=-n;S.score=Math.max(0,S.score+n);const ri=rm!=null?rm:(S.ov&&S.ov.room!=null?S.ov.room:S.inside);if(ri>=0&&ri<5)S.roomPts[ri]=(S.roomPts[ri]||0)+n;const c=$("#sc");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");pop((n>0?"+":"−")+Math.abs(n),why,n<0?"neg":"");hud()}
-export function flush(){S.pend.forEach(([n,w,rm],k)=>setTimeout(()=>award(n,w,rm),150+k*500));const n=S.pend.length;S.pend=[];return n}
-export function wrongIn(i){S.wrong[i]=1;S.wrongCnt[i]=(S.wrongCnt[i]||0)+1}
+/** The score never goes below 0, so what is recorded is what really changed: rooms, penalties and total always agree. */
+export function award(n,why,rm){n>0?SFX.point():SFX.wrong();const d=Math.max(0,S.score+n)-S.score;if(n<0)S.lost-=d;S.score+=d;const ri=rm!=null?rm:(S.ov&&S.ov.room!=null?S.ov.room:S.inside);if(ri>=0&&ri<5)S.roomPts[ri]=(S.roomPts[ri]||0)+d;const c=$("#sc");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");pop((n>0?"+":"−")+Math.abs(n),why,n<0?"neg":"");hud()}
+export function flush(){const l=S.pend;S.pend=[];l.forEach((e,k)=>{S.fly.push(e);setTimeout(()=>{S.fly.splice(S.fly.indexOf(e),1);award(...e)},150+k*500)});return l.length}
+/** The first mistake in a room also costs its first-try bonus. Say so when it happens. */
+export function wrongIn(i){if(!S.wrong[i]&&!S.solved[i])pop("","First-try bonus lost: 5 points","neg");S.wrong[i]=1;S.wrongCnt[i]=(S.wrongCnt[i]||0)+1}
 export function markFound(i,id){S.opened[i].add(id);if(id==="talk")$("#phoneBtn").classList.remove("ring");setTimeout(()=>phoneNudge(i),50);const k=i+":"+id;if(!S.awarded.has(k)){S.awarded.add(k);S.pend.push([3,"Clue found",i]);const nb=$("#nb");nb.classList.remove("flash");void nb.offsetWidth;nb.classList.add("flash")}
  if(!S.bonus[i]&&Object.keys(ROOMS[i].clues).every(x=>S.opened[i].has(x))){S.bonus[i]=1;S.pend.push([5,"Room fully searched",i])}hud()}
 
@@ -125,11 +127,11 @@ function key(k,e){const typing=e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.targ
  if(S.ov){if(k==="escape"){e.preventDefault();closeOv()}return true}if(typing)return true;if(!S.started)return true;
  if(k==="escape"){if(P.inShot())P.endShot();else if($("#phone").classList.contains("on"))phoneToggle(false);else if($("#nb").classList.contains("open"))nbToggle(false);else openOv({k:"menu"});return true}
  if(e.repeat)return false;if(k==="n"){nbToggle();return true}if(k==="p"){phoneToggle();return true}if(k==="f"){scan();return true}return false}
-/** Click or tap on an object that is close enough. */
-function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<3){bd=d;b=it}}if(b)use(b)}
+/** Click or tap: an object is walked to and opened, the floor is walked to. */
+function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<14){bd=d;b=it}}if(!S.started||S.trans||P.inShot())return;const h=P.heroPos();if(b){if(Math.hypot(h.x-b.x,h.z-b.z)<1.5||!P.walkTo(b.x,b.z,()=>use(b)))use(b);return}const f=P.floorAt(e.clientX,e.clientY);if(f)P.walkTo(f.x,f.z)}
 
 /* ---------- first steps: shown only until the player has done each thing ---------- */
-const seen=new Set();let tip=null;const TIPS=COARSE?{move:"Drag the circle on the left to walk. Push it further to run.",look:"Drag anywhere else to look around.",scan:"Press <b>Look around</b> to light up what you can inspect."}:{move:"<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, hold <kbd>Shift</kbd> to run",look:"Drag the mouse to look around",scan:"<kbd>F</kbd> lights up what you can inspect"};
+const seen=new Set();let tip=null;const TIPS=COARSE?{move:"Tap where you want to go, or drag the circle on the left to walk",look:"Drag anywhere else to look around.",scan:"Press <b>Look around</b> to light up what you can inspect."}:{move:"<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk, hold <kbd>Shift</kbd> to run, or click where you want to go",look:"Drag the mouse to look around",scan:"<kbd>F</kbd> lights up what you can inspect"};
 export function coach(k,ms=14000){if(seen.has(k)||tip)return;tip=k;$("#coach").innerHTML=`<div class="c">${TIPS[k]}</div>`;clearTimeout(coach.tm);coach.tm=setTimeout(()=>coachDone(k),ms)}
 function coachDone(k){seen.add(k);if(tip===k){tip=null;$("#coach").innerHTML="";if(k==="move")setTimeout(()=>coach("look",9000),500)}}
 const coachRoom=()=>setTimeout(()=>coach("scan"),900);

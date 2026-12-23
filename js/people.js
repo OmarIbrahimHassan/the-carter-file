@@ -12,7 +12,9 @@ export const SEX={emp_a:"m",emp_b:"f",emp_c:"f",emp_d:"m",david:"m",sara:"f",oma
 export const loadModel=n=>models[n]||(models[n]=loader.loadAsync(base+n+".glb"));
 export const loadPack=n=>packs[n]||(packs[n]=loader.loadAsync(base+n+".glb").then(g=>{const o={};g.animations.forEach(a=>{o[a.name]=a});return o}));
 
-const WALK_V={m:1.40,f:1.29},RUN_V={m:2.41,f:2.27};
+/* The four gaits as captured: real speed (m/s) and where in the loop the left foot reaches furthest forward, so blended legs stay in step. */
+const GAIT={m:{walk:[1.40,.233],brisk:[2.00,.27],run:[3.07,.251],sprint:[5.84,.722]},f:{walk:[1.29,.252],brisk:[1.92,.293],run:[3.16,.244],sprint:[5.38,.205]}};
+const sstep=THREE.MathUtils.smoothstep;
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const _v=new THREE.Vector3(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_e=new THREE.Euler(),_m=new THREE.Matrix4();
@@ -31,12 +33,14 @@ export class Person{
  loco(n,w){const a=this.act[n];if(a){a._w=a._t=w;a.enabled=true;a.setEffectiveWeight(w)}}
  /** Hold a pose clip while standing still. fade in seconds. once: go back to idle when it ends. */
  play(n,{fade=.35,once=false,at=null,rate=1}={}){if(!this.act[n])n="idle";if(this.pose===n&&!once)return;this.pose=n;this.fade=fade;const a=this.act[n];if(at!=null)a.time=at;else if(once)a.time=0;a.timeScale=rate;this.once=once?a.getClip().duration/rate-fade:0;return this}
- update(dt){const act=this.act,sp=this.speed,wv=WALK_V[this.sex],rv=RUN_V[this.sex];
+ update(dt){const act=this.act,sp=this.speed,G=GAIT[this.sex];
   if(this.once){this.once-=dt;if(this.once<=0){this.once=0;this.pose=this.after||"idle"}}
-  // locomotion blend: idle -> walk -> run, walk and run kept in step with each other and with the ground speed
-  const mv=Math.min(1,sp/.5),run=THREE.MathUtils.smoothstep(sp,wv*1.75,rv*1.35);
-  for(const n in act){let t=0;if(n==="walk")t=mv*(1-run);else if(n==="run")t=mv*run;else if(n===this.pose)t=1-mv;const a=act[n];const k=n==="walk"||n==="run"?10:3.2/(this.fade||.35);a._t=t;a._w=damp(a._w,t,k,dt);if(a._w<.002&&t===0)a._w=0;a.enabled=a._w>0;a.setEffectiveWeight(a._w)}
-  if(act.walk&&act.run){const cw=act.walk.getClip().duration,cr=act.run.getClip().duration,sw=wv*cw,sr=rv*cr,stride=sw+(sr-sw)*run;const pv=this.phase;this.phase+=dt*Math.max(sp,.35*mv)/stride*(sp>.05?1:0);act.walk.timeScale=act.run.timeScale=0;act.walk.time=(this.phase%1)*cw;act.run.time=((this.phase+.02)%1)*cr;
+  // locomotion blend: idle -> walk -> brisk walk -> jog -> run. Each gait is used near the speed it was captured at, so the legs never race
+  const mv=Math.min(1,sp/.5),fast=sstep(sp,G.walk[0],G.brisk[0]),run=sstep(sp,2.4,3),spr=sstep(sp,3.1,5.6);
+  const W={walk:(1-fast)*(1-run),brisk:fast*(1-run),run:run*(1-spr),sprint:run*spr};
+  for(const n in act){const g=W[n];let t=0;if(g!==undefined)t=mv*g;else if(n===this.pose)t=1-mv;const a=act[n];const k=g!==undefined?12:3.2/(this.fade||.35);a._t=t;a._w=damp(a._w,t,k,dt);if(a._w<.002&&t===0)a._w=0;a.enabled=a._w>0;a.setEffectiveWeight(a._w)}
+  if(act.walk&&act.run){let stride=0;for(const n in W)stride+=W[n]*G[n][0]*act[n].getClip().duration;const pv=this.phase;this.phase+=dt*Math.max(sp,.35*mv)/stride*(sp>.05?1:0);
+   for(const n in W){const d=act[n].getClip().duration;act[n].timeScale=0;act[n].time=((this.phase+G[n][1]-.25+1)%1)*d}
    if(this.onStep&&sp>.4&&Math.floor(this.phase*2)!==Math.floor(pv*2))this.onStep(run)}
   this.mixer.update(dt);this.face(dt)}
  face(dt){const b=this.bones,r=this.rest;if(!r.MJaw)return;
