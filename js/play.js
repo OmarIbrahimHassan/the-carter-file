@@ -85,7 +85,7 @@ function findNear(){if(S.ov||S.trans||!hero||shot){near=null;return}let b=null,b
 /* ---------- input ---------- */
 /* Letter keys by physical position (e.code), so WASD/E/C work on Arabic, French or any layout */
 export const keyOf=e=>/^Key[A-Z]$/.test(e.code||"")?e.code.slice(3).toLowerCase():(e.key||"").toLowerCase();
-export const keys={};export const clearKeys=()=>{for(const k in keys)keys[k]=0;joy.x=joy.y=0};export const joy={x:0,y:0,run:0};let drag=null,pinch=0;export let used={move:0,look:0};
+export const keys={};export const clearKeys=()=>{for(const k in keys)keys[k]=0;joy.x=joy.y=0};export const joy={x:0,y:0,run:0};let drag=null,pinch=0;export let used={move:0,look:0,run:0};
 export let camYaw=0;let camPitch=.2,camDist=3,camYawT=0,camPitchT=.17,camDistT=3,colD=3,side=.5,turnV=0,yaw=PI,recenter=0,camPause=0,nudge=null,nudgeT=0,snap=1,sens=1;try{sens=+(localStorage.getItem("cc-sens")||1)}catch(_){}
 /** Camera help: the view follows on turns and leans towards a clue at the edge of the picture. Can be switched off in the menu. */
 let assist=1;try{assist=localStorage.getItem("cc-assist")==="0"?0:1}catch(_){}export const getAssist=()=>assist,setAssist=v=>{assist=v;try{localStorage.setItem("cc-assist",v)}catch(_){}};
@@ -99,7 +99,7 @@ export function bindInput(cb){addEventListener("keydown",e=>{const k=keyOf(e);if
  const J=$("#joy"),K=$("#knob");const jm=e=>{const t=e.touches[0],r=J.getBoundingClientRect();let dx=t.clientX-r.left-r.width/2,dy=t.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),R=r.width*.36;joy.run=l>R*1.45?1:0;if(l>R){dx*=R/l;dy*=R/l}joy.x=dx/R;joy.y=dy/R;K.style.transform=`translate(${dx}px,${dy}px)`;J.classList.toggle("run",!!joy.run)};J.addEventListener("touchstart",e=>{e.preventDefault();if(shot&&shot.skip)endShot();jm(e)},{passive:false});J.addEventListener("touchmove",e=>{e.preventDefault();jm(e)},{passive:false});const je=()=>{joy.x=joy.y=joy.run=0;K.style.transform="";J.classList.remove("run")};J.addEventListener("touchend",je);J.addEventListener("touchcancel",je)}
 
 /* ---------- player and camera ---------- */
-const WALK=2,STRIDE=2.3,RUN=4.2;let gs=0,slide=1; // metres a second: in rooms, in the lobby and corridor, running
+const WALK=2,STRIDE=2.3,RUN=6,RUN_IN=4.6;let gs=0,slide=1; // metres a second: walking in rooms, walking in the lobby and corridor, running there, running in rooms
 const vel=new THREE.Vector3(),camPos=new THREE.Vector3(0,1.9,5),lookT=new THREE.Vector3(),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let focus=null,focusW=0,shot=null,shift=0;const fPos=new THREE.Vector3(),fLook=new THREE.Vector3();let fFov=38;
 const smax=(ox,oy,oz,dx,dy,dz,far)=>{let t=far;const Zs=S.inside>=0?[zones["r"+(S.inside+1)]]:[zones.lobby,zones.corr];for(const Z of Zs){if(!Z||!Z.z)continue;for(const b of Z.z.cols){let a=0,c=t,hit=true;for(const [o,d,mn,mx] of [[ox,dx,b.min.x-.16,b.max.x+.16],[oy,dy,b.min.y-.1,b.max.y+.1],[oz,dz,b.min.z-.16,b.max.z+.16]]){if(Math.abs(d)<1e-6){if(o<mn||o>mx){hit=false;break}continue}let t0=(mn-o)/d,t1=(mx-o)/d;if(t0>t1)[t0,t1]=[t1,t0];a=Math.max(a,t0);c=Math.min(c,t1);if(a>c){hit=false;break}}if(hit&&a>.001&&a<t)t=a}}const top=S.inside>=0||ox>11?2.86:4.95;if(dy>1e-4)t=Math.min(t,(top-oy)/dy);if(dy<-1e-4)t=Math.min(t,(.22-oy)/dy);return Math.max(.35,t)};
@@ -110,7 +110,9 @@ export function spawnOut(i,on){const r=ROOMS[i],[x,z]=r.L(on?-.0:0,-1.7);place(x
 export const heroPos=()=>hero.root.position;
 
 /* ---------- click where you want to go ---------- */
-let path=null,ring=null,ringT=0;
+let path=null,ring=null,ringT=0,bcn=null;
+/** A steady pulsing circle on the floor, used by the practice. Null takes it away. */
+export function beacon(p){if(!p){if(bcn)bcn.visible=false;return}if(!bcn){bcn=new THREE.Mesh(new THREE.RingGeometry(.42,.54,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xe60000,transparent:true,depthWrite:false,toneMapped:false}));bcn.renderOrder=3;const d=new THREE.Mesh(new THREE.CircleGeometry(.42,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xe60000,transparent:true,opacity:.22,depthWrite:false,toneMapped:false}));d.renderOrder=3;bcn.add(d);scene.add(bcn)}bcn.position.set(p.x,.022,p.z);bcn.visible=true}
 const clear=(ax,az,bx,bz)=>{const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.12);for(let i=1;i<=n;i++)if(!ok(ax+(bx-ax)*i/n,az+(bz-az)*i/n))return false;return true};
 /** Shortest way round the furniture on a 25 cm grid, then straightened. Null when there is no way. */
 export function route(ax,az,bx,bz){if(!ok(bx,bz)){let b=null,bd=1.3;for(let r=.2;r<1.3&&!b;r+=.2)for(let k=0;k<16;k++){const x=bx+Math.cos(k*PI/8)*r,z=bz+Math.sin(k*PI/8)*r,d=r+Math.hypot(x-ax,z-az)*.01;if(ok(x,z)&&d<bd){bd=d;b=[x,z]}}if(!b)return null;[bx,bz]=b}
@@ -120,7 +122,7 @@ export function route(ax,az,bx,bz){if(!ok(bx,bz)){let b=null,bd=1.3;for(let r=.2
  if(!end)return null;const pts=[[bx,bz]];for(let e=end;e&&(e[0]||e[1]);e=from.get(key(e[0]+2048,e[1]+2048)))pts.unshift([ax+e[0]*G,az+e[1]*G]);
  const out=[];let cx=ax,cz=az,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!clear(cx,cz,...pts[j]))j--;out.push(pts[j]);[cx,cz]=pts[j];i=j+1}return out}
 /** Walk there round the furniture, then call done. Any key or stick movement takes over again. */
-export function walkTo(x,z,done){const p=hero.root.position,r=route(p.x,p.z,x,z);if(!r)return false;let l=0,a=p.x,b=p.z;for(const [c,d] of r){l+=Math.hypot(c-a,d-b);a=c;b=d}path={pts:r,done,run:l>6,far:l>4.5,stall:0,tries:0,last:1e9};used.move=1;
+export function walkTo(x,z,done){const p=hero.root.position,r=route(p.x,p.z,x,z);if(!r)return false;let l=0,a=p.x,b=p.z;for(const [c,d] of r){l+=Math.hypot(c-a,d-b);a=c;b=d}path={pts:r,done,run:l>5,far:l>4.5,stall:0,tries:0,last:1e9};used.move=1;
  if(!ring){ring=new THREE.Mesh(new THREE.RingGeometry(.2,.26,40).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xe60000,transparent:true,depthWrite:false,toneMapped:false}));ring.renderOrder=3;scene.add(ring)}ring.position.set(a,.02,b);ringT=1.1;return true}
 export const walking=()=>!!path;export const stopWalk=()=>{path=null};
 function steer(dt,mv){const p=hero.root.position;let [x,z]=path.pts[0],d=Math.hypot(x-p.x,z-p.z);const last=path.pts.length===1;if(d<(last?.1:.3)){if(!last){path.pts.shift();[x,z]=path.pts[0];d=Math.hypot(x-p.x,z-p.z)}else{const f=path.done;path=null;f&&f();return [0,0,0]}}
@@ -149,13 +151,13 @@ export let time=0;const clock={l:0};const tmp=new THREE.Vector3();
 let rafOn=0;export function startLoop(cb){if(rafOn)return;rafOn=1;const f=now=>{requestAnimationFrame(f);const dt=Math.min(.05,Math.max(0,(now-clock.l)/1000));clock.l=now;if(document.hidden)return;frame(dt,cb);govern(dt||.016)};clock.l=performance.now();requestAnimationFrame(f)}
 function frame(dt,cb){time+=dt;const t=time;
  if(hero){const free=!S.ov&&!S.trans&&!shot;const kx=(keys.d?1:0)-(keys.a?1:0),kf=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(shot&&shot.skip&&shot.t>.4&&(kx||kf||Math.hypot(joy.x,joy.y)>.3))endShot();const turn=free?(keys.arrowleft?1:0)-(keys.arrowright?1:0):0;let sx=free?kx+joy.x:0,fz=free?kf-joy.y:0;const il=Math.hypot(sx,fz);if(il>1){sx/=il;fz/=il}if(il>.2)used.move=1;
-  const hand=il>.05;if(hand||!free)path=null;const run=hand?(keys.shift&&(kx||kf))||joy.run:path&&path.run,mv=run?RUN:S.inside>=0?WALK:STRIDE;
+  const hand=il>.05;if(hand||!free)path=null;const run=hand?(keys.shift&&(kx||kf))||joy.run:path&&(path.run||keys.shift),mv=run?(S.inside>=0?RUN_IN:RUN):S.inside>=0?WALK:STRIDE;if(run&&hero.speed>3)used.run+=dt;
   // where to: from the keys or stick relative to the view, or along a clicked route
   let wx=0,wz=0,pace=0;const P=hero.root.position,x0=P.x,z0=P.z;
   if(hand){wx=-Math.sin(camYaw)*fz+Math.cos(camYaw)*sx;wz=-Math.cos(camYaw)*fz-Math.sin(camYaw)*sx;pace=Math.min(1,il)*mv}else if(path)[wx,wz,pace]=steer(dt,mv);
   // the body turns quickly and always walks the way it faces, so the feet never skate sideways
   const go=pace>.05;let off=0;if(go){off=adiff(Math.atan2(wx,wz),yaw);yaw+=clamp(off*(1-Math.exp(-14*dt)),-12*dt,12*dt);pace*=Math.max(.12,Math.cos(clamp(off*.9,-PI/2,PI/2)))}
-  gs+=((go?pace:0)-gs)*(1-Math.exp(-(pace>gs?12:15)*dt));if(gs<.02)gs=0;vel.set(Math.sin(yaw)*gs,0,Math.cos(yaw)*gs);
+  gs+=((go?pace:0)-gs)*(1-Math.exp(-(pace>gs?run?8:12:15)*dt));if(gs<.02)gs=0;vel.set(Math.sin(yaw)*gs,0,Math.cos(yaw)*gs);
   if(gs>.01){const n=Math.max(1,Math.ceil(gs*dt/.08)),h=dt/n;for(let i=0;i<n;i++){const ax=vel.x*h,az=vel.z*h;if(!ok(P.x,P.z)||ok(P.x+ax,P.z+az)){P.x+=ax;P.z+=az;continue}
     // blocked: slip along the wall or round the corner instead of stopping
     let moved=0;for(const a of [.35,-.35,.75,-.75,1.15,-1.15,1.45,-1.45]){const c=Math.cos(a),q=Math.sin(a)*slide,k=c*c+.12*(1-c),bx=(ax*c+az*q)*k,bz=(az*c-ax*q)*k;if(ok(P.x+bx,P.z+bz)){P.x+=bx;P.z+=bz;if(a<0)slide=-slide;moved=1;break}}if(!moved){gs*=.5;break}}}
@@ -167,7 +169,7 @@ function frame(dt,cb){time+=dt;const t=time;
   lightPerson(hero);hero.update(dt);
   // camera intent
   turnV=damp(turnV,turn*2.1,turn?9:16,dt);
-  if(free){if(drag)camPause=Math.max(camPause,.6);else if(camPause>0)camPause-=dt;if(Math.abs(turnV)>.01){camYawT+=turnV*dt;camYaw+=turnV*dt;if(turn){camPause=1.5;recenter=0}}
+  if(free){if(drag)camPause=Math.max(camPause,.6);else if(camPause>0)camPause-=dt;if(Math.abs(turnV)>.01){camYawT+=turnV*dt;camYaw+=turnV*dt;if(turn){camPause=1.5;recenter=0;used.look=1}}
    if(recenter){camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-8*dt));camPitchT=damp(camPitchT,.17,8,dt);if(Math.abs(adiff(yaw+PI,camYawT))<.01)recenter=0}
    // forward and sideways together bends the path gently; it no longer swings the whole view round
    else if(assist&&(fz>.05||path&&path.far)&&sp>.3&&camPause<=0&&!turn)camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-(path?1.7:.75)*dt));
@@ -178,7 +180,7 @@ function frame(dt,cb){time+=dt;const t=time;
   const cp=Math.cos(camPitch),ox=Math.sin(camYaw)*cp,oy=Math.sin(camPitch),oz=Math.cos(camYaw)*cp,sh=.5*clamp(camDist/3,.5,1.1);const px=P.x,py=1.56,pz=P.z;const sD=smax(px,py,pz,Math.cos(camYaw),0,-Math.sin(camYaw),sh+.2);const sw=Math.min(sh,Math.max(0,sD-.2));side=snap?sw:damp(side,sw,sw<side?22:4,dt);const s2=side;const hx=px+Math.cos(camYaw)*s2,hz=pz-Math.sin(camYaw)*s2;const want=Math.min(camDist,smax(hx,py,hz,ox,oy,oz,camDist+.3)-.18);if(snap)colD=want;else colD+=(want-colD)*(1-Math.exp(-(want<colD?26:3.2)*dt));colD=Math.max(.3,colD);
   tmp.set(hx,py,hz);if(snap)lookT.copy(tmp);else lookT.lerp(tmp,1-Math.exp(-28*dt));camPos.set(lookT.x+ox*colD,py+oy*colD,lookT.z+oz*colD);snap=0}
  // compose: scripted shot > focus on a clue > follow camera
- let fov=54+(hero?clamp((hero.speed-STRIDE)/(RUN-STRIDE),0,1)*4:0);
+ let fov=54+(hero?clamp((hero.speed-STRIDE)/(RUN-STRIDE),0,1)*(REDUCED?3:10):0);
  if(shot){const L=shot.list[shot.i],d=L[4]||4;shot.t+=dt;const k=shot.loop?shot.t/d:ease(clamp(shot.t/d,0,1));camera.position.lerpVectors(L[0],L[2],k);tmp.lerpVectors(L[1],L[3],k);camera.lookAt(tmp);fov=L[5]||45;if(shot.t>=d){shot.t=0;shot.i++;if(shot.i>=shot.list.length){if(shot.loop)shot.i=0;else endShot()}else if(ui.cut)ui.cut()}camera.fov=fov;camera.updateProjectionMatrix();if(shift)viewShift(0)}
  else{focusW=REDUCED?(focus?1:0):damp(focusW,focus?1:0,focus?5.2:6.5,dt);if(focusW<.002)focusW=0;const e=focusW*focusW*(3-2*focusW);camera.position.lerpVectors(camPos,fPos,e);tmp.lerpVectors(lookT,fLook,e);camera.lookAt(tmp);const f2=fov+(fFov-fov)*e;if(Math.abs(f2-camera.fov)>.02){camera.fov=focusW?f2:damp(camera.fov,f2,4,dt);camera.updateProjectionMatrix()}const wantS=(focus?focus.px:0);if(focus)viewPx=wantS;const s=viewPx*e;if(Math.abs(s-shift)>.5||(!e&&shift))viewShift(e?s:0)}
  if(hero)hero.root.visible=shot?!shot.loop||S.started:camera.position.distanceTo(tmp.set(hero.root.position.x,1.5,hero.root.position.z))>.62&&!(focus&&focusW>.55&&(focus.flat||tooClose()));
@@ -186,6 +188,7 @@ function frame(dt,cb){time+=dt;const t=time;
  for(const k in zones)if(zones[k].group){const on=S.inside>=0?k==="r"+(S.inside+1):k==="lobby"||k==="corr";zones[k].group.visible=on}
  if(hero){const P=shot&&!S.started?tmp.set(0,0,-2):hero.root.position;sun.position.set(P.x+1.6,8,P.z+(S.inside>=0&&ROOMS[S.inside].side<0?-1.9:1.9));sun.target.position.set(P.x,0,P.z);sun.target.updateMatrixWorld()}
  tickPeople(dt,t);findNear();
+ if(bcn&&bcn.visible){const k=1+.09*Math.sin(t*4);bcn.scale.set(k,1,k)}
  if(ring){ringT-=dt;ring.visible=ringT>0;ring.material.opacity=Math.min(1,ringT*1.6)*.9;ring.scale.setScalar(1+Math.max(0,ringT-.8)*1.4)}
  // highlight what can be used
  for(const it of inter){const p=it.pp||(it.pp=propOf(it));if(!p)continue;let g=0;if(it===near&&!S.ov)g=.55+.25*Math.sin(t*5);else if(scan>0&&vis(it)&&(it.type==="clue"||it.type==="term"||it.type==="box"))g=.9*Math.min(1,scan);it.g=damp(it.g||0,g,9,dt);p.glow.value=it.g}

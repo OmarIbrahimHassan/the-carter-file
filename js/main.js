@@ -2,7 +2,7 @@
 import * as P from "./play.js";
 import {ROOMS} from "./content.js";
 import {S,peek,restore,forget,keep,saveRoomResult} from "./state.js";
-import {$,bind,openOv,hideOv,hud,phoneRender,coach,tmark} from "./ui.js";
+import {$,bind,openOv,hideOv,hud,phoneRender,tmark} from "./ui.js";
 import {setText} from "./panels.js";
 import {dyn,redrawAll} from "./signs.js";
 import {SFX} from "./audio.js";
@@ -24,7 +24,7 @@ let office=null;
 const start=()=>({k:"start",pick:m=>P.loadModel(m),go:begin});
 
 async function begin(){await office;await P.setHero(S.char);hideOv();S.started=1;B.classList.remove("title");B.classList.add("cine");P.place(0,1.9,Math.PI);P.endShot();P.ready("r1").catch(()=>{});tmark("Start");
- P.playShot([[V(3.6,1.7,-1.0),V(3.0,1.45,-3.8),V(2.0,1.65,-.6),V(2.7,1.45,-3.8),3.2,40],[V(-2.4,2.6,7.2),V(0,1.6,-6),V(-.6,1.95,4.9),V(0,1.6,-6),2.8,48]],{done(){B.classList.remove("cine");hud();coach("move");keep()}});hud()}
+ P.playShot([[V(3.6,1.7,-1.0),V(3.0,1.45,-3.8),V(2.0,1.65,-.6),V(2.7,1.45,-3.8),3.2,40],[V(-2.4,2.6,7.2),V(0,1.6,-6),V(-.6,1.95,4.9),V(0,1.6,-6),2.8,48]],{done(){B.classList.remove("cine");hud();keep()}});hud()}
 
 async function resume(r){$("#rgo").disabled=true;$("#rgo").textContent="Opening the office…";await office;restore(r);ROOMS.forEach((_,i)=>{if(S.solved[i])saveRoomResult(i)});await P.setHero(S.char);for(let i=1;i<=S.unlocked;i++)dyn["open"+i]=S.solved[i-1]?"done":true;if(S.read){const n=S.got.length;dyn.lobbyNote=n<5?`Door ${n+1} · ${ROOMS[n].place} is open`:"Report at the Speak Up desk";P.davidGone()}redrawAll();
  const at=S.inside;if(at>=0){await P.ready("r"+(at+1))}else S.inside=-1;hideOv();S.started=1;B.classList.remove("title");P.endShot();if(at>=0){P.spawnIn(at);SFX.amb(at)}else if(S.got.length>=5)P.place(13.2,5,-Math.PI/2);else if(S.got.length||S.unlocked)P.place(12.2,5,Math.PI/2);else P.place(0,1.9,Math.PI);hud();phoneRender();if(S.unlocked&&S.got.length<5)P.ready("r"+(S.got.length+1)).catch(()=>{})}
