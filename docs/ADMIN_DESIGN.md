@@ -49,7 +49,7 @@ Admin browser (/admin)       ──Supabase Auth (sign-in) + RLS-protected reads
 - Config: Supabase URL + publishable key in one `const SB={url,key}` near the top of the script.
 
 ## Admin portal (later brief)
-- `/admin` = `admin.html` (separate file; the game stays single-file, D-003). Supabase JS from CDN.
+- `/admin` = `admin.html` (separate from the game). Supabase JS from CDN.
 - Sign-in → if not in `admins`, "No access".
 - **Results:** table of runs (date, ID, name, status, score, passed, time), filters (date range, finished/unfinished, passed/failed, search ID/name), CSV export.
 - **Topics:** per topic: average room points, % first try, % hint used, quiz % correct.

@@ -5,27 +5,27 @@ _Update this at the start and end of every session or brief. Keep it under one s
 **Updated:** 2026-12-24 · by Claude
 **Version live:** 1.2.0 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on `index.html`:** free
+**Lock on the game:** free
 
 ## Now
-- **Version 1.2** (D-024) merged to `main` on Omar's approval: faster running, how-to-play guide and practice, past scores on the device.
-- **Version 1.1** (D-023) merged to `main` on Omar's approval: scoring explained, movement and camera reworked after the first testers.
-- **Version 1.0** (D-022) merged to `main` on Omar's approval. Previews never save results.
-- BRIEF-005 (admin portal at `/admin`) is live since 0.5.0; unchanged by 1.0.
+- Live: 1.2.0. In two weeks the game went from 0.5.0 to a full rebuild (1.0, D-022), then scoring and controls (1.1, D-023), then guide, practice, past scores and faster running (1.2, D-024).
+- Checked 2026-12-24: case wording, answers, quiz and scoring (243 / 146) are identical to 0.5.0; the live site loads 1.2.0 with no errors; notes and tools are not public.
+- Shared notes refreshed for the new structure, and the laptop folder updated from 0.5.0 to this version.
 
 ## Waiting on
-- **Omar:** play 1.2 on the live address once and check the result shows in `/admin`; try it on a phone and a low-end laptop (R-28).
-- **Omar:** sign in at https://the-carter-file.vercel.app/admin (test@vois.com) and look around; send Claude the real R&C admin emails after creating their users. Confirm public sign-up is off.
-- **Antigravity:** `git checkout main && git pull` before the next brief.
+- **Omar:** play 1.2 once on the live address and check the result shows in `/admin`; try a phone and a low-end laptop (R-28).
+- **Omar:** send Claude the R&C admin emails after creating their users; confirm public sign-up is off.
+- **Omar:** say when the three seeded test players (`TEST-…`, 2026-12-10) can be deleted, and whether test@vois.com stays an admin.
 
 ## Needs review
-- none (REPORT-005 approved and merged by Claude 2026-12-11)
+- none
 
 ## Pending commits (uncommitted edits by Claude)
 - none
 
 ## Next up (top of ROADMAP)
-1. R-28 real phone and low-end laptop, then R-27 voices, R-14 accessibility.
+1. R-28 real phone and low-end laptop.
+2. R-31 self-host the portal's outside files, then R-27 voices, R-14 accessibility check.
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.

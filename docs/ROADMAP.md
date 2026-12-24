@@ -5,29 +5,17 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 ## Now
 | ID | Item | Who | Status |
 |---|---|---|---|
-| R-03 | Agree the first enhancement theme with Omar (pick from "Next") | O | todo |
-
-| R-30 | Version 1.2 (D-024): faster running, how-to-play guide and practice (covers R-25), past scores | O | done 2026-12-24 |
-| R-29 | Version 1.1 (D-023): scoring explained on the final screen; movement, camera and click to walk | C | done 2026-12-23 |
-| R-26 | Version 1.0 (D-022): review the preview and approve the merge | O | done 2026-12-23 |
+| R-28 | Test 1.2 on a real phone and on a low-end office laptop | O + C | todo. Touch controls are built but not tried on a device |
 
 ## Next (candidates — Omar picks)
 | ID | Item | Who | Notes |
 |---|---|---|---|
-| R-10 | Play-time check | O | **Dropped 2026-12-09:** per-room time will be set in the admin portal instead (R-21). `?timer` stays as a test tool |
-| R-11 | Save progress in the browser so a refresh doesn't lose the run | AG | localStorage, no server |
-| R-13 | Mobile/touch pass: joystick, overlays, phone on small screens | AG | Include pinch zoom and a run option on touch |
-| R-14 | Accessibility pass (keyboard-only overlays, focus order, contrast, screen-reader labels) | AG | |
-| R-15 | Performance pass on low-end laptops (shadows, pixel ratio, texture sizes) | AG | |
-| R-16 | Visual polish of rooms and characters | AG | |
-| R-18 | Completion tracking for R&C (name/ID, score, date) | C + AG | Backend built (Claude, 2026-12-10). Game hookup **BRIEF-004** |
-| R-20 | Admin portal for R&C: sign-in + results dashboard | AG | **BRIEF-005** (after BRIEF-004) |
-| R-21 | Per-room target time set by an admin in the portal | AG | Auto-hint in BRIEF-004, editor in BRIEF-005. A target, not a limit: when a player passes it, a hint appears automatically. No effect on score (D-018) |
-| R-24 | Self-host Three.js + fonts (company networks may block CDNs) | AG | Parked (D-020) |
-| R-25 | "How to play" card at the start | AG | Parked (D-020) |
+| R-31 | Admin portal: self-host supabase-js and fonts | C | The game no longer needs outside sites, but `/admin` does. A company network that blocks jsdelivr would stop the portal opening |
 | R-27 | Recorded or studio-quality voices for the voicemail, voice note and call | O | Costs money. Browser voices differ per computer |
-| R-28 | Test on a real phone and on a low-end office laptop | O + C | Touch controls are built but not tried on a device |
-| R-19 | Offline / LMS package (self-hosted Three.js and fonts; SCORM if R&C uses an LMS) | AG | Ask R&C how staff will open it |
+| R-14 | Accessibility check (keyboard only, focus order, contrast, screen reader) | C | Much of it was done in 1.0; needs a proper check |
+| R-13 | Mobile/touch: what is left after 1.0 | C | Decide after R-28 |
+| R-32 | Look up a past score by employee ID | O | Not built: with no sign-in, anyone could read a colleague's result (D-024). Needs a decision |
+| R-19 | LMS package (SCORM) | AG | Only if R&C moves to an LMS; staff open a link today (D-011) |
 
 ## Needs R&C review (D-007)
 - 1.0: the quiz no longer tells players "Draft questions written for this prototype, not from the brief." The questions themselves are unchanged and still need approval.
@@ -46,6 +34,13 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 - Answered 2026-12-09: URL stays open (D-009); tracking wanted (D-010); via Supabase, storing name/ID, score, date, per-topic results (D-011); ID + name, required, admin-portal dashboard, after game edits (D-012); keep 12 months (D-013). Claude pushes `claude/*` branches (D-008).
 
 ## Done
+- 2026-12-24 · 1.2.0 Faster running, how-to-play guide and practice, past scores on the device (R-30, R-25, PR #11).
+- 2026-12-23 · 1.1.0 Scoring explained, movement and camera reworked, click to walk (R-29, PR #10).
+- 2026-12-23 · 1.0.0 Rebuilt office, people and interface; progress survives a refresh; engine and fonts self-hosted (R-26, R-11, R-15, R-16, R-24, most of R-13, PR #9).
+- 2026-12-11 · 0.5.0 Admin portal at `/admin` with results, topics and room target times (R-20, R-21, BRIEF-005, PR #8).
+- 2026-12-10 · 0.4.0 Start form, results saved to Supabase, automatic hint (R-18, BRIEF-004, PR #7).
+- 2026-12-10 · 0.3.1 Keys work on any keyboard layout (PR #6).
+- Dropped: R-10 play-time check, R-17 Arabic version (D-017).
 - 2026-12-09 · 0.3.0 Follow camera, ←/→ turn, C recenter, look-at nudge (BRIEF-003, PR #5).
 - 2026-12-09 · 0.2.1 Dead code cleanup (BRIEF-002, PR #4).
 - 2026-12-09 · 0.2.0 Hold Shift to run (BRIEF-001, PR #3).

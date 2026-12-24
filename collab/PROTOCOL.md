@@ -13,7 +13,7 @@ This folder is both the shared working folder on Omar's laptop and the git repo.
 | `collab/reports/REPORT-NNN.md` | What Antigravity did, tests, open questions | Antigravity | At the end of each brief |
 | `docs/ROADMAP.md` | Backlog and priorities | Claude | After planning or review |
 | `docs/CHANGELOG.md` | What changed, per version | Whoever merges | On merge to `main` |
-| `docs/CODE_MAP.md` | Where things live in `index.html`, with line ranges | Whoever moves code | After any change that shifts sections |
+| `docs/CODE_MAP.md` | What each file does | Whoever moves code | After any change that shifts sections |
 | `docs/GAME_DESIGN.md` | The game as designed: story, rooms, scoring | Claude | When the design changes |
 
 Numbers are never reused. BRIEF-007 is answered by REPORT-007.
@@ -37,11 +37,11 @@ Omar tells Claude: "Review REPORT-NNN"
    │
 Claude reviews report + diff + preview → approve / request fixes (BRIEF-NNN-fix) 
    │
-Omar merges to main → Vercel deploys production → CHANGELOG + STATUS updated
+The PR is merged after approval (D-016) → Vercel deploys production → CHANGELOG + STATUS updated
 ```
 
 ## The lock
-Only one agent edits `index.html` at a time. The lock line in `collab/STATUS.md` reads one of:
+Only one agent edits the game (`index.html`, `css/`, `js/`, `assets/`) at a time. The lock line in `collab/STATUS.md` reads one of:
 - `free`
 - `claude · <what> · <date>`
 - `antigravity · BRIEF-NNN · <date>`

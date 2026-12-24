@@ -18,7 +18,7 @@ Antigravity loads this file automatically. Claude reads it too. Keep it short an
 5. `collab/DECISIONS.md` and `docs/GAME_DESIGN.md` only when the task touches a past decision or the game content.
 
 ## How to work a brief
-1. Check the lock in `collab/STATUS.md`. If `index.html` is locked by someone else, stop and tell Omar.
+1. Check the lock in `collab/STATUS.md`. If the game is locked by someone else, stop and tell Omar.
 2. Set the lock to `antigravity · BRIEF-NNN` and the date.
 3. Commit any uncommitted changes you find first, with the message `chore: commit pending edits before BRIEF-NNN`.
 4. Work on the branch `ag/brief-NNN-<slug>`. Commit in small steps with messages like `feat(room3): …`.
