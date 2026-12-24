@@ -4,11 +4,12 @@ import * as THREE from "../vendor/three.module.js";
 const VS=`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 let R,quad,cam,scn,rt=null,ao=null,ao2=null,mips=[],W=0,H=0,level=0;
 const mat=(fs,u,o={})=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:fs,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,...o});
+const LIN=`vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}`;
 const px={value:new THREE.Vector2()},src={value:null};
 
 /* down and up again: one chain gives both the glow and the background blur */
-const DOWN=mat(`varying vec2 v;uniform sampler2D t;uniform vec2 p;uniform float first;
-vec3 s(vec2 o){vec3 c=texture2D(t,v+o*p).rgb;if(first>.5){float l=max(c.r,max(c.g,c.b));c*=1.+3.*smoothstep(.93,1.02,l);c=min(c,vec3(4.));}return c;}
+const DOWN=mat(`varying vec2 v;uniform sampler2D t;uniform vec2 p;uniform float first;${LIN}
+vec3 s(vec2 o){vec3 c=texture2D(t,v+o*p).rgb;if(first>.5){c=lin(c);float l=max(c.r,max(c.g,c.b));c*=1.+3.*smoothstep(.93,1.02,l);c=min(c,vec3(4.));}return c;}
 void main(){vec3 c=s(vec2(0.))*4.+s(vec2(-1.))+s(vec2(1.))+s(vec2(-1.,1.))+s(vec2(1.,-1.));gl_FragColor=vec4(c/8.,1.);}`,{t:src,p:px,first:{value:0}});
 const UP=mat(`varying vec2 v;uniform sampler2D t,b;uniform vec2 p;uniform float k;
 void main(){vec3 c=texture2D(t,v+vec2(-2.,0.)*p).rgb+texture2D(t,v+vec2(2.,0.)*p).rgb+texture2D(t,v+vec2(0.,2.)*p).rgb+texture2D(t,v+vec2(0.,-2.)*p).rgb+2.*(texture2D(t,v+vec2(-1.,1.)*p).rgb+texture2D(t,v+vec2(1.,1.)*p).rgb+texture2D(t,v+vec2(1.,-1.)*p).rgb+texture2D(t,v+vec2(-1.,-1.)*p).rgb);
@@ -26,9 +27,9 @@ const AOB=mat(`varying vec2 v;uniform sampler2D t,d;uniform vec2 p;uniform vec2 
 void main(){float c=L(texture2D(d,v).x),s=0.,w=0.;for(int y=-2;y<2;y++)for(int x=-2;x<2;x++){vec2 u=v+(vec2(float(x),float(y))+.5)*p;float k=1./(1.+60.*abs(L(texture2D(d,u).x)-c)/c);s+=texture2D(t,u).x*k;w+=k;}gl_FragColor=vec4(vec3(s/w),1.);}`,{t:{value:null},d:{value:null},p:px,nf:{value:new THREE.Vector2(.06,140)}});
 
 const G={gain:{value:new THREE.Vector3(1,1,1)},lift:{value:new THREE.Vector3()},sat:{value:1.06},con:{value:1.06},vig:{value:.34}};
-const OUT=mat(`varying vec2 v;uniform sampler2D t,b1,b2,o,d;uniform vec3 gain,lift;uniform float sat,con,vig,glow,time,useAO,blur,foc,asp;uniform vec2 nf;
+const OUT=mat(`varying vec2 v;uniform sampler2D t,b1,b2,o,d;uniform vec3 gain,lift;uniform float sat,con,vig,glow,time,useAO,blur,foc,asp;uniform vec2 nf;${LIN}
 float L(float z){return nf.x*nf.y/(nf.y-z*(nf.y-nf.x));}
-void main(){vec3 c=texture2D(t,v).rgb;float a=useAO>.5?texture2D(o,v).x:1.;c*=mix(1.,a,.80);
+void main(){vec3 c=lin(texture2D(t,v).rgb);float a=useAO>.5?texture2D(o,v).x:1.;c*=mix(1.,a,.80);
  if(blur>.01){float z=L(texture2D(d,v).x),k=smoothstep(.10,.75,abs(z-foc)/foc)*blur;vec3 q=min(texture2D(b1,v).rgb,vec3(1.15));c=mix(c,q,k);}
  vec3 g=texture2D(b2,v).rgb;c+=max(vec3(0.),g-.92)*glow;
  c=c*gain+lift;float l=dot(c,vec3(.2126,.7152,.0722));c=max(vec3(0.),mix(vec3(l),c,sat));
@@ -52,6 +53,8 @@ function drop(){for(const x of [rt,ao,ao2,...mips])if(x){if(x.depthTexture)x.dep
 /** 0: off. 1: glow, colour and background blur. 2: contact shadows as well. */
 export function setFilm(l){if(!can)l=0;const s=R.getDrawingBufferSize(new THREE.Vector2());if(l===level&&s.x===W&&s.y===H)return;level=l;W=s.x;H=s.y;drop();if(!l)return;
  const dt=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);rt=tgt(W,H,{depthBuffer:true,samples:l>1?4:2,depthTexture:dt});
+ // same output as drawing straight to the screen, so switching the effects on or off never makes the browser prepare every material again
+ rt.texture.encoding=THREE.sRGBEncoding;rt.isXRRenderTarget=true;
  R.setRenderTarget(rt);const g=R.getContext(),ok=g.checkFramebufferStatus(g.FRAMEBUFFER)===g.FRAMEBUFFER_COMPLETE;R.setRenderTarget(null);if(!ok){can=false;level=0;drop();return}let w=W/2,h=H/2;for(let i=0;i<5;i++){mips.push([tgt(w,h),tgt(w,h)]);w/=2;h/=2}mips=mips.flat();
  if(l>1){ao=tgt(W/2,H/2,{type:THREE.UnsignedByteType});ao2=tgt(W/2,H/2,{type:THREE.UnsignedByteType})}}
 export const filmOn=()=>level>0;
