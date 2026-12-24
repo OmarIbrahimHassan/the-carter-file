@@ -8,6 +8,8 @@ Everything here may be used, changed and shipped in a commercial or internal pro
 | 3D engine | `vendor/three.module.js`, `GLTFLoader.js`, `SkeletonUtils.js`, `BufferGeometryUtils.js` | three.js r147 | MIT (`vendor/three.LICENSE`) |
 | Model decompression | `vendor/meshopt_decoder.js` | meshoptimizer by Arseny Kapoulkine | MIT |
 | Text font | `assets/fonts/ibm-plex-sans-*` | IBM Plex Sans | SIL Open Font License 1.1 |
+| Portal heading font | `assets/fonts/special-elite-*` | Special Elite, Astigmatic | Apache License 2.0 |
+| Portal data library | `vendor/supabase-2.120.0.js` | supabase-js 2.120.0 (npm) | MIT (`vendor/supabase.LICENSE`) |
 | Handwriting font | `assets/fonts/caveat-*` | Caveat, Impallari Type | SIL Open Font License 1.1 |
 
 Made for this game, no third-party source: every room, piece of furniture, plant, sign and document (`js/`), all surface textures (`assets/tex`, drawn by `tools/textures.mjs`), all lighting (`assets/bake`, computed by `tools/bake.mjs`), the photos and portraits (`assets/photos`, rendered from the characters above), and all sound and music (generated live in `js/audio.js`).
