@@ -11,12 +11,13 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - 1.2.1: the admin portal no longer needs outside sites (R-31). Tested with every outside site blocked: sign-in, results, CSV download, topics, saving a target, sign out (with sample data, not a real sign-in).
 - Game: in two weeks the game went from 0.5.0 to a full rebuild (1.0, D-022), then scoring and controls (1.1, D-023), then guide, practice, past scores and faster running (1.2, D-024).
 - Checked 2026-12-24: case wording, answers, quiz and scoring (243 / 146) are identical to 0.5.0; the live site loads 1.2.0 with no errors; notes and tools are not public.
+- Results cleaned 2026-12-24: 14 test runs deleted on Omar's yes, 6 kept. First timings from full runs (both on 1.0): 21 and 41 minutes; two other testers stopped in or before Room 2. Watch if testers on 1.2 get further.
 - Shared notes refreshed for the new structure, and the laptop folder updated from 0.5.0 to this version.
 
 ## Waiting on
-- **Omar:** play 1.2 once on the live address and check the result shows in `/admin`; try a phone and a low-end laptop (R-28).
+- **Omar:** finish one full run on 1.2 on the live address and check it shows as Finished in `/admin` (no 1.2 run has been finished yet); try a phone and a low-end laptop (R-28).
 - **Omar:** send Claude the R&C admin emails after creating their users; confirm public sign-up is off.
-- **Omar:** say when the three seeded test players (`TEST-…`, 2026-12-10) can be deleted, and whether test@vois.com stays an admin.
+- **Omar:** decide whether test@vois.com stays an admin (it is the only one).
 
 ## Needs review
 - none
