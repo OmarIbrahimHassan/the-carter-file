@@ -5,7 +5,8 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 ## Now
 | ID | Item | Who | Status |
 |---|---|---|---|
-| R-28 | Test 1.2 on a real phone and on a low-end office laptop | O + C | todo. Touch controls are built but not tried on a device |
+| R-35 | R&C feedback on the prototype: story, questions, steps | O + R&C, then C | waiting. Omar shows them 2.0 and brings the changes |
+| R-28 | Test 2.0 on a real phone and on a low-end office laptop | O + C | todo. Touch controls are built but not tried on a device |
 
 ## Next (candidates — Omar picks)
 | ID | Item | Who | Notes |
@@ -13,10 +14,14 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 | R-27 | Recorded or studio-quality voices for the voicemail, voice note and call | O | Costs money. Browser voices differ per computer |
 | R-14 | Accessibility check (keyboard only, focus order, contrast, screen reader) | C | Much of it was done in 1.0; needs a proper check |
 | R-13 | Mobile/touch: what is left after 1.0 | C | Decide after R-28 |
+| R-34 | Make the game easy to adapt for other teams (D-026): one case file for all text, people and scoring; then swappable rooms and design | C | Plan after R-35 |
 | R-32 | Look up a past score by employee ID | O | Not built: with no sign-in, anyone could read a colleague's result (D-024). Needs a decision |
 | R-19 | LMS package (SCORM) | AG | Only if R&C moves to an LMS; staff open a link today (D-011) |
 
 ## Needs R&C review (D-007)
+- **2.0, new wording:** everything in `js/story.js`: about 20 short conversations with colleagues and David, and the badge texts. Unscored, no answers given.
+- 2.0: David confronts the player in person ("I heard you didn't take the envelope"). Check that this pressure is acceptable, and whether a line about protection from retaliation should follow it.
+- 2.0: labels on the case board ("Brother and sister", "Dinner and a gift, EGP 6,500", "EGP 3,000 in cash", "Supplies both companies", "The call on 2 April") and "What should have happened" in the closing film. The facts and actions themselves are unchanged.
 - 1.0: the quiz no longer tells players "Draft questions written for this prototype, not from the brief." The questions themselves are unchanged and still need approval.
 - 1.0: David, Sara and Omar now have faces, and the Family Day photos show them. Check that the casting is acceptable.
 - "Why it matters" texts and the long rule texts in `PLAIN`.
@@ -33,6 +38,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 - Answered 2026-12-09: URL stays open (D-009); tracking wanted (D-010); via Supabase, storing name/ID, score, date, per-topic results (D-011); ID + name, required, admin-portal dashboard, after game edits (D-012); keep 12 months (D-013). Claude pushes `claude/*` branches (D-008).
 
 ## Done
+- 2026-12-24 · 2.0.0 Picture, weather, conversations, case board, closing film (R-33, PR #15).
 - 2026-12-24 · 1.2.1 Admin portal no longer needs outside sites (R-31, PR #13).
 - 2026-12-24 · 1.2.0 Faster running, how-to-play guide and practice, past scores on the device (R-30, R-25, PR #11).
 - 2026-12-23 · 1.1.0 Scoring explained, movement and camera reworked, click to walk (R-29, PR #10).

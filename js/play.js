@@ -7,6 +7,8 @@ import {initStage,loadZone,zones,capture,cube} from "./stage.js";
 import {tuneChar,waits} from "./mats.js";
 import {makePerson,loadModel,loadPack} from "./people.js";
 import {SFX} from "./audio.js";
+import {initFilm,setFilm,renderFilm,filmOn,mood} from "./film.js";
+import {tickMood,evening} from "./mood.js";
 const PI=Math.PI,$=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 export const REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -30,34 +32,36 @@ export function initGL(){const cv=document.createElement("canvas");const gl=cv.g
  renderer=new THREE.WebGLRenderer({canvas:cv,context:gl,antialias:true});THREE.ColorManagement.legacyMode=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  cv.id="world";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe6ee);camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.06,140);
  sun=new THREE.DirectionalLight(0xfff4e6,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:16});scene.add(sun,sun.target);
- initStage(renderer,scene,ROOMS.map(r=>r.place));applySize();addEventListener("resize",applySize);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ui.lost&&ui.lost()});return true}
+ initStage(renderer,scene,ROOMS.map(r=>r.place));initFilm(renderer);applySize();addEventListener("resize",applySize);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ui.lost&&ui.lost()});return true}
 
 /* ---------- quality: starts at a sensible level, then follows the real frame rate ---------- */
-const LV=[{pr:.62,sh:0},{pr:.8,sh:512},{pr:1,sh:1024},{pr:1.35,sh:1024},{pr:2,sh:2048}];
+/* film: 0 plain picture, 1 glow, colour and background blur, 2 contact shadows as well */
+const LV=[{pr:.62,sh:0,film:0},{pr:.8,sh:512,film:0},{pr:1,sh:1024,film:1},{pr:1.35,sh:1024,film:2},{pr:2,sh:2048,film:2}];
 export const Q={mode:"auto",lv:2,fps:60,_t:0,_n:0,_hold:3,_bad:0,_good:0};try{Q.mode=localStorage.getItem("cc-quality")||"auto"}catch(_){}
 export function setQuality(m){Q.mode=m;try{localStorage.setItem("cc-quality",m)}catch(_){}Q.lv={low:0,medium:2,high:4}[m]??2;Q._hold=2;applySize()}
 if(Q.mode!=="auto")Q.lv={low:0,medium:2,high:4}[Q.mode]??2;
-export function applySize(){if(!renderer)return;const q=LV[Q.lv],w=innerWidth,h=innerHeight;let pr=Math.min(devicePixelRatio||1,2)*Math.min(1,q.pr);if(q.pr>1)pr=Math.min(devicePixelRatio||1,q.pr);const cap=Math.sqrt(3.2e6/(w*h));renderer.setPixelRatio(Math.min(pr,cap));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();sun.castShadow=q.sh>0;if(q.sh&&sun.shadow.mapSize.x!==q.sh){sun.shadow.mapSize.set(q.sh,q.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}viewShift(shift)}
+export function applySize(){if(!renderer)return;const q=LV[Q.lv],w=innerWidth,h=innerHeight;let pr=Math.min(devicePixelRatio||1,2)*Math.min(1,q.pr);if(q.pr>1)pr=Math.min(devicePixelRatio||1,q.pr);const cap=Math.sqrt(3.2e6/(w*h));renderer.setPixelRatio(Math.min(pr,cap));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();sun.castShadow=q.sh>0;if(q.sh&&sun.shadow.mapSize.x!==q.sh){sun.shadow.mapSize.set(q.sh,q.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}setFilm(q.film);viewShift(shift)}
 function govern(dt){Q._t+=dt;Q._n++;if(Q._t<1)return;Q.fps=Q._n/Q._t;Q._t=Q._n=0;if(Q.mode!=="auto"||document.hidden)return;if(Q._hold>0){Q._hold--;return}if(Q.fps<42){if(++Q._bad>=2&&Q.lv>0){Q.lv--;Q._bad=0;Q._good=-20;Q._hold=2;applySize()}}else{Q._bad=0;if(Q.fps>57&&++Q._good>=8&&Q.lv<4){Q.lv++;Q._good=0;Q._hold=2;applySize()}}}
 
 /* ---------- people ---------- */
 const charU=()=>({uAmb:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector3(.5,.5,.5))},uKey:{value:.9}});
 const lum=c=>c[0]*.3+c[1]*.6+c[2]*.1;
-function lightPerson(p){const Z=p.zone();if(!Z||!Z.probe)return;const c=cube(Z,p.root.position.x,p.root.position.z);for(let k=0;k<6;k++)p.u.uAmb.value[k].set(c[k][0],c[k][1],c[k][2]);p.u.uKey.value=clamp(lum(c[2])*1.15+.12,.15,1.25)}
+function lightPerson(p){const Z=p.zone();if(!Z||!Z.probe)return;const c=cube(Z,p.root.position.x,p.root.position.z);const d=Z.u?Z.u.uDim.value:1;for(let k=0;k<6;k++)p.u.uAmb.value[k].set(c[k][0]*d,c[k][1]*d,c[k][2]*d);p.u.uKey.value=clamp(lum(c[2])*1.15*d+.12,.15,1.25)}
 const zoneName=()=>S.inside>=0?"r"+(S.inside+1):hero&&hero.root.position.x<10.6?"lobby":"corr";
 export async function setHero(model){const u=charU();const p=await makePerson(model,null,tuneChar(u));p.u=u;p.zone=()=>zones[zoneName()];if(hero){p.root.position.copy(hero.root.position);p.root.rotation.y=hero.root.rotation.y;scene.remove(hero.root)}else{p.root.position.set(0,0,1.4);p.root.rotation.y=PI}p.onStep=run=>{if(!S.ov)SFX.step(S.inside<0?"stone":S.inside<2?"wood":"carpet",run>.5)};hero=p;scene.add(p.root);yaw=p.root.rotation.y;return p}
 /** Colleagues: zone, model, position, facing, behaviour. */
 const CAST={
- lobby:[{m:"recep",x:RCX-Math.sin(RCRY)*.85,z:RCZ-Math.cos(RCRY)*.85,ry:RCRY,acts:["idle","listen","idle2","think"]},{m:"david",x:3.05,z:-3.9,ry:-2.0+PI,acts:["talk","present","talk2","talk3"],id:"david",lip:1,face:"col_d"},{m:"col_d",x:4.15,z:-3.3,ry:-2.0,acts:["listen","nod","listen"],id:"col_d",face:"david"},{m:"col_a",x:-6.55,z:7.62,ry:2.36+PI,acts:["sit","sit2","sitThink"],sit:1},{m:"col_c",x:-2.6,z:10.9,ry:1.2,acts:["text","idle","text"]}],
+ lobby:[{m:"recep",x:RCX-Math.sin(RCRY)*.85,z:RCZ-Math.cos(RCRY)*.85,ry:RCRY,acts:["idle","listen","idle2","think"],far:2.35},{m:"david",x:3.05,z:-3.9,ry:-2.0+PI,acts:["talk","present","talk2","talk3"],id:"david",lip:1,face:"col_d"},{m:"col_d",x:4.15,z:-3.3,ry:-2.0,acts:["listen","nod","listen"],id:"col_d",face:"david"},{m:"col_a",x:-6.55,z:7.62,ry:2.36+PI,acts:["sit","sit2","sitThink"],sit:1},{m:"col_c",x:-2.6,z:10.9,ry:1.2,acts:["text","idle","text"]}],
  corr:[{m:"col_b",x:30,z:6.3,ry:PI/2,walk:[[17,6.2],[58,6.2],[58,3.7],[17,3.7]]},{m:"col_a",x:43.5,z:6.9,ry:PI*.85,acts:["text","idle2","text"]}],
- r2:[{m:"recep",x:-2.6,z:8.55,ry:PI,acts:["idle","listen","idle3"]}],
- r3:[{m:"col_d",x:3.5,z:5.92,ry:0,acts:["sit","sitThink","sit2"],sit:1,type:1}],
+ r2:[{m:"recep",x:-2.6,z:8.55,ry:PI,acts:["idle","listen","idle3"],far:2.5}],
+ r3:[{m:"col_d",x:3.5,z:5.92,ry:0,acts:["sit","sitThink","sit2"],sit:1,type:1,far:1.5}],
  r4:[{m:"col_c",x:-3.9,z:7.12,ry:0,acts:["sit","sit2","sitThink"],sit:1,type:1}]};
-export async function populate(zn){const Z=zones[zn];if(!Z||Z.cast)return Z&&Z.cast;Z.cast=Promise.all((CAST[zn]||[]).map(async d=>{const u=charU();const p=await makePerson(d.m,null,tuneChar(u));p.u=u;p.d=d;let x=d.x,z=d.z,ry=d.ry;if(zn[0]==="r"){const r=ROOMS[+zn[1]-1];[x,z]=r.L(d.x,d.z);if(r.side<0)ry+=PI}p.root.position.set(x,0,z);p.root.rotation.y=ry;p.ry0=ry;p.zone=()=>Z;p.zoneOn=()=>Z.group.visible;p.solid=!d.sit&&!d.walk;p.wp=1;p.tm=0;p.ai=0;p.name=d.id||d.m;p.shadowOn=!d.sit;Z.group.add(p.root);people.push(p);if(d.acts)p.play(d.acts[0],{fade:.1,at:Math.random()*4});lightPerson(p);p.update(.05);return p}));return Z.cast}
+export async function populate(zn){const Z=zones[zn];if(!Z||Z.cast)return Z&&Z.cast;Z.cast=Promise.all((CAST[zn]||[]).map(async d=>{const u=charU();const p=await makePerson(d.m,null,tuneChar(u));p.u=u;p.d=d;let x=d.x,z=d.z,ry=d.ry;if(zn[0]==="r"){const r=ROOMS[+zn[1]-1];[x,z]=r.L(d.x,d.z);if(r.side<0)ry+=PI}p.root.position.set(x,0,z);p.root.rotation.y=ry;p.ry0=ry;p.zone=()=>Z;p.zoneOn=()=>Z.group.visible;p.solid=!d.sit&&!d.walk;p.wp=1;p.tm=0;p.ai=0;p.name=d.id||d.m;p.shadowOn=!d.sit;Z.group.add(p.root);people.push(p);if(d.talk!==0)addTalk(p,zn);if(d.acts)p.play(d.acts[0],{fade:.1,at:Math.random()*4});lightPerson(p);p.update(.05);return p}));return Z.cast}
 let typeT=0;
 function tickPeople(dt,t){for(const p of people){if(!p.zoneOn())continue;const d=p.d,pos=p.root.position,dh=hero?Math.hypot(pos.x-hero.root.position.x,pos.z-hero.root.position.z):9,dc=pos.distanceTo(camera.position);if(dc>34)continue;
   p.acc=(p.acc||0)+dt;if(dc>14&&(p.odd=!p.odd))continue;const h=p.acc;p.acc=0;
-  if(p.path){const [tx,tz]=p.path[0],dx=tx-pos.x,dz=tz-pos.z,l=Math.hypot(dx,dz);if(l<.3){p.path.shift();if(!p.path.length){p.path=null;p.speed=0;p.gone&&(p.root.visible=false,p.solid=false)}}else{p.speed=damp(p.speed,1.45,4,h);p.root.rotation.y+=adiff(Math.atan2(dx,dz),p.root.rotation.y)*(1-Math.exp(-5*h));pos.x+=Math.sin(p.root.rotation.y)*p.speed*h;pos.z+=Math.cos(p.root.rotation.y)*p.speed*h}}
+  if(p.hold){p.speed=damp(p.speed,0,8,h);if(p.want!=null)p.root.rotation.y+=adiff(p.want,p.root.rotation.y)*(1-Math.exp(-6*h));p.look=(p._l||(p._l=new THREE.Vector3())).set(camera.position.x*.35+hero.root.position.x*.65,1.6,camera.position.z*.35+hero.root.position.z*.65);lightPerson(p);p.update(h);continue}
+  if(p.path){const [tx,tz]=p.path[0],dx=tx-pos.x,dz=tz-pos.z,l=Math.hypot(dx,dz);if(l<.3){p.path.shift();if(!p.path.length){p.path=null;p.speed=0;if(p.gone){p.root.visible=false;p.solid=false}if(p.arrive){const f=p.arrive;p.arrive=null;f()}}}else{p.speed=damp(p.speed,1.45,4,h);p.root.rotation.y+=adiff(Math.atan2(dx,dz),p.root.rotation.y)*(1-Math.exp(-5*h));pos.x+=Math.sin(p.root.rotation.y)*p.speed*h;pos.z+=Math.cos(p.root.rotation.y)*p.speed*h}}
   else if(d.walk){const [tx,tz]=d.walk[p.wp],dx=tx-pos.x,dz=tz-pos.z,l=Math.hypot(dx,dz);if(l<.5)p.wp=(p.wp+1)%d.walk.length;const stop=dh<1.15&&hero&&Math.abs(adiff(Math.atan2(hero.root.position.x-pos.x,hero.root.position.z-pos.z),p.root.rotation.y))<1;p.speed=damp(p.speed,stop?0:1.3,5,h);p.root.rotation.y+=adiff(Math.atan2(dx,dz),p.root.rotation.y)*(1-Math.exp(-3.5*h));pos.x+=Math.sin(p.root.rotation.y)*p.speed*h;pos.z+=Math.cos(p.root.rotation.y)*p.speed*h}
   else{p.tm-=h;if(p.tm<=0&&d.acts){p.ai=(p.ai+1)%d.acts.length;p.play(d.acts[p.ai],{fade:.6});p.tm=6+Math.random()*7}}
   p.talk=d.lip&&!p.path?(Math.sin(t*.7)>-.55?1:0):0;
@@ -67,20 +71,35 @@ function tickPeople(dt,t){for(const p of people){if(!p.zoneOn())continue;const d
   if(d.type&&dh<6){typeT-=h;if(typeT<=0){SFX.type(clamp(1-dh/6,0,1));typeT=.07+Math.random()*.16+(Math.random()<.06?1.2:0)}}}}
 export function davidLeaves(){const p=people.find(q=>q.name==="david"),o=people.find(q=>q.name==="col_d");if(p&&!p.gone){p.gone=1;p.solid=false;p.path=[[4.2,.2],[7.5,3.2],[10.4,4.4],[14,4.6],[24,4.6]]}if(o&&!o.gone){o.gone=1;o.solid=false;setTimeout(()=>{o.path=[[5,.6],[8,3.9],[10.6,5.4],[14,5.6],[27,5.6]]},900)}}
 
+/** David comes along the corridor towards you, stops, and hands over to the conversation. */
+export function meetDavid(done){const p=people.find(q=>q.name==="david");if(!p){done&&done(null);return}const h=hero.root.position,x=Math.min(63.2,h.x+4.6);const Z=zones.corr;Z.group.add(p.root);p.zone=()=>Z;p.zoneOn=()=>Z.group.visible;p.gone=0;p.root.visible=true;p.path=null;p.solid=false;p.d={...p.d,x,z:5,face:null,lip:0,far:1.7};p.root.position.set(x,0,5);p.root.rotation.y=-PI/2;p.speed=1.45;p.path=[[h.x+1.7,h.z*.55+5*.45]];p.arrive=()=>done&&done(p);
+ // on a very slow computer he is simply there after a few seconds
+ setTimeout(()=>{if(!p.arrive)return;const [x,z]=p.path[p.path.length-1];p.root.position.set(x,0,z);p.path=null;p.speed=0;const f=p.arrive;p.arrive=null;f()},4500)}
+export function davidWalksOn(){const p=people.find(q=>q.name==="david");if(!p)return;p.gone=1;p.solid=false;p.path=[[p.root.position.x-1.6,p.root.position.z<5?6.3:3.7],[p.root.position.x-14>14?p.root.position.x-14:13,5]]}
 /** After a refresh: David and the colleague have already left the lobby. */
 export function davidGone(){for(const n of ["david","col_d"]){const p=people.find(q=>q.name===n);if(p){p.gone=1;p.solid=false;p.root.visible=false}}}
 
 /* ---------- interactables ---------- */
 export const inter=[];
-export function buildInter(){inter.length=0;ROOMS.forEach((r,i)=>{for(const id in REACH[i]){const [x,z]=r.L(...REACH[i][id]);inter.push({type:id==="box"?"box":id==="term"?"term":"clue",room:i,id,clue:r.clues[id]||{obj:"Team workstation"},x,z,prop:id,rad:1.25})}
+/** A colleague is something you can walk up to as well; the spot follows them about. */
+function addTalk(p,zn){const it={type:"talk",person:p,who:p.d.m,room:zn[0]==="r"?+zn[1]-1:-1,rad:p.d.far||1.55,get x(){return p.root.position.x},get z(){return p.root.position.z}};talks.push(it);inter.push(it)}
+const talks=[],headV=new THREE.Vector3();
+export const headOf=p=>{const b=p.bones.Head;return b?b.getWorldPosition(new THREE.Vector3()).add(headV.set(0,.06,0)):new THREE.Vector3(p.root.position.x,1.62,p.root.position.z)};
+/** Close shot on a colleague while you talk; they turn to you, unless they are sitting. */
+let partner=null;
+export function talkTo(p){partner=p;p.hold=1;const h=headOf(p),e=hero.root.position,a=Math.atan2(e.x-h.x,e.z-h.z);if(!p.d.sit&&!p.d.fix)p.want=a;const n=V(Math.sin(a+.42),0,Math.cos(a+.42));const dst=smax(h.x,h.y,h.z,n.x,0,n.z,1.6);fPos.copy(h).addScaledVector(n,Math.max(.75,Math.min(1.35,dst-.1)));fPos.y=h.y+.05;fLook.copy(h);fLook.y-=.10;fFov=36;focus={it:null,px:0,flat:false,talk:1};hero.look=h;hero.faceTo=a+PI;p.play(p.d.sit?"sit":"idle",{fade:.4})}
+export function say(p,on){p.talk=on;p.mood=on?.7:.5;if(on&&!p.d.sit){const l=["talk","talk2","present"];p.play(l[Math.random()*l.length|0],{fade:.35})}else if(!p.d.sit)p.play("listen",{fade:.5})}
+export function talkEnd(){if(!partner)return;const p=partner;partner=null;p.talk=0;p.hold=0;p.want=null;p.tm=1.5;unfocus()}
+export const person=n=>people.find(q=>q.name===n);
+export function buildInter(){inter.length=0;inter.push(...talks);ROOMS.forEach((r,i)=>{for(const id in REACH[i]){const [x,z]=r.L(...REACH[i][id]);inter.push({type:id==="box"?"box":id==="term"?"term":"clue",room:i,id,clue:r.clues[id]||{obj:"Team workstation"},x,z,prop:id,rad:1.25})}
   const [ex,ez]=r.L(0,-.8),[ix,iz]=r.L(0,.75);inter.push({type:"enter",room:i,x:ex,z:ez,prop:"door"+(i+1),rad:1.3});inter.push({type:"exit",room:i,x:ix,z:iz,prop:"exit",rad:1.1})});
  inter.push({type:"screen",x:0,z:VOISZ+2.6,prop:"screen",rad:3.5});inter.push({type:"desk",x:SPX+Math.sin(SPRY)*1.75,z:SPZ+Math.cos(SPRY)*1.75,prop:"desk",rad:1.7})}
-const Zof=it=>it.type==="enter"?zones.corr:it.type==="screen"||it.type==="desk"?zones.lobby:zones["r"+(it.room+1)];
+const Zof=it=>it.type==="talk"?null:it.type==="enter"?zones.corr:it.type==="screen"||it.type==="desk"?zones.lobby:zones["r"+(it.room+1)];
 export const propOf=it=>{const Z=Zof(it);return Z&&Z.props&&Z.props[it.prop]};
-export const centerOf=it=>{const Z=Zof(it);if(!Z||!Z.props)return null;const s=it.type==="clue"||it.type==="term"?LOOK[it.room][it.id]:null;if(s&&Z.screens[s]&&it.id!=="pin")return new THREE.Vector3().setFromMatrixPosition(Z.screens[s].matrixWorld);const p=Z.props[it.prop];return p?p.center:null};
+export const centerOf=it=>{if(it.type==="talk")return null;const Z=Zof(it);if(!Z||!Z.props)return null;const s=it.type==="clue"||it.type==="term"?LOOK[it.room][it.id]:null;if(s&&Z.screens[s]&&it.id!=="pin")return new THREE.Vector3().setFromMatrixPosition(Z.screens[s].matrixWorld);const p=Z.props[it.prop];return p?p.center:null};
 export let near=null;
-export function vis(it){if(S.done)return it.type==="screen"&&S.inside<0;if(it.type==="enter")return S.inside<0;if(it.type==="exit")return S.inside===it.room;if(it.type==="screen"||it.type==="desk")return S.inside<0;return S.inside===it.room}
-function findNear(){if(S.ov||S.trans||!hero||shot){near=null;return}let b=null,bd=1e9;const p=hero.root.position;for(const it of inter){if(!vis(it))continue;const d=Math.hypot(it.x-p.x,it.z-p.z);if(d>it.rad)continue;const c=it.c||(it.c=centerOf(it));let s=d;if(c){const a=Math.atan2(c.x-p.x,c.z-p.z);s+=Math.abs(adiff(a,camYaw+PI))*.55}if(it.type==="exit"||it.type==="enter")s+=.5;if(it.type==="clue"&&S.opened[it.room].has(it.id))s+=.35;if(s<bd){bd=s;b=it}}near=b}
+export function vis(it){if(S.done)return it.type==="screen"&&S.inside<0;if(it.type==="enter")return S.inside<0;if(it.type==="exit")return S.inside===it.room;if(it.type==="talk")return it.person.root.visible&&!it.person.path&&(it.room<0?S.inside<0:S.inside===it.room);if(it.type==="screen"||it.type==="desk")return S.inside<0;return S.inside===it.room}
+function findNear(){if(S.ov||S.trans||!hero||shot){near=null;return}let b=null,bd=1e9;const p=hero.root.position;for(const it of inter){if(!vis(it))continue;const d=Math.hypot(it.x-p.x,it.z-p.z);if(d>it.rad)continue;const c=it.type==="talk"?it.person.root.position:it.c||(it.c=centerOf(it));let s=it.type==="talk"?d*.8+.25:d;if(it.type==="talk"&&!S.read)s+=.5;if(c){const a=Math.atan2(c.x-p.x,c.z-p.z);s+=Math.abs(adiff(a,camYaw+PI))*.55}if(it.type==="exit"||it.type==="enter")s+=.5;if(it.type==="clue"&&S.opened[it.room].has(it.id))s+=.35;if(s<bd){bd=s;b=it}}near=b}
 
 /* ---------- input ---------- */
 /* Letter keys by physical position (e.code), so WASD/E/C work on Arabic, French or any layout */
@@ -147,6 +166,14 @@ export function endShot(){if(!shot)return;const d=shot.done;shot=null;snap=1;d&&
 export const inShot=()=>!!shot;
 export function roomShot(i,done){const r=ROOMS[i],p=(x,y,z)=>{const [a,b]=r.L(x,z);return V(a,y,b)};const A=[[p(-4.9,2.35,1.3),p(1,1.0,7.5),p(-3.4,1.75,1.6),p(1.2,1.1,7.5)],[p(4.6,2.3,8.9),p(-3,.9,4),p(3.2,1.7,8.4),p(-3,1.2,5)],[p(-4.9,2.2,1.4),p(1.5,1,7),p(-3.0,1.7,2.0),p(1.0,1.1,7)],[p(4.7,2.3,1.4),p(-1,.9,7),p(3,1.7,2.2),p(-.8,1,7)],[p(-4.4,2.1,1.2),p(.6,1.2,8.5),p(-2.6,1.6,1.7),p(.2,1.4,9)]][i];playShot([[A[0],A[1],A[2],A[3],3.0,48]],{done})}
 
+/** One slow shot per room for the closing film. */
+export function filmShot(i,done){const r=ROOMS[i],p=(x,y,z)=>{const [a,b]=r.L(x,z);return V(a,y,b)},s=i%2?1:-1;playShot([[p(4.4*s,1.95,1.5),p(-1.4*s,1.0,7.6),p(2.9*s,1.6,2.2),p(-1.1*s,1.05,7.6),5.4,44]],{done})}
+/* the office gets later as the case goes on: morning when you arrive, evening when you report */
+const DIM=[1,1,.98,.94,.86,.66];let day=-1,dayT=0;
+export function setDay(n,at=0){dayT=n;if(at)day=n}
+function air(dt,t){tickMood(t);const was=day;if(day<0)day=dayT;else if(S.inside>=0||!S.started)day=dayT;const i=Math.floor(day),u=day-i,d=DIM[i]+((DIM[i+1]??DIM[i])-DIM[i])*u;if(was!==day){evening(Math.pow(clamp(day/5,0,1),1.6));for(const n of ["lobby","corr"]){const Z=zones[n];if(Z&&Z.u){Z.u.uDim.value=d;if(Z.disc)Z.disc.material.color.setRGB(.87*d,.93*d,1).multiplyScalar(d*d)}}}
+ const Z=zones[zoneName()];if(Z&&Z.disc&&!Z.disc.set&&Z.u){Z.disc.set=1;Z.u.uDim.value=d}if(Z&&Z.shM)Z.shM.opacity=filmOn()?.66:.42;mood(S.started?zoneName():"lobby",Math.pow(clamp(day/5,0,1),1.6))}
+
 export let time=0;const clock={l:0};const tmp=new THREE.Vector3();
 let rafOn=0;export function startLoop(cb){if(rafOn)return;rafOn=1;const f=now=>{requestAnimationFrame(f);const dt=Math.min(.05,Math.max(0,(now-clock.l)/1000));clock.l=now;if(document.hidden)return;frame(dt,cb);govern(dt||.016)};clock.l=performance.now();requestAnimationFrame(f)}
 function frame(dt,cb){time+=dt;const t=time;
@@ -164,7 +191,7 @@ function frame(dt,cb){time+=dt;const t=time;
   const sp=gs,real=dt>0?Math.hypot(P.x-x0,P.z-z0)/dt:0;hero.speed=damp(hero.speed,real<.12?0:real,18,dt);
   hero.lean=damp(hero.lean||0,go?clamp(-off*.1*gs/RUN,-.07,.07):0,7,dt);if(!go&&hero.faceTo!=null)yaw+=adiff(hero.faceTo,yaw)*(1-Math.exp(-7*dt));
   hero.root.rotation.set(0,yaw,hero.lean||0,"YXZ");
-  if(!focus){const c=near&&near.type!=="enter"&&near.type!=="exit"&&(near.c||(near.c=centerOf(near)));hero.look=c?(hero._lk||(hero._lk=new THREE.Vector3())).copy(c):null}
+  if(!focus){const c=near&&near.type!=="enter"&&near.type!=="exit"&&(near.type==="talk"?headOf(near.person):near.c||(near.c=centerOf(near)));hero.look=c?(hero._lk||(hero._lk=new THREE.Vector3())).copy(c):null}
   if(!S.ov&&!focus&&hero.speed<.1){hero.idleT-=dt;if(hero.idleT<=0){hero.idleT=9+Math.random()*8;if(hero.pose==="idle")hero.play("idle2",{once:true,fade:.5})}}
   lightPerson(hero);hero.update(dt);
   // camera intent
@@ -174,10 +201,10 @@ function frame(dt,cb){time+=dt;const t=time;
    // forward and sideways together bends the path gently; it no longer swings the whole view round
    else if(assist&&(fz>.05||path&&path.far)&&sp>.3&&camPause<=0&&!turn)camYawT+=adiff(yaw+PI,camYawT)*(1-Math.exp(-(path?1.7:.75)*dt));
    // a clue at the edge of the picture is brought just inside it; one already in view leaves the camera alone
-   const can=assist&&near&&near.type!=="enter"&&near.type!=="exit";if(!can||go){nudge=null;if(nudgeT>-5||go)nudgeT=0}else if(camPause<=0&&!turn){nudgeT+=dt;if(nudgeT>.45){const c=near.c;if(c){if(nudge==null){const raw=adiff(Math.atan2(c.x-P.x,c.z-P.z)+PI,camYawT),m=Math.max(0,Math.abs(raw)-.44);nudge=camYawT+Math.sign(raw)*Math.min(m,PI/6)}camYawT+=adiff(nudge,camYawT)*(1-Math.exp(-2.2*dt))}}}}
+   const can=assist&&near&&near.type!=="enter"&&near.type!=="exit"&&near.type!=="talk";if(!can||go){nudge=null;if(nudgeT>-5||go)nudgeT=0}else if(camPause<=0&&!turn){nudgeT+=dt;if(nudgeT>.45){const c=near.c;if(c){if(nudge==null){const raw=adiff(Math.atan2(c.x-P.x,c.z-P.z)+PI,camYawT),m=Math.max(0,Math.abs(raw)-.44);nudge=camYawT+Math.sign(raw)*Math.min(m,PI/6)}camYawT+=adiff(nudge,camYawT)*(1-Math.exp(-2.2*dt))}}}}
   // the hand moves the picture at once; only the camera's own moves are eased
   const kc=drag?48:11,ke=snap?1:1-Math.exp(-kc*dt);camYaw+=(camYawT-camYaw)*ke;camPitch+=(camPitchT-camPitch)*ke;camDist+=(camDistT-camDist)*(snap?1:1-Math.exp(-9*dt));
-  const cp=Math.cos(camPitch),ox=Math.sin(camYaw)*cp,oy=Math.sin(camPitch),oz=Math.cos(camYaw)*cp,sh=.5*clamp(camDist/3,.5,1.1);const px=P.x,py=1.56,pz=P.z;const sD=smax(px,py,pz,Math.cos(camYaw),0,-Math.sin(camYaw),sh+.2);const sw=Math.min(sh,Math.max(0,sD-.2));side=snap?sw:damp(side,sw,sw<side?22:4,dt);const s2=side;const hx=px+Math.cos(camYaw)*s2,hz=pz-Math.sin(camYaw)*s2;const want=Math.min(camDist,smax(hx,py,hz,ox,oy,oz,camDist+.3)-.18);if(snap)colD=want;else colD+=(want-colD)*(1-Math.exp(-(want<colD?26:3.2)*dt));colD=Math.max(.3,colD);
+  const cp=Math.cos(camPitch),ox=Math.sin(camYaw)*cp,oy=Math.sin(camPitch),oz=Math.cos(camYaw)*cp,sh=(innerWidth>innerHeight?.82:.3)*clamp(camDist/3,.5,1.1);const px=P.x,py=1.6,pz=P.z;const sD=smax(px,py,pz,Math.cos(camYaw),0,-Math.sin(camYaw),sh+.2);const sw=Math.min(sh,Math.max(0,sD-.2));side=snap?sw:damp(side,sw,sw<side?22:4,dt);const s2=side;const hx=px+Math.cos(camYaw)*s2,hz=pz-Math.sin(camYaw)*s2;const want=Math.min(camDist,smax(hx,py,hz,ox,oy,oz,camDist+.3)-.18);if(snap)colD=want;else colD+=(want-colD)*(1-Math.exp(-(want<colD?26:3.2)*dt));colD=Math.max(.3,colD);
   tmp.set(hx,py,hz);if(snap)lookT.copy(tmp);else lookT.lerp(tmp,1-Math.exp(-28*dt));camPos.set(lookT.x+ox*colD,py+oy*colD,lookT.z+oz*colD);snap=0}
  // compose: scripted shot > focus on a clue > follow camera
  let fov=54+(hero?clamp((hero.speed-STRIDE)/(RUN-STRIDE),0,1)*(REDUCED?3:10):0);
@@ -191,8 +218,8 @@ function frame(dt,cb){time+=dt;const t=time;
  if(bcn&&bcn.visible){const k=1+.09*Math.sin(t*4);bcn.scale.set(k,1,k)}
  if(ring){ringT-=dt;ring.visible=ringT>0;ring.material.opacity=Math.min(1,ringT*1.6)*.9;ring.scale.setScalar(1+Math.max(0,ringT-.8)*1.4)}
  // highlight what can be used
- for(const it of inter){const p=it.pp||(it.pp=propOf(it));if(!p)continue;let g=0;if(it===near&&!S.ov)g=.55+.25*Math.sin(t*5);else if(scan>0&&vis(it)&&(it.type==="clue"||it.type==="term"||it.type==="box"))g=.9*Math.min(1,scan);it.g=damp(it.g||0,g,9,dt);p.glow.value=it.g}
- if(scan>0)scan-=dt;if(cb)cb(dt,t);if(live)live(dt,t);renderer.render(scene,camera)}
+ for(const it of inter){if(it.type==="talk")continue;const p=it.pp||(it.pp=propOf(it));if(!p)continue;let g=0;if(it===near&&!S.ov)g=.55+.25*Math.sin(t*5);else if(scan>0&&vis(it)&&(it.type==="clue"||it.type==="term"||it.type==="box"))g=.9*Math.min(1,scan);it.g=damp(it.g||0,g,9,dt);p.glow.value=it.g}
+ if(scan>0)scan-=dt;if(cb)cb(dt,t);if(live)live(dt,t);air(dt,t);const bl=shot?.35:focusW,fd=shot?tmp.distanceTo(camera.position):camera.position.distanceTo(fLook);renderFilm(scene,camera,dt,t,REDUCED?0:bl,fd)}
 let viewPx=0;const tooClose=()=>{const h=hero.root.position,c=camera.position,l=fLook;const ax=l.x-c.x,az=l.z-c.z,L2=ax*ax+az*az||1;const k=clamp(((h.x-c.x)*ax+(h.z-c.z)*az)/L2,0,1);return Math.hypot(c.x+ax*k-h.x,c.z+az*k-h.z)<.75};
 export let scan=0;export const startScan=()=>{scan=3.2};
 let live=null;export const setLive=f=>{live=f};

@@ -23,6 +23,9 @@ The player is one employee. A lobby announcement says Carter Solutions is the ne
 - **Evidence box** opens once every clue is found; the player picks what should have happened.
 - **Notebook:** deductions, timeline, evidence collected; some rooms ask to connect two clues.
 - **Phone:** messages from David and colleagues; in Rooms 3 and 4 the last clue is a chat with David.
+- **People (2.0):** Nadia (reception), Laila (finance), Karim (IT), Mona (your team) and Hany (supplier onboarding) can be talked to: one line, two replies, one answer. They set the mood and point to things anyone can look at; they never give an answer or gossip about David. David stops the player in the corridor after Doors 1 to 4 and gets less friendly each time. Never scored.
+- **Case board (2.0):** private notes, opened with B or from the notebook, and shown after each room. People, the links between them and the five incidents appear only once the player has found them.
+- **Weather and time (2.0):** each room has its own sky, and the lobby and corridor go from morning to evening as evidence is collected.
 - **Hints & auto-hint:** one fixed hint per room, on request (no score cost). If an admin has set a target time for a room and the player passes it without having used the hint, the hint appears automatically with a gentle "Taking a while? Here's a hint." prompt (no score change).
 - **Tracking:** each completed room saves points, max points, first-try status, wrong-answer count, hint/auto-hint flags, and elapsed seconds via Supabase RPC (`save_room`); Case Closed saves total score, rank, quiz count, and per-question topic results once (`finish_run`).
 - **Sound:** a music theme per room, sound effects, spoken voicemails and calls (browser voices) with captions.
@@ -41,7 +44,7 @@ Clues per room: R1 4 (+1 connection), R2 4, R3 4 + workstation with 5 yes/no che
 
 ## Reporting (Speak Up desk)
 1. **Put it in order** (10 pts, −2 per wrong check): pin the five cards 2 Mar → 2 Apr.
-2. **Report the findings** (10 pts, −2 per wrong submit): match each incident to its action.
+2. **Report the findings** (10 pts, −2 per wrong submit): match each incident to its action (cards to click or drag).
 3. **Quick questions** (50 pts): 10 new workplace scenarios, 5 pts each, with explanations.
 
 ## Scoring
@@ -49,6 +52,8 @@ Per clue 3 · room fully searched 5 · evidence 10 · first try 5 · connection 
 **Total 243 · pass 146 (60%).** Ranks: Compliance Champion ≥90%, Risk Spotter ≥75%, Risk Aware ≥ pass, Keep practising.
 
 ## Case Closed screen
+First a short film through the five rooms: what was found and what should have happened (approved wording, can be skipped). The result is saved before it starts. Six badges (nothing missed, right first time, on your own, clean report, full marks, good colleague) are for fun and never change the score.
+
 Total, pass/below, rank, quiz score, a list of where points were lost and why, per-room table (clues, evidence, first try, hint, points after penalties), five warning signs, the core advice ("Pause. Do not proceed. Keep the evidence. Ask Compliance or report…"), an empty **How to report** section, Play again / back to lobby (screen now reads CASE CLOSED).
 
 ## Content status

@@ -2,6 +2,16 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 2.0.0 · 2026-12-24
+- **Picture:** contact shadows, a soft glow round lights, a colour mood per place, and a blurred background while you look closely at a clue or talk to someone. The player now stands to the left, so they no longer cover what they walk towards. Slow computers drop these effects by themselves.
+- **Weather and time of day:** each room has its own sky: morning, golden evening, rain on the glass, sunset. The lobby and corridor get later as the case goes on. The city is drawn by code, so its picture file is gone.
+- **People:** the five colleagues can be talked to (a speech bubble marks them), and David stops you in the corridor after each of the first four doors. None of it changes the score or gives an answer away.
+- **Case board (B, or from the notebook):** a private board with the people, the links between them and the five incidents. It fills in after every room.
+- **Report:** the actions are cards to click or drag instead of five drop-down lists. Same answers, same points.
+- **Ending:** a short closing film through the five rooms (can be skipped), the score counts up, and six badges that are only for fun. Results are now saved before the film, so leaving early loses nothing.
+- Fixed: markers at the edge of the screen were cut off or hidden behind the objective; a room title could stay on screen after skipping its opening shot.
+- Case wording, answers, scoring (243, pass 146) and saved data are unchanged.
+
 ## 1.2.1 · 2026-12-24
 - Admin portal: its data library and fonts are now served from our own address, so `/admin` opens on company networks that block outside sites. Same versions, same look. The game itself is unchanged.
 
