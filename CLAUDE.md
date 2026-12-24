@@ -15,10 +15,12 @@ Claude does it itself when **all** of these hold:
 
 Anything else becomes a brief for Antigravity, unless Omar says "Claude, you do it".
 
-## Editing `index.html` safely
+## Editing the game safely
+- The game is plain ES modules in `js/` (D-022). Use `docs/CODE_MAP.md` to find the file; case wording is only in `js/content.js`.
+- After changing rooms, furniture or lights, re-run `tools/bake.mjs` for that room.
 - Check and set the lock in `collab/STATUS.md` first.
 - Edit in place with a short read-modify-write script or exact string replacement. Never retype the file from memory or from a truncated read.
-- Use `git --no-optional-locks status|diff|log` for read-only git. Committing from Claude's shell needs delete permission for the folder; if that isn't granted, leave the edit uncommitted and list it under "Pending commits" in STATUS. Also push the same edit as a `claude/<slug>` branch from Claude's cloud clone so Vercel builds a preview, then open a PR and merge it yourself once the preview checks out (D-008, D-016). Never push commits straight to `main`.
+- Work on a `claude/<slug>` branch in the cloud clone, check the Vercel preview, open a PR and merge it (D-008, D-016). Never push commits straight to `main`. Then update the laptop folder (how: MEMORY "Access"). On the laptop, use `git --no-optional-locks` for reading.
 
 ## End of every session
 Update `collab/STATUS.md` (always), and also `collab/DECISIONS.md`, `collab/MEMORY.md`, `docs/ROADMAP.md` and `docs/CHANGELOG.md` when something changed there.

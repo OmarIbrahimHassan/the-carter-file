@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## Notes only · 2026-12-24
+- Shared notes brought up to date with the 1.x structure. No change to the game.
+
 ## 1.2.0 · 2026-12-24
 - Running is faster: 6 m/s in the lobby and corridor and 4.6 in rooms (was 4.2 everywhere), so the captured full run now shows. Nothing was added to the download for it.
 - New "How to play" guide with pictures before the start, and behind a Help button (H) at any time. New short practice: walk, look, run, open something, each step waiting until the player has done it, then a few tips in the corridor and Door 1. Both can be skipped.

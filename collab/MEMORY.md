@@ -5,12 +5,12 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 ## Project
 - Game: *Case Closed*. Repo/folder: `the-carter-file`. Owner: Omar. Client: VOIS Egypt Risk & Compliance (R&C).
 - Shared folder: `~/VOIS/Awareness Game/the-carter-file` (macOS). Originals kept untouched in `~/VOIS/Awareness Game/Case Closed Game Summary/`.
-- Hosting: Vercel (static, from GitHub `main`; branches get preview URLs). Database: none. Supabase only if a feature needs saved data (see D-005).
+- Hosting: Vercel (static, from GitHub `main`; branches get preview URLs). Database: Supabase, for results and the admin portal only (section below).
 - Branding: the VOIS logo is allowed (D-015); everything else stays fictional. Hosting on Vercel Hobby until handover to developers (D-014).
 - Language: English UI. Players: everyday staff, not compliance experts. Plain words.
 
-## Access (checked 2026-12-09)
-- **Laptop folder:** Claude reaches it through the desktop-app bridge (`device_bash`, mounted at `~/mnt/the-carter-file`); read + edit OK, no delete, so no commits from there. Antigravity works in the folder directly.
+## Access (checked 2026-12-24)
+- **Laptop folder:** Claude reaches it through the desktop-app bridge (`device_bash`, mounted at `~/mnt/the-carter-file`); read + edit OK. Deleting (and so any local git update) needs Omar's permission once per session. It has no GitHub login: to update the folder, Claude makes a `git bundle` of `main` in its cloud clone, copies it over and fast-forwards. Antigravity works in the folder directly and can `git pull`.
 - **GitHub:** private repo https://github.com/OmarIbrahimHassan/the-carter-file (owner account `OmarIbrahimHassan`, default branch `main`). Antigravity uses `gh` on the laptop with Omar's login. Claude attaches the repo in its cloud workspace each session (fresh shallow clone, push access to branches) and reads diffs there; GitHub deployment/status APIs are blocked for Claude, so Vercel state comes from the Vercel connector.
 - **Vercel:** Hobby account `omarhassan2661-1951`, project `the-carter-file`, Git integration (no `.vercel/` folder). Created 2026-12-09 by Claude through Omar's Chrome (Claude in Chrome; Omar's Vercel login lives there, not in the built-in browser). Production: https://the-carter-file.vercel.app (deploys `main`). Every pushed branch gets a preview (`the-carter-file-<hash>-omarhassan2661-1951.vercel.app`); previews may ask for a Vercel login. Claude reads deployments with the Vercel connector (`open_deployments`, projectId `the-carter-file`, filter by `branch`); it cannot create projects or change settings, so dashboard changes go through Omar's Chrome.
 - Vercel only deploys a branch on a push after the project exists: to get a preview for an older branch, push a new commit (Claude's classifier blocks force-push; use an empty commit).
@@ -18,7 +18,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 ## Supabase (admin part)
 - Project `the-carter-file`, ref `kbcjbzujvvmntdmfqueo`, URL https://kbcjbzujvvmntdmfqueo.supabase.co, Frankfurt, free plan (pauses after ~1 week idle). Publishable key `sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb` (public by design). No secret key anywhere in the repo.
 - Tables `runs`, `run_rooms`, `room_settings`, `admins`, all RLS on. Players write only through RPCs `start_run`, `save_room`, `finish_run`, `get_room_targets` (token-checked). Admins read via RLS (`is_admin()`). `runs.token` is never readable. Daily cron deletes runs >12 months.
-- Claude owns the schema (Supabase connector). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, `@supabase/supabase-js@2.120.0` from jsdelivr, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
+- Claude owns the schema (Supabase connector; it has to be connected in the chat, it was not on 2026-12-24). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, `@supabase/supabase-js@2.120.0` from jsdelivr, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
 
 ## Tech (1.0)
 - Plain ES modules, no build step, Three.js **0.147.0** in `vendor/`. `docs/CODE_MAP.md` says what each file does. Needs a web server locally.
@@ -31,6 +31,9 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Add `?timer` for the play timer.
 - World coordinates: lobby circle radius 11.6, centre z 4; corridor x 11 to 66, z 2 to 8; rooms alternate sides at x 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 
+- The game loads nothing from outside services except Supabase. `admin.html` still loads supabase-js from jsdelivr and fonts from Google (R-31).
+- A run is registered when the player leaves the how-to-play guide, not when the form is sent.
+
 ## Scoring (must match docs/GAME_DESIGN.md)
 - Per clue 3; room fully searched +5; evidence collected +10; first try +5; each connection (`links`) +5.
 - Report: timeline +10 (−2 per wrong check), findings +10 (−2 per wrong submit), quiz 10 × 5.
@@ -41,6 +44,6 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone.
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
 - On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.
-- Claude's shell on the laptop cannot delete files by default, so `git commit` there leaves `.lock` files. Claude uses `git --no-optional-locks` for reading.
+- On the laptop use `git --no-optional-locks` for reading. Without delete permission, `git commit` leaves `.lock` files.
 - Merging (D-016): agents merge their own PRs (never push straight to `main`); Claude merges via `gh api -X PUT repos/OmarIbrahimHassan/the-carter-file/pulls/N/merge`. Each merge gets a CHANGELOG entry.
-- Claude's small edits (D-008): made in the folder (uncommitted) **and** pushed as a `claude/<slug>` branch from Claude's cloud clone. After Omar merges, Antigravity discards those identical local copies (`git checkout -- <files>`) before `git pull`, or the pull refuses.
+- Claude's edits: made on a `claude/<slug>` branch in its cloud clone, preview checked, PR merged, then the laptop folder is updated. Don't also edit the folder by hand, or the update is refused.
