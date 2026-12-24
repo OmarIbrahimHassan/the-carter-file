@@ -41,6 +41,13 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Wrong decision −3. Room 3 "Help David push it through" −3 and resets the room.
 - Total `MAXPTS` = 243, `PASS` = 60% = 146. Ranks: ≥90% Compliance Champion, ≥75% Risk Spotter, ≥pass Risk Aware, else Keep practising.
 
+## What is fixed to this case today (for D-026, R-34)
+- Easy: wording, clues, answers and quiz in `js/content.js`; conversations in `js/story.js`.
+- Case text also sits in `js/signs.js` (documents and screens in the world), `js/panels.js` (announcement, call, onboarding request), `js/casefile.js` (people and links) and `js/call.js`. A renamed person or company must be changed in all of them.
+- Five rooms is assumed in the code (mostly `js/ui.js`, `js/world.js`), in the admin portal and in the database (`room between 1 and 5`).
+- **The database refuses a score above 243.** Adding a clue or a quiz question raises the total, so it needs a migration first or the final result is not saved.
+- Furniture and walls need a new bake.
+
 ## Gotchas
 - Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone. Taken: WASD, E, C, F, N, P, H, B, arrows, Shift, Esc.
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
