@@ -10,18 +10,22 @@
 <!-- fetch everything the lobby needs at once instead of one after another -->
 <link rel="modulepreload" href="js/audio.js">
 <link rel="modulepreload" href="js/call.js">
+<link rel="modulepreload" href="js/casefile.js">
 <link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/film.js">
 <link rel="modulepreload" href="js/furniture.js">
 <link rel="modulepreload" href="js/kit.js">
 <link rel="modulepreload" href="js/learn.js">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/mats.js">
+<link rel="modulepreload" href="js/mood.js">
 <link rel="modulepreload" href="js/panels.js">
 <link rel="modulepreload" href="js/people.js">
 <link rel="modulepreload" href="js/play.js">
 <link rel="modulepreload" href="js/signs.js">
 <link rel="modulepreload" href="js/stage.js">
 <link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/story.js">
 <link rel="modulepreload" href="js/ui.js">
 <link rel="modulepreload" href="js/world.js">
 <link rel="modulepreload" href="vendor/BufferGeometryUtils.js">
@@ -51,7 +55,7 @@
   <div id="sc" aria-label="Score"><div class="r1"><b id="score">0</b><span>of <em id="pmax"></em></span><span class="st" id="pok"></span></div><div class="bar"><i id="arc"></i><u id="tick" title="Pass mark"></u></div><div class="slots" id="slots" title="Evidence collected"></div></div>
   <div class="btns"><button id="hints" class="hb"></button><button id="snd" class="hb" aria-label="Sound on or off"></button><button id="helpBtn" class="hb" aria-label="Help: how to play">Help</button><button id="menuBtn" class="hb" aria-label="Menu"><span>Menu</span></button></div>
  </div>
- <div id="nb"><button id="nbh" aria-expanded="false"><span id="nbt">Notebook</span><kbd>N</kbd></button><div class="in"><div id="nbr"><div class="q" id="nbq"></div></div><ul id="nbl"></ul><div id="nbf"></div><div id="nbt2"></div><div id="nbe"></div></div></div>
+ <div id="nb"><button id="nbh" aria-expanded="false"><span id="nbt">Notebook</span><kbd>N</kbd></button><div class="in"><button id="nbc">Open the case board <kbd>B</kbd></button><div id="nbr"><div class="q" id="nbq"></div></div><ul id="nbl"></ul><div id="nbf"></div><div id="nbt2"></div><div id="nbe"></div></div></div>
  <button id="phoneBtn" aria-label="Your work phone"><span>Phone</span><span id="pbadge"></span></button>
  <button id="scanBtn" class="hb" aria-label="Look around for things you can inspect">Look around <kbd>F</kbd></button>
  <div id="coach" role="status"></div>

@@ -25,7 +25,8 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Results are saved only when the page is on a host in `SAVE_HOSTS` (`js/state.js`). Add the final company address there when the game moves, or nothing is recorded.
 - Lighting is baked per vertex into `assets/bake/`. If geometry changes without a new bake, the console says "out of date" and that room uses flat light.
 - Quality follows the frame rate (`Q` in `js/play.js`): five levels of resolution and shadow size.
-- Interactables live in `inter[]` (`clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`); `vis(it)` decides what can be used where. Panels: `openOv({k:...})`, drawn by `js/panels.js`.
+- 2.0: `js/film.js` draws the scene into an off-screen picture and finishes it (only at quality level 2 and up; levels 0 and 1 render directly). New static furniture still needs a bake; things added at run time in `js/mood.js` do not.
+- Interactables live in `inter[]` (`talk`, `clue`, `term`, `box`, `enter`, `exit`, `screen`, `desk`); `vis(it)` decides what can be used where. Panels: `openOv({k:...})`, drawn by `js/panels.js`.
 - Letter keys use `keyOf(e)` (physical position). Voices use `speechSynthesis`, so they differ per browser. Captions are always shown.
 - Stored on the device: sound, graphics, camera and text-size settings (localStorage) and the run in progress (sessionStorage, no name or ID). From 1.2 also the last 20 finished results (localStorage `cc-results`, numbers and dates only).
 - Add `?timer` for the play timer.
@@ -41,7 +42,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Total `MAXPTS` = 243, `PASS` = 60% = 146. Ranks: ≥90% Compliance Champion, ≥75% Risk Spotter, ≥pass Risk Aware, else Keep practising.
 
 ## Gotchas
-- Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone.
+- Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone. Taken: WASD, E, C, F, N, P, H, B, arrows, Shift, Esc.
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
 - On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.
 - On the laptop use `git --no-optional-locks` for reading. Without delete permission, `git commit` leaves `.lock` files.

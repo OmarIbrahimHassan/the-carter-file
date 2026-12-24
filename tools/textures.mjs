@@ -40,11 +40,6 @@ const jobs={
   leafAt(512,0,256,505,-Math.PI/2,495,62,c2[0]);
   leafAt(0,512,256,500,-Math.PI/2,470,215,c2[1],1);
   for(let q=0;q<5;q++){const a=-Math.PI/2+(q-2)*.42;const ex=256+Math.cos(a)*330,ey=500+Math.sin(a)*330;stem(512,512,256,506,ex,ey);for(let k=0;k<15;k++){const t=.15+k/15*.9;leafAt(512,512,mix(256,ex,t)|0,mix(500,ey,t)|0,a+(k%2?1:-1)*(.9)+(R()-.5)*.5,64+R()*34,20+R()*8,c2[(k+q)%4])}}
-  await sharp(b,{raw:{width:S,height:S,channels:4}}).webp({quality:80,alphaQuality:90}).toFile(OUT+'leaf.webp')},
- async city(){ // Cairo-like skyline through haze, soft focus. Generic buildings only.
-  const W=2048,H=640;const bl=[];sd=21;for(let L=0;L<5;L++){let x=-40;while(x<W+60){const w=18+R()*(44+L*18),h=(16+R()*(34+L*13))*(R()<.08?2.0:1);bl.push({L,x,w,h,t:R(),ws:4+R()*4,hs:5+R()*4,roof:R()});x+=w*(.75+R()*.5)}}
-  const buf=Buffer.alloc(W*H*3);const sky=(v)=>mix3(hex(0x6fa8de),hex(0xe9eef0),ss(.1,.95,v));const hor=H*.50;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=sky(y/hor);const cd=fbm(x/W,y/H,5,9,4,5);const k=ss(.52,.75,cd)*.5*(1-y/hor);const q=mix3(c,[1,1,1],cl(k));const i=(y*W+x)*3;for(let a=0;a<3;a++)buf[i+a]=cl(q[a])*255}
-  const tones=[0xe0cfb2,0xd6bf9f,0xeadfca,0xc4b195,0xdcd0be,0xcdb7a2];for(const B of bl){const haze=[.86,.72,.55,.36,.18][B.L],by=hor+16+B.L*34,col=mix3(hex(tones[(B.t*6)|0]).map(v=>v*(.75+B.t*.3)),hex(0xe4e6e4),haze);for(let y=Math.max(0,by-B.h|0);y<H;y++)for(let x=Math.max(0,B.x|0);x<Math.min(W,B.x+B.w);x++){const lx=x-B.x,ly=y-(by-B.h);let k=lx<B.w*.28?.86:1;const win=(lx%B.ws)>B.ws*.45&&(ly%B.hs)>B.hs*.45&&ly>6;if(win)k*=mix(.62,1,haze);const i=(y*W+x)*3;for(let a=0;a<3;a++)buf[i+a]=cl(col[a]*k)*255}}
-  await sharp(buf,{raw:{width:W,height:H,channels:3}}).blur(1.6).webp({quality:78}).toFile(OUT+'city.webp')}
+  await sharp(b,{raw:{width:S,height:S,channels:4}}).webp({quality:80,alphaQuality:90}).toFile(OUT+'leaf.webp')}
 };
 const which=process.argv[3]?process.argv[3].split(','):Object.keys(jobs);for(const j of which){await jobs[j]()}

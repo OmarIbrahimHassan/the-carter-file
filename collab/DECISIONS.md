@@ -157,3 +157,10 @@ Consequences: Keyboard and stick controls stay the same, so nobody has to learn 
 Context: Omar played 1.1. Running looked slow, the how-to was not enough for non-gamers, and a result could not be found again after leaving it.
 Decision: Run at 6 m/s (4.6 in rooms) with the captured full run. A four-page picture guide and a practice that waits for the player. Finished rounds are kept in localStorage (last 20, numbers and dates only).
 Consequences: Past scores show only in the same browser. A look-up by employee ID was not built: the game has no sign-in, so anyone could read a colleague's result. That needs a decision by Omar and a database change.
+
+## D-025 · Version 2.0: picture, living office, case board, closing film
+2026-12-24 · proposed (waiting for Omar to approve the preview) · Omar asked Claude to plan and build it
+Context: Colleagues liked the prototype. Omar asked for much better gameplay, art and experience without a noticeably bigger download.
+Decision: Draw everything new by code (post-processing in `js/film.js`, sky, rain, dust and light beams in `js/mood.js`) instead of adding files. Add conversations and a private case board. Keep case wording, answers, scoring and saved data as they are; badges never touch the score.
+Rejected: an evidence wall in the public lobby (showing a case to colleagues is poor confidentiality practice), and letting colleagues give away clues or gossip about David.
+Consequences: About 50 lines of new dialogue need R&C approval (all in `js/story.js`). To go back: 1.2.1 is `main` @ `3cd6f9d`.

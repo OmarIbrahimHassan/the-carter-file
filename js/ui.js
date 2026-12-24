@@ -6,6 +6,7 @@ import * as P from "./play.js";
 import {dyn,redraw} from "./signs.js";
 import {renderPanel} from "./panels.js";
 import {learnTick,practiceSpot} from "./learn.js";
+import {WHO,DAVID as MEET} from "./story.js";
 export const $=s=>document.querySelector(s);
 const ov=$("#ov"),ovb=$("#ovb"),B=document.body,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export const COARSE=matchMedia("(pointer:coarse)").matches;
@@ -67,14 +68,14 @@ function objective(){if(S.done)return "Case closed. Well done.";if(!S.read)retur
  return r.portal?"You have everything. Open the request on the <b>team workstation</b> and decide.":`You have everything. Open the <b>${r.boxName.toLowerCase()}</b>.`}
 /** The thing the player should head for next (used by the marker on screen). */
 export function target(){if(S.done||!S.started)return null;const f=q=>P.inter.find(q);if(!S.read)return f(i=>i.type==="screen");const n=S.got.length;if(S.inside>=0&&S.inside!==n)return f(i=>i.type==="exit"&&i.room===S.inside);if(n===5)return f(i=>i.type==="desk");if(S.inside<0)return f(i=>i.type==="enter"&&i.room===n);if(allFound(n))return f(i=>i.room===n&&(i.type==="box"||i.type==="term"));if(ROOMS[n].video&&!missing(n).length&&!S.markOk)return f(i=>i.room===n&&i.id==="tv");return null}
-export function hud(){const f=Math.min(1,S.score/MAXPTS),pass=S.score>=PASS;$("#score").textContent=S.score;$("#pmax").textContent=MAXPTS;const a=$("#arc");a.style.width=f*100+"%";a.classList.toggle("go",pass);$("#tick").style.left=PASS/MAXPTS*100+"%";
+export function hud(){P.setDay(S.got.length);const f=Math.min(1,S.score/MAXPTS),pass=S.score>=PASS;$("#score").textContent=S.score;$("#pmax").textContent=MAXPTS;const a=$("#arc");a.style.width=f*100+"%";a.classList.toggle("go",pass);$("#tick").style.left=PASS/MAXPTS*100+"%";
  const pk=$("#pok");pk.className="st "+(pass?"go":"");pk.textContent=pass?"Passing":`${PASS-S.score} to pass`;const o=objective(),e=$("#obj");if(e.innerHTML!==o)e.innerHTML=o;
  $("#slots").innerHTML=ROOMS.map((r,i)=>`<div class="slot ${S.got.includes(i)?"on":""}" title="${S.got.includes(i)?r.card:"Evidence "+(i+1)}"></div>`).join("");
  const h=$("#hints"),i=S.inside,on=i>=0&&!S.solved[i];h.classList.toggle("on",on);h.textContent=on?(S.hintUsed[i]?"Show hint":"Hint"):"";$("#scanBtn").classList.toggle("on",i>=0&&!S.solved[i]);$("#snd").textContent=SFX.muted?"Sound off":"Sound on";notebook()}
 $("#snd").onclick=()=>{SFX.toggle();hud()};
 function timelineHTML(){const got=TLINE.filter(([k])=>{const [i,id]=k.split(":");return S.opened[+i].has(id)||S.awarded.has(k)});if(!got.length)return "";const ord=x=>(x[2]==="Apr"?100:0)+x[1];got.sort((a,b)=>ord(a)-ord(b));
  return `<div class="lb">Timeline</div><div class="tl2">${got.map((e,n)=>{const p=got[n-1];return (p&&p[0]==="1:cal"&&e[0]==="1:cal"?`<div class="gap">just 2 days apart</div>`:"")+`<div class="ev2"><b>${e[1]} ${e[2]}</b> ${e[3]}</div>`}).join("")}</div>`}
-export function notebook(){const nb=$("#nb"),i=S.inside;if(!S.read||S.ov&&S.ov.k==="closed"){nb.style.display="none";return}nb.style.display="flex";$("#nbt2").innerHTML=timelineHTML();
+export function notebook(){const nb=$("#nb"),i=S.inside;$("#nbc").onclick=e=>{e.stopPropagation();openOv({k:"case"})};if(!S.read||S.ov&&S.ov.k==="closed"){nb.style.display="none";return}nb.style.display="flex";$("#nbt2").innerHTML=timelineHTML();
  $("#nbe").innerHTML=`<div class="lb">Evidence collected</div>${S.got.length?`<ol>${S.got.map((k,n)=>`<li><b>${n+1}. ${ROOMS[k].card}</b>${ROOMS[k].plain}<em>${ROOMS[k].date} · ${ROOMS[k].place}</em></li>`).join("")}</ol>`:`<div class="none">Nothing yet. Evidence you collect will appear here.</div>`}`;
  ["#nbr","#nbl","#nbf"].forEach(q=>$(q).style.display=i<0?"none":"");if(i<0){$("#nbt").textContent="Notebook";return}
  const r=ROOMS[i],op=S.opened[i];$("#nbt").textContent=`Notebook · ${nFound(i)} of ${Object.keys(r.clues).length} clues`;$("#nbq").textContent=r.note;
@@ -86,19 +87,20 @@ export function nbToggle(on){const nb=$("#nb"),v=on??!nb.classList.contains("ope
 $("#nbh").onclick=()=>nbToggle();
 
 /* ---------- panels ---------- */
-const LAY={start:"start",resume:"start",screen:"side",termlocked:"side",clue:"side",box:"side",video:"side",reveal:"mid",reset:"mid",menu:"mid",board:"wide",portal:"wide",desk:"wide",closed:"wide",guide:"wide",scores:"mid",result:"wide"};
+const LAY={start:"start",resume:"start",screen:"side",termlocked:"side",clue:"side",box:"side",video:"side",reveal:"mid",reset:"mid",menu:"mid",board:"wide",case:"wide board2",talk:"talk",portal:"wide",desk:"wide",closed:"wide",guide:"wide",scores:"mid",result:"wide"};
 const layOf=o=>o.k==="desk"&&S.got.length<5?"side":o.k==="clue"&&o.c.mode==="diff"&&innerWidth>1100?"side big":LAY[o.k]||"mid";
 const findIt=o=>P.inter.find(i=>o.k==="screen"?i.type==="screen":o.k==="desk"?i.type==="desk":o.k==="box"?i.type==="box"&&i.room===o.room:o.k==="termlocked"?i.type==="term"&&i.room===o.room:o.k==="video"?i.id==="tv"&&i.room===o.room:o.k==="clue"&&i.id===o.id&&i.room===o.room);
 let lastFocus=null;
-export function openOv(o){P.clearKeys();if(!S.ov)lastFocus=document.activeElement;phoneToggle(false);nbToggle(false);$("#prompt").classList.remove("on");S.ov=o;const L=layOf(o);ov.className="on "+L;B.classList.toggle("panel",/side/.test(L));B.classList.toggle("modal",!/side/.test(L));
- if(/side/.test(L)){const it=findIt(o);if(it){P.focusOn(it,innerWidth<760?0:ovb.offsetWidth||Math.min(560,innerWidth*.46))}}else P.unfocus();
- renderOv(1);SFX.open()}
+export function openOv(o){P.clearKeys();if(!S.ov)lastFocus=document.activeElement;phoneToggle(false);nbToggle(false);$("#prompt").classList.remove("on");S.ov=o;const L=layOf(o);ov.className="on "+L;B.classList.toggle("panel",/side/.test(L));B.classList.toggle("modal",!/side|talk/.test(L));B.classList.toggle("talking",L==="talk");
+ if(/side/.test(L)){const it=findIt(o);if(it){P.focusOn(it,innerWidth<760?0:ovb.offsetWidth||Math.min(560,innerWidth*.46))}}else if(o.k==="talk")P.talkTo(o.p);else P.unfocus();
+ renderOv(1);o.k==="talk"?SFX.ui():SFX.open()}
 export function renderOv(first){const o=S.ov;if(!o)return;const y=ovb.scrollTop,key=document.activeElement&&ovb.contains(document.activeElement)&&actKey(document.activeElement);renderPanel(o);if(first){ovb.scrollTop=0;if(o.k!=="start")setTimeout(()=>S.ov===o&&ovb.focus({preventScroll:true}),30)}else{ovb.scrollTop=y;if(key){const e=ovb.querySelector(key);if(e&&!e.disabled)e.focus({preventScroll:true});else ovb.focus({preventScroll:true})}}}
 const actKey=e=>e.id?"#"+e.id:[...e.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`[${a.name}="${a.value}"]`)[0]||null;
 export function shell(inner,close=1){ovb.innerHTML=(close?`<button id="ovx">Close${COARSE?"":"<kbd>Esc</kbd>"}</button>`:"")+inner;const h=ovb.querySelector("h2");if(h){h.id="ovt";ovb.setAttribute("aria-labelledby","ovt")}const x=$("#ovx");if(x)x.onclick=()=>closeOv()}
-export function hideOv(){S.ov=null;ov.className="";B.classList.remove("panel","modal");P.unfocus();if(lastFocus&&lastFocus.isConnected&&lastFocus!==B&&lastFocus.blur)lastFocus.blur();ovb.innerHTML=""}
-export function closeOv(){const was=S.ov;if(!was||was.first||["closed","start","resume"].includes(was.k))return;stopSpeech();if(was.back){openOv(was.back);return}SFX.close();hideOv();hud();const n=flush();
- if(was.k==="reveal"){setTimeout(()=>{saveRoomResult(was.room);keep()},n?250+(n-1)*500:50);setTimeout(()=>exitRoom(was.room),500)}
+export function hideOv(){S.ov=null;ov.className="";B.classList.remove("panel","modal","talking");P.unfocus();if(lastFocus&&lastFocus.isConnected&&lastFocus!==B&&lastFocus.blur)lastFocus.blur();ovb.innerHTML=""}
+export function closeOv(){const was=S.ov;if(!was||was.first||["closed","start","resume"].includes(was.k))return;stopSpeech();if(was.back){openOv(was.back);return}if(was.k==="talk"){P.talkEnd();hideOv();hud();if(was.done)was.done();keep();return}SFX.close();hideOv();hud();const n=flush();
+ if(was.k==="reveal"){setTimeout(()=>{saveRoomResult(was.room);keep()},n?250+(n-1)*500:50);openOv({k:"case",fin:1,room:was.room})}
+ else if(was.k==="case"){if(was.fin)exitRoom(was.room)}
  else if(!["board","menu","guide","scores","result"].includes(was.k))afterClue();if(was.then)was.then();keep()}
 /** When every clue is found but two still belong together, offer the board. */
 function afterClue(){const i=S.inside;if(i<0||S.solved[i])return;const r=ROOMS[i];if((r.links||[]).some(l=>!S.linked.has(i+":"+l[0]))&&!missing(i).length&&(!r.video||S.markOk))setTimeout(()=>{if(!S.ov&&S.inside===i)openOv({k:"board",room:i})},900)}
@@ -111,32 +113,36 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function fadeTo(title,sub,fn){S.trans=1;P.clearKeys();$("#prompt").classList.remove("on");SFX.whoosh();$("#fadeT").innerHTML=title+(sub?`<small>${sub}</small>`:"");$("#fade").classList.add("on");await wait(460);await fn();SFX.amb(S.inside);await wait(420);$("#fade").classList.remove("on");S.trans=0;keep()}
 export function openDoor(n){dyn["open"+n]=true;redraw("sign"+n);S.unlocked=Math.max(S.unlocked,n)}
 export function enterRoom(i,quiet){const r=ROOMS[i];SFX.door();return fadeTo(`Door ${r.door} · ${r.place}`,r.date,async()=>{const Z=await P.ready("r"+(i+1));S.inside=i;P.spawnIn(i);hud();if(!S.roomStart[i])S.roomStart[i]=performance.now();const first=!S.msgSent[i]&&!quiet;S.msgSent[i]=1;if(i<4)setTimeout(()=>P.ready("r"+(i+2)).catch(()=>{}),4000);
-  if(first){tmark("In R"+(i+1));B.classList.add("cine");const t=$("#title3");t.innerHTML=`<div class="eb">${r.date}</div><h1>${r.place}</h1><p>${r.note}</p>`;setTimeout(()=>t.classList.add("on"),700);P.roomShot(i,()=>{t.classList.remove("on");B.classList.remove("cine");setTimeout(()=>{phoneMsg(...ROOMMSG[i],!!DLG[i])},900);hud()})}else phoneRender()})}
-export function exitRoom(i){const r=ROOMS[i],done=S.solved[i],last=done&&i===4&&S.got.length===5;const next=S.got.length<5?ROOMS[S.got.length]:null;return fadeTo(last?"Back to the lobby":done&&next?`On to Door ${next.door}`:"Corridor",last?"Report what you found at the Speak Up desk":done&&next?next.place:"",async()=>{S.inside=-1;if(done){dyn["open"+(i+1)]="done";redraw("sign"+(i+1))}if(last)P.place(13.2,5,-Math.PI/2);else P.spawnOut(i,done?1:0);hud();phoneRender()})}
+  if(first){tmark("In R"+(i+1));B.classList.add("cine");const t=$("#title3");t.innerHTML=`<div class="eb">${r.date}</div><h1>${r.place}</h1><p>${r.note}</p>`;const tm=setTimeout(()=>t.classList.add("on"),700);P.roomShot(i,()=>{clearTimeout(tm);t.classList.remove("on");B.classList.remove("cine");setTimeout(()=>{phoneMsg(...ROOMMSG[i],!!DLG[i])},900);hud()})}else phoneRender()})}
+export function exitRoom(i){const r=ROOMS[i],done=S.solved[i],last=done&&i===4&&S.got.length===5;const next=S.got.length<5?ROOMS[S.got.length]:null;return fadeTo(last?"Back to the lobby":done&&next?`On to Door ${next.door}`:"Corridor",last?"Report what you found at the Speak Up desk":done&&next?next.place:"",async()=>{S.inside=-1;if(done){dyn["open"+(i+1)]="done";redraw("sign"+(i+1))}if(last)P.place(13.2,5,-Math.PI/2);else P.spawnOut(i,done?1:0);hud();phoneRender()}).then(()=>{if(done&&i<4&&!S.dv[i])davidStops(i)})}
+/** David is waiting in the corridor. The player stands still for the two seconds it takes him to walk up. */
+function davidStops(i){S.dv[i]=1;S.trans=1;P.clearKeys();let over=0;const go=p=>{if(over)return;over=1;S.trans=0;if(p&&!S.ov)openOv({k:"talk",p,who:"david",line:MEET[i],done:P.davidWalksOn});else if(p)P.davidWalksOn();keep()};P.meetDavid(go);setTimeout(()=>go(null),6000)}
 
 /* ---------- using things ---------- */
 function label(it){const g=t=>`<span>${t}</span>`;if(it.type==="clue"){const s=S.opened[it.room].has(it.id);return g(`${s?"Look again:":"Examine:"} ${it.clue.obj}`)}
  if(it.type==="box")return g(S.solved[it.room]?ROOMS[it.room].boxName+" (open)":"Try to open: "+ROOMS[it.room].boxName);if(it.type==="term")return g(S.solved[it.room]?"Team workstation (done)":allFound(it.room)?"Open the onboarding request":"Team workstation (find the other evidence first)");
- if(it.type==="screen")return g(S.done?"See your results":S.read?"Read the announcement again":"Read the announcement");if(it.type==="enter")return it.room<S.unlocked?g(`Enter Door ${it.room+1} · ${ROOMS[it.room].place}`):g(`Door ${it.room+1} is locked. ${it.room?"Solve Door "+it.room+" to unlock it.":"Read the lobby screen first."}`);if(it.type==="exit")return g("Leave the room");return g("Speak Up desk")}
+ if(it.type==="talk")return g("Talk to "+WHO[it.who][0]);if(it.type==="screen")return g(S.done?"See your results":S.read?"Read the announcement again":"Read the announcement");if(it.type==="enter")return it.room<S.unlocked?g(`Enter Door ${it.room+1} · ${ROOMS[it.room].place}`):g(`Door ${it.room+1} is locked. ${it.room?"Solve Door "+it.room+" to unlock it.":"Read the lobby screen first."}`);if(it.type==="exit")return g("Leave the room");return g("Speak Up desk")}
 export function use(it=P.near){if(P.inShot()){P.endShot();return}if(!it||S.trans||S.ov||!S.started)return;const i=it.room;S.learn.uses++;
  if(it.type==="clue"){const c=it.clue;it.id==="tv"?SFX.click():SFX.paper();if(it.id==="tv")return openOv({k:"video",room:i});if(!c.mode)markFound(i,it.id);openOv({k:"clue",room:i,c,id:it.id,pg:0,pick:null,heard:[]})}
+ else if(it.type==="talk")openOv({k:"talk",p:it.person,who:it.who})
  else if(it.type==="term"){SFX.click();openOv(allFound(i)||S.solved[i]?{k:"portal",room:i}:{k:"termlocked",room:i})}
  else if(it.type==="enter"){if(i<S.unlocked)enterRoom(i);else SFX.wrong()}else if(it.type==="exit")exitRoom(i);else if(it.type==="box")openOv({k:"box",room:i});else if(it.type==="screen")openOv({k:S.done?"closed":"screen"});else if(!S.done)openOv({k:"desk"})}
 $("#prompt").onclick=()=>use();$("#act").onclick=()=>use();$("#scanBtn").onclick=()=>scan();$("#menuBtn").onclick=()=>openOv({k:"menu"});$("#helpBtn").onclick=()=>openGuide();
 export const openGuide=back=>openOv({k:"guide",pg:0,back});
 export function scan(){if(S.ov||S.trans)return;SFX.ui&&SFX.ui();P.startScan()}
 function key(k,e){const typing=e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
- if(S.ov){if(k==="escape"){e.preventDefault();closeOv()}return true}if(typing)return true;if(!S.started)return true;
+ if(S.ov){if(k==="escape"){e.preventDefault();closeOv()}else if(S.ov.k==="talk"&&/^[1-9]$/.test(k)&&!e.repeat){const b=ovb.querySelectorAll("[data-t]")[k-1];b&&b.click()}return true}if(typing)return true;if(!S.started||S.trans)return true;
  if(k==="escape"){if(P.inShot())P.endShot();else if($("#phone").classList.contains("on"))phoneToggle(false);else if($("#nb").classList.contains("open"))nbToggle(false);else openOv({k:"menu"});return true}
- if(e.repeat)return false;if(k==="n"){nbToggle();return true}if(k==="p"){phoneToggle();return true}if(k==="f"){scan();return true}if(k==="h"){openGuide();return true}return false}
+ if(e.repeat)return false;if(k==="n"){nbToggle();return true}if(k==="p"){phoneToggle();return true}if(k==="f"){scan();return true}if(k==="b"&&S.read){openOv({k:"case"});return true}if(k==="h"){openGuide();return true}return false}
+const spot=it=>it.type==="talk"?P.headOf(it.person):it.c||(it.c=P.centerOf(it));
 /** Click or tap: an object is walked to and opened, the floor is walked to. */
-function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<14){bd=d;b=it}}if(!S.started||S.trans||P.inShot())return;const h=P.heroPos();if(b){if(Math.hypot(h.x-b.x,h.z-b.z)<1.5||!P.walkTo(b.x,b.z,()=>use(b)))use(b);return}const f=P.floorAt(e.clientX,e.clientY);if(f)P.walkTo(f.x,f.z)}
+function tap(e){let b=null,bd=70;for(const it of P.inter){if(!P.vis(it))continue;const c=spot(it);if(!c)continue;const s=P.project(c.x,c.y,c.z);if(s.back)continue;const d=Math.hypot(s.x-e.clientX,s.y-e.clientY),h=P.heroPos();if(d<bd&&Math.hypot(h.x-it.x,h.z-it.z)<14){bd=d;b=it}}if(!S.started||S.trans||P.inShot())return;const h=P.heroPos();if(b){if(Math.hypot(h.x-b.x,h.z-b.z)<1.5||!P.walkTo(b.x,b.z,()=>use(b)))use(b);return}const f=P.floorAt(e.clientX,e.clientY);if(f)P.walkTo(f.x,f.z)}
 
 /* ---------- every frame ---------- */
-const mks=new Map();function mark(it,cls,txt,c,edge){let e=mks.get(it);if(!e){e=document.createElement("div");e.className="mk";e.innerHTML="<i></i><span></span>";$("#marks").appendChild(e);mks.set(it,e)}const s=P.project(c.x,c.y,c.z);let x=s.x,y=s.y;const w=innerWidth,h=innerHeight,out=s.back||x<30||x>w-30||y<70||y>h-90;if(out&&!edge){e.style.opacity=0;return}
- if(out){if(s.back){x=w-x;y=h*.6}if(s.back&&x>30&&x<w-30)x=x<w/2?46:w-46;x=clamp(x,46,w-46);y=clamp(y,130,h-150)}const cn="mk "+cls;if(e.className!==cn)e.className=cn;const sp=e.lastChild;if(sp.textContent!==txt)sp.textContent=txt;e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;e.on=1}
+const mks=new Map();function mark(it,cls,txt,c,edge){let e=mks.get(it);if(!e){e=document.createElement("div");e.className="mk";e.innerHTML="<i></i><span></span>";$("#marks").appendChild(e);mks.set(it,e)}const s=P.project(c.x,c.y,c.z);let x=s.x,y=s.y;const w=innerWidth,h=innerHeight;if(e.txt!==txt){e.txt=txt;e.lastChild.textContent=txt;e.w=e.offsetWidth/2+16}const m=edge?e.w:30,hi=x<400&&w>760?176:x>w-280?190:70,out=s.back||x<m||x>w-m||y<(edge?hi:70)||y>h-90;if(out&&!edge){e.style.opacity=0;return}
+ if(out){if(s.back){x=w-x;y=h*.6}if(s.back&&x>m&&x<w-m)x=x<w/2?m:w-m;x=clamp(x,m,w-m);y=clamp(y,x<400||x>w-280?204:130,h-150)}const cn="mk "+cls;if(e.className!==cn)e.className=cn;e.style.opacity=1;e.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;e.on=1}
 let pk="";const v={x:0,y:0,z:0};
-function markers(){for(const e of mks.values())e.on=0;if(S.started&&!S.ov&&!S.trans&&!P.inShot()){const sp=practiceSpot(),T=sp?null:target(),h=P.heroPos();if(sp&&sp.x!=null){v.x=sp.x;v.y=.5;v.z=sp.z;mark(sp,"go",COARSE?"Tap here":"Click here",v,1)}for(const it of P.inter){if(!P.vis(it))continue;const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const d=Math.hypot(h.x-it.x,h.z-it.z);
+function markers(){for(const e of mks.values())e.on=0;if(S.started&&!S.ov&&!S.trans&&!P.inShot()){const sp=practiceSpot(),T=sp?null:target(),h=P.heroPos();if(sp&&sp.x!=null){v.x=sp.x;v.y=.5;v.z=sp.z;mark(sp,"go",COARSE?"Tap here":"Click here",v,1)}for(const it of P.inter){if(!P.vis(it))continue;if(it.type==="talk"){const d=Math.hypot(h.x-it.x,h.z-it.z);if(it!==P.near&&d<6&&!S.met[it.who]&&!practiceSpot()){const q=P.headOf(it.person);q.y+=.3;mark(it,"say",d<3.4?WHO[it.who][0]:"",q,0)}continue}const c=it.c||(it.c=P.centerOf(it));if(!c)continue;const d=Math.hypot(h.x-it.x,h.z-it.z);
    if(it===T){if(d>1.4||it.type==="enter"){v.x=c.x;v.z=c.z;v.y=it.type==="enter"?2.45:it.type==="screen"?3.4:Math.max(c.y+.45,1.25);const nm=it.type==="enter"?"Door "+(it.room+1):it.type==="desk"?"Speak Up desk":it.type==="screen"?"Announcement":it.type==="exit"?"Leave the room":it.type==="box"?"Evidence box":it.type==="term"?"Workstation":it.clue.obj;mark(it,"go",d>3?`${nm} · ${Math.round(d)} m`:nm,v,1)}}
    else if(it.type==="clue"&&it!==P.near){const f=S.opened[it.room].has(it.id);if(P.scan>0||(!f&&d<3.4))mark(it,f?"done":"",P.scan>0?(f?"Seen":it.clue.obj):"",c,0)}
    else if(P.scan>0&&(it.type==="box"||it.type==="term"))mark(it,"",it.type==="box"?"Evidence box":"Team workstation",c,0)}}

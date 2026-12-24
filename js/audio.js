@@ -34,6 +34,8 @@ export const SFX=(()=>{let ac=null,master=null,amb=null,muted=store("cc-mute","0
   while(mus.next<now()+.2){const bar=Math.floor(mus.step/16)%th.chords.length,s=mus.step%16;try{th.play(s,th.chords[bar],mus.next,sp)}catch(_){}const sw=th.swing?(s%2===0?1+th.swing:1-th.swing):1;mus.next+=sp*sw;mus.step++}}
  function setAmb(i){if(!mus.bus)return;const th=THEMES[i]||THEMES[-1];if(th===mus.theme)return;const t=now();mus.bus.gain.cancelScheduledValues(t);mus.bus.gain.setTargetAtTime(0,t,.15);
   setTimeout(()=>{mus.theme=th;mus.step=0;mus.next=now()+.05;mus.bus.gain.cancelScheduledValues(now());mus.bus.gain.setTargetAtTime(mvol,now(),.5)},550)}
+ /* rain on the window of the onboarding office */
+ let rn=null;function rain(on){if(!ac)return;if(!rn){if(!on)return;const s=ac.createBufferSource(),a=ac.createBiquadFilter(),b=ac.createBiquadFilter();rn=ac.createGain();rn.gain.value=0;s.buffer=nbuf();s.loop=true;a.type="highpass";a.frequency.value=900;b.type="lowpass";b.frequency.value=5200;s.connect(a);a.connect(b);b.connect(rn);rn.connect(master);s.start()}rn.gain.setTargetAtTime(on?.022:0,now(),.6)}
  const unlockGesture=()=>{init();if(ac&&ac.state==="suspended")ac.resume()};["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,unlockGesture,{passive:true}));
  return {
   step(floor="carpet",run=0,v=1){const j=.85+Math.random()*.3,g=(run?1.35:1)*v;if(floor==="stone"){noise(.045,.075*g*j,2100*j,1.4,700);noise(.09,.05*g,300,1,120,.008);tone(150*j,.05,"sine",.03*g,90)}else if(floor==="wood"){noise(.05,.06*g*j,900*j,1.2,320);tone(118*j,.08,"sine",.055*g,70)}else{noise(.08,.05*g*j,430*j,.8,150)}},
@@ -43,6 +45,7 @@ export const SFX=(()=>{let ac=null,master=null,amb=null,muted=store("cc-mute","0
   wrong(){tone(180,.28,"square",.05,110);tone(150,.3,"sawtooth",.03,95)},
   paper(){noise(.16,.07,2500,.6,900,0,"bandpass");tone(880,.25,"sine",.05,null,.05)},
   click(){tone(1400,.05,"square",.03);noise(.03,.04,4000)},
+  pin(){noise(.05,.16,1800,1.2,300);tone(210,.09,"sine",.12,90);tone(1320,.3,"sine",.025,null,.05)},
   hint(){[784,988,1175].forEach((f,k)=>tone(f,.5,"sine",.07,null,k*.08))},
   unlock(){tone(260,.12,"square",.04,200);noise(.12,.06,1500);[523.3,659.3,784,1046.5].forEach((f,k)=>tone(f,.45,"triangle",.09,null,.12+k*.09));tone(2093,.8,"sine",.03,null,.5)},
   whoosh(){noise(.9,.12,200,1.2,3000);noise(.9,.05,3000,1.2,200,.4)},
@@ -53,7 +56,7 @@ export const SFX=(()=>{let ac=null,master=null,amb=null,muted=store("cc-mute","0
    [0,.55,1.1,1.65].forEach((d,k)=>{tone(70,.35,"sine",.3-k*.04,40,.7+d);noise(.25,.12-k*.02,300,1,80,.7+d)});
    [1.9,2.15,2.4,2.65,2.9].forEach(d=>tone(1760,.12,"square",.02,null,d))},
   fanfare(){noise(.2,.25,200,1,80);tone(70,.35,"sine",.25,45);[392,523.3,659.3,784,1046.5].forEach((f,k)=>tone(f,.7,"triangle",.09,null,.25+k*.11))},
-  amb(i){setAmb(i)},
+  amb(i){setAmb(i);rain(i===2)},
   buzz(){tone(180,.09,"square",.05);tone(180,.09,"square",.05,null,.14)},
   duck(on){if(mus.bus&&ac){mus.bus.gain.cancelScheduledValues(now());mus.bus.gain.setTargetAtTime(on?.12:mvol,now(),.2)}},
   toggle(){muted=!muted;put("cc-mute",muted?"1":"0");if(master)master.gain.setTargetAtTime(muted?0:svol,now(),.05);return muted},
