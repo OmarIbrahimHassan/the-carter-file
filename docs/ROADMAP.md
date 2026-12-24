@@ -10,7 +10,6 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 ## Next (candidates — Omar picks)
 | ID | Item | Who | Notes |
 |---|---|---|---|
-| R-31 | Admin portal: self-host supabase-js and fonts | C | The game no longer needs outside sites, but `/admin` does. A company network that blocks jsdelivr would stop the portal opening |
 | R-27 | Recorded or studio-quality voices for the voicemail, voice note and call | O | Costs money. Browser voices differ per computer |
 | R-14 | Accessibility check (keyboard only, focus order, contrast, screen reader) | C | Much of it was done in 1.0; needs a proper check |
 | R-13 | Mobile/touch: what is left after 1.0 | C | Decide after R-28 |
@@ -34,6 +33,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 - Answered 2026-12-09: URL stays open (D-009); tracking wanted (D-010); via Supabase, storing name/ID, score, date, per-topic results (D-011); ID + name, required, admin-portal dashboard, after game edits (D-012); keep 12 months (D-013). Claude pushes `claude/*` branches (D-008).
 
 ## Done
+- 2026-12-24 · 1.2.1 Admin portal no longer needs outside sites (R-31, PR #13).
 - 2026-12-24 · 1.2.0 Faster running, how-to-play guide and practice, past scores on the device (R-30, R-25, PR #11).
 - 2026-12-23 · 1.1.0 Scoring explained, movement and camera reworked, click to walk (R-29, PR #10).
 - 2026-12-23 · 1.0.0 Rebuilt office, people and interface; progress survives a refresh; engine and fonts self-hosted (R-26, R-11, R-15, R-16, R-24, most of R-13, PR #9).

@@ -3,12 +3,13 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-24 · by Claude
-**Version live:** 1.2.0 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
+**Version live:** 1.2.1 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on the game:** free
 
 ## Now
-- Live: 1.2.0. In two weeks the game went from 0.5.0 to a full rebuild (1.0, D-022), then scoring and controls (1.1, D-023), then guide, practice, past scores and faster running (1.2, D-024).
+- 1.2.1: the admin portal no longer needs outside sites (R-31). Tested with every outside site blocked: sign-in, results, CSV download, topics, saving a target, sign out (with sample data, not a real sign-in).
+- Game: in two weeks the game went from 0.5.0 to a full rebuild (1.0, D-022), then scoring and controls (1.1, D-023), then guide, practice, past scores and faster running (1.2, D-024).
 - Checked 2026-12-24: case wording, answers, quiz and scoring (243 / 146) are identical to 0.5.0; the live site loads 1.2.0 with no errors; notes and tools are not public.
 - Shared notes refreshed for the new structure, and the laptop folder updated from 0.5.0 to this version.
 
@@ -25,7 +26,7 @@ _Update this at the start and end of every session or brief. Keep it under one s
 
 ## Next up (top of ROADMAP)
 1. R-28 real phone and low-end laptop.
-2. R-31 self-host the portal's outside files, then R-27 voices, R-14 accessibility check.
+2. R-27 voices, R-14 accessibility check.
 
 ## Blockers / open questions
 - "How to report" channels: waiting on Risk & Compliance.

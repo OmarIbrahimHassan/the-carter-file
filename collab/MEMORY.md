@@ -18,7 +18,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 ## Supabase (admin part)
 - Project `the-carter-file`, ref `kbcjbzujvvmntdmfqueo`, URL https://kbcjbzujvvmntdmfqueo.supabase.co, Frankfurt, free plan (pauses after ~1 week idle). Publishable key `sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb` (public by design). No secret key anywhere in the repo.
 - Tables `runs`, `run_rooms`, `room_settings`, `admins`, all RLS on. Players write only through RPCs `start_run`, `save_room`, `finish_run`, `get_room_targets` (token-checked). Admins read via RLS (`is_admin()`). `runs.token` is never readable. Daily cron deletes runs >12 months.
-- Claude owns the schema (Supabase connector; it has to be connected in the chat, it was not on 2026-12-24). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, `@supabase/supabase-js@2.120.0` from jsdelivr, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
+- Claude owns the schema (Supabase connector; it has to be connected in the chat, it was not on 2026-12-24). Admin portal lives at https://the-carter-file.vercel.app/admin (`admin.html`, self-hosted supabase-js, explicit column selects excluding `runs.token`, no public sign-up). Add an admin: Omar creates the user in Supabase → Authentication → Users, then Claude runs `insert into public.admins(user_id,email) select id,email from auth.users where email='…'`.
 
 ## Tech (1.0)
 - Plain ES modules, no build step, Three.js **0.147.0** in `vendor/`. `docs/CODE_MAP.md` says what each file does. Needs a web server locally.
@@ -31,7 +31,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Add `?timer` for the play timer.
 - World coordinates: lobby circle radius 11.6, centre z 4; corridor x 11 to 66, z 2 to 8; rooms alternate sides at x 20, 29, 38, 47, 56. `r.L(lx,lz)` converts room-local to world.
 
-- The game loads nothing from outside services except Supabase. `admin.html` still loads supabase-js from jsdelivr and fonts from Google (R-31).
+- The game and `admin.html` load nothing from outside services except Supabase. The portal uses `vendor/supabase-2.120.0.js` (from npm); to upgrade, replace the file and its name in `admin.html`.
 - A run is registered when the player leaves the how-to-play guide, not when the form is sent.
 
 ## Scoring (must match docs/GAME_DESIGN.md)

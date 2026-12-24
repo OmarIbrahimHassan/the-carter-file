@@ -2,6 +2,9 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 1.2.1 · 2026-12-24
+- Admin portal: its data library and fonts are now served from our own address, so `/admin` opens on company networks that block outside sites. Same versions, same look. The game itself is unchanged.
+
 ## Notes only · 2026-12-24
 - Shared notes brought up to date with the 1.x structure. No change to the game.
 
