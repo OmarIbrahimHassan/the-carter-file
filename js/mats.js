@@ -44,6 +44,8 @@ export function baked(kind,zu,glow){const S=SURF[kind];
    totalEmissiveRadiance+=vec3(1.,.62,.18)*uGlow*(.25+.75*pow(1.-saturate(dot(geometry.normal,geometry.viewDir)),2.));`)
    .replace("#include <aomap_fragment>","")};
  m.customProgramCacheKey=()=>"bk-"+kind;return m}
+/** A copy of a material whose surface can break into pieces. code and u come from js/dream.js. */
+export function breakable(src,u,code){const m=src.clone(),o=src.onBeforeCompile,k=src.customProgramCacheKey();m.side=THREE.DoubleSide;m.onBeforeCompile=(sh,r)=>{o&&o.call(src,sh,r);Object.assign(sh.uniforms,u);sh.vertexShader=code+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n transformed=brk(transformed);")};m.customProgramCacheKey=()=>"brk-"+k;return m}
 export const glowMat=()=>{const m=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:true});return m};
 
 /** Skinned characters: baked ambient sampled around the person (six directions) plus one soft key light that casts the floor shadow. */

@@ -7,6 +7,8 @@ import {dyn,redraw} from "./signs.js";
 import {renderPanel} from "./panels.js";
 import {learnTick,practiceSpot} from "./learn.js";
 import {WHO,DAVID as MEET} from "./story.js";
+import * as Dream from "./dream.js";
+import * as Gifts from "./gifts.js";
 export const $=s=>document.querySelector(s);
 const ov=$("#ov"),ovb=$("#ovb"),B=document.body,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export const COARSE=matchMedia("(pointer:coarse)").matches;
@@ -99,9 +101,16 @@ const actKey=e=>e.id?"#"+e.id:[...e.attributes].filter(a=>/^data-/.test(a.name))
 export function shell(inner,close=1){ovb.innerHTML=(close?`<button id="ovx">Close${COARSE?"":"<kbd>Esc</kbd>"}</button>`:"")+inner;const h=ovb.querySelector("h2");if(h){h.id="ovt";ovb.setAttribute("aria-labelledby","ovt")}const x=$("#ovx");if(x)x.onclick=()=>closeOv()}
 export function hideOv(){S.ov=null;ov.className="";B.classList.remove("panel","modal","talking");P.unfocus();if(lastFocus&&lastFocus.isConnected&&lastFocus!==B&&lastFocus.blur)lastFocus.blur();ovb.innerHTML=""}
 export function closeOv(){const was=S.ov;if(!was||was.first||["closed","start","resume"].includes(was.k))return;stopSpeech();if(was.back){openOv(was.back);return}if(was.k==="talk"){P.talkEnd();hideOv();hud();if(was.done)was.done();keep();return}SFX.close();hideOv();hud();const n=flush();
- if(was.k==="reveal"){setTimeout(()=>{saveRoomResult(was.room);keep()},n?250+(n-1)*500:50);openOv({k:"case",fin:1,room:was.room})}
+ if(was.k==="reveal"){setTimeout(()=>{saveRoomResult(was.room);keep()},n?250+(n-1)*500:50);if(WORLD[was.room]&&!WORLD[was.room].seen())inside(was.room);else openOv({k:"case",fin:1,room:was.room})}
  else if(was.k==="case"){if(was.fin)exitRoom(was.room)}
  else if(!["board","menu","guide","scores","result"].includes(was.k))afterClue();if(was.then)was.then();keep()}
+/** Rooms that open into another world once they are solved: how to get in, and whether the player has been there. */
+const WORLD={0:{go:()=>Dream.breakthrough(),prep:()=>Dream.prepare(),seen:()=>S.flown,done:()=>{S.flown=1}},1:{go:()=>Gifts.run(),prep:()=>Gifts.prepare(),seen:()=>S.fl2,done:()=>{S.fl2=1}}};
+async function visit(i){try{await WORLD[i].go()}catch(e){console.error("[dream]",e);Dream.abort()}WORLD[i].done()}
+/** The room is solved: it opens up, the player goes through its world, then the case board opens. */
+async function inside(i){keep();S.trans=1;P.clearKeys();$("#prompt").classList.remove("on");await wait(1300);await visit(i);S.trans=0;SFX.amb(S.inside);keep();if(!S.ov)openOv({k:"case",fin:1,room:i})}
+/** From the menu, as often as they like. */
+export async function flyAgain(n=0){const p=P.heroPos().clone(),i=S.inside,y=P.hero.root.rotation.y;hideOv();S.trans=1;P.clearKeys();SFX.whoosh();$("#fadeT").innerHTML="";$("#fade").classList.add("on");await wait(460);await P.ready("r"+(n+1));await WORLD[n].prep();setTimeout(()=>$("#fade").classList.remove("on"),300);await visit(n);S.inside=i;P.place(p.x,p.z,y);S.trans=0;SFX.amb(i);hud();keep()}
 /** When every clue is found but two still belong together, offer the board. */
 function afterClue(){const i=S.inside;if(i<0||S.solved[i])return;const r=ROOMS[i];if((r.links||[]).some(l=>!S.linked.has(i+":"+l[0]))&&!missing(i).length&&(!r.video||S.markOk))setTimeout(()=>{if(!S.ov&&S.inside===i)openOv({k:"board",room:i})},900)}
 ov.addEventListener("click",e=>{if(e.target===ov)closeOv()});
@@ -112,7 +121,7 @@ ovb.addEventListener("keydown",e=>{if(e.key!=="Tab"||!ov.classList.contains("on"
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function fadeTo(title,sub,fn){S.trans=1;P.clearKeys();$("#prompt").classList.remove("on");SFX.whoosh();$("#fadeT").innerHTML=title+(sub?`<small>${sub}</small>`:"");$("#fade").classList.add("on");await wait(460);await fn();SFX.amb(S.inside);await wait(420);$("#fade").classList.remove("on");S.trans=0;keep()}
 export function openDoor(n){dyn["open"+n]=true;redraw("sign"+n);S.unlocked=Math.max(S.unlocked,n)}
-export function enterRoom(i,quiet){const r=ROOMS[i];SFX.door();return fadeTo(`Door ${r.door} · ${r.place}`,r.date,async()=>{const Z=await P.ready("r"+(i+1));S.inside=i;P.spawnIn(i);hud();if(!S.roomStart[i])S.roomStart[i]=performance.now();const first=!S.msgSent[i]&&!quiet;S.msgSent[i]=1;if(i<4)setTimeout(()=>P.ready("r"+(i+2)).catch(()=>{}),4000);
+export function enterRoom(i,quiet){const r=ROOMS[i];SFX.door();return fadeTo(`Door ${r.door} · ${r.place}`,r.date,async()=>{const Z=await P.ready("r"+(i+1));if(WORLD[i]&&!WORLD[i].seen())await WORLD[i].prep().catch(e=>console.warn("[dream]",e));S.inside=i;P.spawnIn(i);hud();if(!S.roomStart[i])S.roomStart[i]=performance.now();const first=!S.msgSent[i]&&!quiet;S.msgSent[i]=1;if(i<4)setTimeout(()=>P.ready("r"+(i+2)).catch(()=>{}),4000);
   if(first){tmark("In R"+(i+1));B.classList.add("cine");const t=$("#title3");t.innerHTML=`<div class="eb">${r.date}</div><h1>${r.place}</h1><p>${r.note}</p>`;const tm=setTimeout(()=>t.classList.add("on"),700);P.roomShot(i,()=>{clearTimeout(tm);t.classList.remove("on");B.classList.remove("cine");setTimeout(()=>{phoneMsg(...ROOMMSG[i],!!DLG[i])},900);hud()})}else phoneRender()})}
 export function exitRoom(i){const r=ROOMS[i],done=S.solved[i],last=done&&i===4&&S.got.length===5;const next=S.got.length<5?ROOMS[S.got.length]:null;return fadeTo(last?"Back to the lobby":done&&next?`On to Door ${next.door}`:"Corridor",last?"Report what you found at the Speak Up desk":done&&next?next.place:"",async()=>{S.inside=-1;if(done){dyn["open"+(i+1)]="done";redraw("sign"+(i+1))}if(last)P.place(13.2,5,-Math.PI/2);else P.spawnOut(i,done?1:0);hud();phoneRender()}).then(()=>{if(done&&i<4&&!S.dv[i])davidStops(i)})}
 /** David is waiting in the corridor. The player stands still for the two seconds it takes him to walk up. */
@@ -148,7 +157,7 @@ function markers(){for(const e of mks.values())e.on=0;if(S.started&&!S.ov&&!S.tr
    else if(P.scan>0&&(it.type==="box"||it.type==="term"))mark(it,"",it.type==="box"?"Evidence box":"Team workstation",c,0)}}
  for(const e of mks.values())if(!e.on)e.style.opacity=0}
 let far=0;function tick(dt,t){const n=!S.ov&&!S.trans&&S.started&&!P.inShot()?P.near:null;const lb=n?(n.type==="enter"&&n.room>=S.unlocked?"L":"")+label(n):"";if(lb!==pk){pk=lb;const p=$("#prompt");if(n){const lock=n.type==="enter"&&n.room>=S.unlocked;p.innerHTML=(lock?"":"<kbd>E</kbd>")+label(n)+(lock||S.learn.uses>3?"":"<small>or click here</small>");p.classList.remove("on");void p.offsetWidth;p.classList.add("on");if(n.type==="screen")far=1}else p.classList.remove("on");$("#act").classList.toggle("on",!!n)}
- if(S.started)learnTick(dt);markers();if(!S.started||S.ov||S.trans)return;
+ if(S.started)learnTick(dt);Dream.tick(dt);markers();if(!S.started||S.ov||S.trans)return;
  // walking into an unlocked door goes through it
  if(S.inside<0){const i=S.got.length;if(i<5&&i<S.unlocked&&P.hero.speed>.4){const [x,z]=ROOMS[i].L(0,-.42),h=P.heroPos();if(Math.hypot(h.x-x,h.z-z)<.42)enterRoom(i)}}
  const ri=S.inside;if(ri>=0&&!S.solved[ri]&&!S.hintUsed[ri]){const tg=TRACK.targets[ri],t0=S.roomStart[ri];if(tg>0&&t0&&(performance.now()-t0)/1000>=tg){useHint(ri,1);showHint(HINT1[ri],"Taking a while? Here's a hint")}}}

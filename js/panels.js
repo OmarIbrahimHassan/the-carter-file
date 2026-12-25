@@ -5,7 +5,7 @@ import {S,TRACK,SAVING,GAME_VER,MAXPTS,PASS,allFound,nFound,rankOf,sbRpc,forget,
 import {SFX} from "./audio.js";
 import * as P from "./play.js";
 import {dyn,redraw} from "./signs.js";
-import {shell,renderOv,openOv,closeOv,hideOv,hud,notebook,award,markFound,wrongIn,bad,solve,drama,speakLines,stopSpeech,phoneMsg,phoneRender,openDoor,openGuide,tmark,COARSE} from "./ui.js";
+import {shell,renderOv,openOv,closeOv,hideOv,hud,notebook,award,markFound,wrongIn,bad,solve,drama,speakLines,stopSpeech,phoneMsg,phoneRender,openDoor,openGuide,tmark,COARSE,flyAgain} from "./ui.js";
 import {call} from "./call.js";
 import {guide} from "./learn.js";
 import {board as caseBoard,badgesHTML} from "./casefile.js";
@@ -116,14 +116,14 @@ scores(o){const L=pastResults(),best=Math.max(...L.map(r=>r.score));
  on("[data-r]",b=>openOv({k:"result",r:L[+b.dataset.r],back:o}));const c=$("#clr");if(c)c.onclick=()=>{if(c.dataset.sure){clearResults();renderOv(1)}else{c.dataset.sure=1;c.textContent="Clear every score on this device? Press again"}}},
 result(o){shell(resultHTML(o.r,`Past result · ${when(o.r.at)}`)+`<div class="row"><button class="primary" id="cont">Back to my scores</button></div>`)},
 menu(){const sg=(k,v,o)=>`<div class="sg" role="group" aria-label="${k}">${o.map(([a,l])=>`<button data-${k}="${a}" aria-pressed="${String(v)===String(a)}">${l}</button>`).join("")}</div>`;
- shell(`<div class="eb">Paused</div><h2>Menu</h2><h3>Settings</h3>
+ shell(`<div class="eb">Paused</div><h2>Menu</h2>${(S.flown||S.fl2)&&!S.done?`<div class="row" style="margin:0 0 18px">${S.flown?`<button data-fly="0">Fly through the case again${S.fly1?` · best ${S.fly1}%`:""}</button>`:""}${S.fl2?`<button data-fly="1">City of gifts again${S.fly2?` · best ${S.fly2}%`:""}</button>`:""}</div>`:""}<h3>Settings</h3>
  <div class="set"><span>Graphics</span>${sg("gfx",P.Q.mode,[["auto","Automatic"],["low","Low"],["medium","Medium"],["high","High"]])}</div>
  <div class="set"><span>Text size</span>${sg("txt",document.body.classList.contains("big")?1:0,[[0,"Standard"],[1,"Large"]])}</div>
  <div class="set"><label for="vm">Music</label><input id="vm" type="range" min="0" max="1" step=".05" value="${SFX.music}"></div><div class="set"><label for="vs">Sound effects</label><input id="vs" type="range" min="0" max="1" step=".05" value="${SFX.level}"></div>
  <div class="set"><label for="cs">Camera speed</label><input id="cs" type="range" min=".4" max="2" step=".1" value="${P.getSens()}"></div>
  <div class="set"><span>Camera help</span>${sg("cam",P.getAssist(),[[1,"On"],[0,"Off"]])}</div><p class="k" style="margin:2px 0 0">With help on, the view follows you round corners and leans towards a clue at its edge.</p>
  <h3 style="margin-top:22px">Controls</h3>${COARSE?`<div class="how"><b>Walk</b><span>Tap where you want to go, or drag the circle on the left. Push further to run.</span><b>Look</b><span>Drag anywhere else. Pinch to zoom.</span><b>Inspect</b><span>Press the red button, or tap the object to walk over and open it.</span></div>`:`<div class="how"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk. Hold <kbd>Shift</kbd> to run.</span><span>Click</span><span>Walk to that spot. Click an object to walk over and open it.</span><span>Mouse drag</span><span>Look around. The arrow keys work too, and the wheel zooms.</span><span><kbd>E</kbd></span><span>Inspect, open or enter what is in front of you.</span><span><kbd>F</kbd></span><span>Light up everything you can inspect.</span><span><kbd>C</kbd></span><span>Bring the camera back behind you.</span><span><kbd>N</kbd> <kbd>P</kbd> <kbd>H</kbd></span><span>Notebook, phone and help.</span><span><kbd>B</kbd></span><span>Your private case board.</span></div>`}
- <div class="row"><button class="primary" id="cont">Carry on</button><button id="hlp">How to play</button><button id="mys">My scores</button></div>`);myScores(S.ov);$("#hlp").onclick=()=>openGuide(S.ov);
+ <div class="row"><button class="primary" id="cont">Carry on</button><button id="hlp">How to play</button><button id="mys">My scores</button></div>`);myScores(S.ov);$("#hlp").onclick=()=>openGuide(S.ov);on("[data-fly]",b=>flyAgain(+b.dataset.fly));
  on("[data-gfx]",b=>{P.setQuality(b.dataset.gfx);renderOv()});on("[data-cam]",b=>{P.setAssist(+b.dataset.cam);renderOv()});on("[data-txt]",b=>{setText(+b.dataset.txt);renderOv()});$("#vm").oninput=e=>SFX.setMusic(+e.target.value);$("#vs").oninput=e=>SFX.setLevel(+e.target.value);$("#vs").onchange=()=>SFX.click();$("#cs").oninput=e=>P.setSens(+e.target.value)}
 };
 export function setText(v){document.body.classList.toggle("big",!!v);try{localStorage.setItem("cc-text",v?"1":"0")}catch(_){}}

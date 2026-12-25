@@ -41,7 +41,7 @@ export const Q={mode:"auto",lv:2,fps:60,_t:0,_n:0,_hold:3,_bad:0,_good:0};try{Q.
 export function setQuality(m){Q.mode=m;try{localStorage.setItem("cc-quality",m)}catch(_){}Q.lv={low:0,medium:2,high:4}[m]??2;Q._hold=2;applySize()}
 if(Q.mode!=="auto")Q.lv={low:0,medium:2,high:4}[Q.mode]??2;
 export function applySize(){if(!renderer)return;const q=LV[Q.lv],w=innerWidth,h=innerHeight;let pr=Math.min(devicePixelRatio||1,2)*Math.min(1,q.pr);if(q.pr>1)pr=Math.min(devicePixelRatio||1,q.pr);const cap=Math.sqrt(3.2e6/(w*h));renderer.setPixelRatio(Math.min(pr,cap));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();sun.castShadow=q.sh>0;if(q.sh&&sun.shadow.mapSize.x!==q.sh){sun.shadow.mapSize.set(q.sh,q.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}setFilm(q.film);viewShift(shift)}
-function govern(dt){Q._t+=dt;Q._n++;if(Q._t<1)return;Q.fps=Q._n/Q._t;Q._t=Q._n=0;if(Q.mode!=="auto"||document.hidden)return;if(Q._hold>0){Q._hold--;return}if(Q.fps<42){if(++Q._bad>=2&&Q.lv>0){Q.lv--;Q._bad=0;Q._good=-20;Q._hold=2;applySize()}}else{Q._bad=0;if(Q.fps>57&&++Q._good>=8&&Q.lv<4){Q.lv++;Q._good=0;Q._hold=2;applySize()}}}
+function govern(dt){Q._t+=dt;Q._n++;if(Q._t<1)return;Q.fps=Q._n/Q._t;Q._t=Q._n=0;if(Q.mode!=="auto"||document.hidden)return;if(Q._hold>0){Q._hold--;return}if(Q.fps<42){if(++Q._bad>=2&&Q.lv>0){Q.lv--;Q._bad=0;Q._good=-20;Q._hold=2;applySize()}}else{Q._bad=0;if(taker)return;if(Q.fps>57&&++Q._good>=8&&Q.lv<4){Q.lv++;Q._good=0;Q._hold=2;applySize()}}}
 
 /* ---------- people ---------- */
 const charU=()=>({uAmb:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector3(.5,.5,.5))},uKey:{value:.9}});
@@ -176,7 +176,9 @@ function air(dt,t){tickMood(t);const was=day;if(day<0)day=dayT;else if(S.inside>
 
 export let time=0;const clock={l:0};const tmp=new THREE.Vector3();
 let rafOn=0;export function startLoop(cb){if(rafOn)return;rafOn=1;const f=now=>{requestAnimationFrame(f);const dt=Math.min(.05,Math.max(0,(now-clock.l)/1000));clock.l=now;if(document.hidden)return;frame(dt,cb);govern(dt||.016)};clock.l=performance.now();requestAnimationFrame(f)}
-function frame(dt,cb){time+=dt;const t=time;
+/** Hand the whole picture to another scene (js/dream.js) and take it back with null. */
+let taker=null;export const take=f=>{taker=f;snap=1;if(shift)viewShift(0)},taken=()=>!!taker;
+function frame(dt,cb){time+=dt;const t=time;if(taker){taker(dt,t);return}
  if(hero){const free=!S.ov&&!S.trans&&!shot;const kx=(keys.d?1:0)-(keys.a?1:0),kf=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(shot&&shot.skip&&shot.t>.4&&(kx||kf||Math.hypot(joy.x,joy.y)>.3))endShot();const turn=free?(keys.arrowleft?1:0)-(keys.arrowright?1:0):0;let sx=free?kx+joy.x:0,fz=free?kf-joy.y:0;const il=Math.hypot(sx,fz);if(il>1){sx/=il;fz/=il}if(il>.2)used.move=1;
   const hand=il>.05;if(hand||!free)path=null;const run=hand?(keys.shift&&(kx||kf))||joy.run:path&&(path.run||keys.shift),mv=run?(S.inside>=0?RUN_IN:RUN):S.inside>=0?WALK:STRIDE;if(run&&hero.speed>3)used.run+=dt;
   // where to: from the keys or stick relative to the view, or along a clicked route
