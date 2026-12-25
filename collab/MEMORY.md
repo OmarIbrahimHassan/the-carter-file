@@ -50,6 +50,7 @@ _Read this instead of re-reading code. Add a line when you learn something that 
 - Furniture and walls need a new bake.
 
 ## Gotchas
+- `body.big` means Large text. Never write a bare `.big` rule in the CSS; check panels with Large text on before a release.
 - Keyboard: letter keys are read with `keyOf(e)` (physical `e.code`), so WASD/E/C work on Arabic layouts. Use `keyOf(e)` for any new letter shortcut, never `e.key` alone. Taken: WASD, E, C, F, N, P, H, B, arrows, Shift, Esc.
 - Antigravity can't drive Chrome on this Mac yet (macOS blocks DevToolsActivePort, EPERM), so live preview checks are done by Claude through Claude in Chrome. Claude reads player position by wrapping `THREE.Object3D.prototype.lookAt` (camera target ≈ hero) and simulates keys with `dispatchEvent(new KeyboardEvent(...))`.
 - On Vercel preview URLs the Vercel toolbar throws `d.closest is not a function` on synthetic key events: not a game error, not on production.

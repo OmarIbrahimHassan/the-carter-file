@@ -3,7 +3,7 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-25 · by Claude
-**Version live:** 2.0.0 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
+**Version live:** 2.0.1 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on the game:** claude · 3.0 "Inside the case" preview on `claude/first-five-minutes` · 2026-12-25
 
@@ -17,7 +17,7 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - Shared notes refreshed for the new structure, and the laptop folder updated from 0.5.0 to this version.
 
 ## Waiting on
-- **Omar:** play the 3.0 preview and say whether to go on with Rooms 2 to 5 and the showdown.
+- **Omar:** said the 3.0 preview is good as a start (2026-12-25). Still to decide: whether Claude goes on with the world of Room 2, and when 3.0 goes live.
 - **Omar:** show 2.0 to R&C and bring back their changes (R-35). They also need to approve the new conversations in `js/story.js`, which are already live.
 - **Omar:** finish one full run on 2.0 on the live address and check it shows as Finished in `/admin` (no run since 1.0 has been finished yet); try a phone and a low-end laptop (R-28).
 - **Omar:** send Claude the R&C admin emails after creating their users; confirm public sign-up is off.

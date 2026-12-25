@@ -9,6 +9,9 @@ _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — min
 - New sound and music that follow the speed of the flight. All drawn and played by code.
 - Nothing here changes the score, the saved results or the case wording.
 
+## 2.0.1 · 2026-12-25
+- Fixed: with Text size set to Large, the text in every panel and the Close button grew to 60 pixels (since 1.0). Large text is now 16% bigger, as intended.
+
 ## 2.0.0 · 2026-12-24
 - **Picture:** contact shadows, a soft glow round lights, a colour mood per place, and a blurred background while you look closely at a clue or talk to someone. The player now stands to the left, so they no longer cover what they walk towards. Slow computers drop these effects by themselves.
 - **Weather and time of day:** each room has its own sky: morning, golden evening, rain on the glass, sunset. The lobby and corridor get later as the case goes on. The city is drawn by code, so its picture file is gone.
