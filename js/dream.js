@@ -67,7 +67,7 @@ function build(){if(W)return W;W={scene:new THREE.Scene(),cam:new THREE.Perspect
  const dome=W.dome=add(new THREE.SphereGeometry(1200,40,24),shader(`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,`varying vec3 d;${SKY}
 void main(){vec3 q=normalize(d);vec3 c=air(q);float day=smoothstep(.80,1.,uP);vec2 a=vec2(atan(q.x,-q.z),q.y);
  float nb=fb(a*vec2(2.2,4.)+vec2(uT*.006,0.))*fb(a*vec2(4.6,7.)+3.);c+=mix(mix(vec3(.55,.03,.10),vec3(.04,.12,.55),smoothstep(.13,.34,uP)*(1.-smoothstep(.54,.72,uP))),vec3(.30,.05,.42),fb(a*3.))*smoothstep(.20,.52,nb)*.75*smoothstep(-.05,.35,q.y)*(1.-day);
- vec2 g=a*vec2(70.,80.),i=floor(g);float r=h1(i),l=length(fract(g)-.5-(vec2(h1(i+3.),h1(i+7.))-.5)*.6);c+=vec3(1.,.86,.88)*step(.90,r)*smoothstep(.13,.02,l)*(.45+.55*sin(uT*(1.+r*3.)+r*90.))*smoothstep(.02,.3,q.y)*(1.-day)*1.5;
+ vec2 g=a*vec2(70.,80.),i=floor(g);float r=h1(i),l=length(fract(g)-.5-(vec2(h1(i+3.),h1(i+7.))-.5)*.6);c+=vec3(1.,.86,.88)*step(.90,r)*smoothstep(.13,.02,l)*(.55+.45*sin(uT*(1.+r*3.)+r*90.))*smoothstep(.02,.3,q.y)*(1.-day)*1.5;
  // the sun: a hard red disc at night, a warm one at dawn
  vec3 S=normalize(vec3(0.,${SUNY},-1.));float s=acos(clamp(dot(q,S),-1.,1.)),R=mix(.115,.085,day),e=fwidth(s)*1.5;float cut=mix(step(.32,fract((q.y-S.y)*62.+uT*.12))*step(q.y,S.y)+step(S.y,q.y),1.,day);c=mix(c,mix(vec3(1.5,.10,.09),vec3(1.9,1.35,.8),day),smoothstep(R+e,R-e,s)*max(cut,.12));
  gl_FragColor=vec4(c,1.);${END}`,{},{side:THREE.BackSide,depthWrite:false}));dome.renderOrder=-10;
@@ -85,7 +85,7 @@ void main(){float sd=abs(s.w);vec2 f=abs(n.x)>.5?vec2(v.x*s.z,v.y*s.y):vec2(v.x*
  // the red strings
  W.cord={uR:{value:LEN*2},uK:{value:1},uH:{value:0}};const cord=shader(`${WV}attribute float aS;varying float q;varying float f;void main(){q=aS;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;vec3 e=normalize(cameraPosition-w);f=abs(dot(e,normalize(mat3(modelMatrix)*normal)));gl_Position=projectionMatrix*viewMatrix*p;}`,`${WV}varying float q,f;uniform float uR,uK,uH;${SKY}
 void main(){float cd=distance(w,uCam);if(q>uR||cd<5.*fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)+1.2)discard;float p=pow(.5+.5*sin(q*.16-uT*7.),10.)+pow(.5+.5*sin(q*.05-uT*3.1),24.)*1.5;float hd=smoothstep(3.,0.,uR-q);vec3 c=vec3(.95,.018,.022)*(.45+.85*f)+vec3(2.2,.35,.26)*(p*.5+hd)*f;gl_FragColor=vec4(fogged(c*uK,w,.0021),1.);${END}`,W.cord);W.cordM=cord;
- for(let k=0;k<3;k++){const pts=[],ph=k*2.094,t=V(0,0,0),p=V(0,0,0),sx=V(0,0,0),up=V(0,0,0);for(let i=0;i<=230;i++){const s=16+(LEN-120)*i/230;at(s,p,t);sideOf(t,sx);up.crossVectors(sx,t);const r=(5.2+2.6*Math.sin(s*.011+k))*Math.min(1,i/14)*(1-.93*ss(LEN-330,LEN-200,s)),a=ph+s*.017;pts.push(p.clone().addScaledVector(sx,Math.cos(a)*r).addScaledVector(up,Math.sin(a)*r-.4))}
+ for(let k=0;k<3;k++){const pts=[],ph=k*2.094,t=V(0,0,0),p=V(0,0,0),sx=V(0,0,0),up=V(0,0,0);for(let i=0;i<=230;i++){const s=16+(LEN-120)*i/230;at(s,p,t);sideOf(t,sx);up.crossVectors(sx,t);const r=(5.2+2.6*Math.sin(s*.011+k))*Math.min(1,i/14)*(1-.66*ss(LEN-330,LEN-200,s)),a=ph+s*.017;pts.push(p.clone().addScaledVector(sx,Math.cos(a)*r).addScaledVector(up,Math.sin(a)*r-.4))}
   add(tube(pts,.085+.03*k,900,16,LEN-104),cord)}
  // a web of thin strings between the towers
  {const p=[],q=[];for(let i=0;i<420;i++){const f=.10+R()*.72,a=SM[(f*NS)|0],s=R()<.5?-1:1,b=SM[Math.min(NS,((f+.02+R()*.05)*NS)|0)];const A=[a.x+s*(9+R()*30),a.y+(R()-.4)*46,a.z],B=[b.x-s*(9+R()*34)*(R()<.6?-1:1),b.y+(R()-.3)*50,b.z];if(Math.abs(A[1]-a.y)<7&&Math.abs(B[1]-b.y)<7)continue;p.push(...A,...B);const e=R();q.push(e,e+.0001)}
@@ -246,7 +246,7 @@ let prep=null;export function prepare(){return prep||(prep=(async()=>{build();sh
 const compile=()=>{W.scene.add(P.sun,P.sun.target);try{P.renderer.compile(W.scene,W.cam)}catch(_){}if(!D)P.scene.add(P.sun,P.sun.target)};
 export const warm=()=>{build();compile()};
 
-export async function breakthrough({again=0}={}){const calm=P.REDUCED;await P.ready("r1");shatter();await david();const keepDim=room.Z.u.uDim.value;const pts=links();clearReal();enter();const d=D,h=P.hero,r=room,c=W.cam;SFX.dream(1);SFX.energy(0);
+export async function breakthrough({again=0}={}){const calm=P.REDUCED;await P.ready("r1");await prepare();const keepDim=room.Z.u.uDim.value;const pts=links();clearReal();enter();const d=D,h=P.hero,r=room,c=W.cam;SFX.dream(1);SFX.energy(0);
  const hx=OX,hz=OZ+2.35;h.root.visible=true;h.root.position.set(hx,0,hz);h.root.rotation.set(0,PI,0);h.play("idle",{fade:.2});h.look=null;r.g.visible=true;r.u.uB.value=0;r.u.uJ.value=0;r.u.uBo.value.set(hx,1.4,hz);c.up.set(0,1,0);uP.value=0;W.paper.uA.value=0;W.streak.uF.value=0;W.cord.uR.value=0;d.fov=50;
  let jump=0;d.skip=()=>{jump=1;d.run=null;d.slow=0};
  const cords=[];const cen=pts.length>1?pts:[V(21.6,1.58,-7.8),V(19.4,.79,-3.4),V(25.9,1.62,-2.6),V(14.2,1.5,-5)];cen.forEach(p=>{const l=5,u={value:0};const m=new THREE.Mesh(tube(sag(p,V(hx,1.25,hz)),.012,60,0,l),RS(u));m.frustumCulled=false;W.scene.add(m);cords.push({m,u,l})});

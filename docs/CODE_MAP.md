@@ -15,6 +15,7 @@ _One file per job. Search for the names below; most files are short. `admin.html
 | `js/play.js` | Renderer, adaptive quality (`Q`), player movement, collision (`ok`, `BLOCKS`), camera, colleagues (`CAST`), what can be used and from where (`REACH`, `LOOK`), camera focus on a clue (`focusOn`) |
 | `js/people.js` | Animated people: blending idle, walk and run, blinking, gaze, smile, lip movement |
 | `js/story.js` | **Everything colleagues and David say in person** (`LINES`, `DAVID`), names of colleagues (`WHO`), badge texts. Edit here only |
+| `js/dream.js` | "Inside the case": the opening, breaking a room apart (`shatter`), the flight (`PTS` is the route, `G1` where the evidence hangs, `SPARK`), the scene with David (`facing`), red strings in Room 1 (`tick`). Wording is `DREAM` in `js/story.js` |
 | `js/casefile.js` | The case board (`board`) and the badges (`badgesOf`, `badgesHTML`) |
 | `js/film.js` | The picture effects: contact shadows, glow, colour per place (`MOOD`), background blur. `setFilm(0/1/2)` follows the quality level |
 | `js/mood.js` | Sky and city per place (`SKY`), rain, dust, light beams, evening in lobby and corridor |

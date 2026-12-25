@@ -170,3 +170,9 @@ Consequences: About 50 lines of new dialogue need R&C approval (all in `js/story
 Context: Omar will show the prototype to R&C and bring back changes to the story, questions or steps. He hopes the game becomes something that can be adapted to any team's request, in story and in 3D design.
 Decision: New work should move case-specific text and settings out of the code, not add more. How far to go (R-34) is planned after R&C's first round, because their changes show what really needs to be easy to change.
 Consequences: See "What is fixed to this case today" in MEMORY.
+
+## D-027 · The wow comes first: half the game happens "inside the case"
+2026-12-25 · preview, waiting for Omar · Omar
+Context: Most staff are Gen Z. For the prototype Omar wants people to be impressed as much as possible; details of the game come later.
+Decision: Each risk gets an impossible world that opens when its room is solved. First built: the opening and the world of Room 1 (`js/dream.js`). It happens only in the player's head and says so, because in real life you report a colleague and do not confront him. Never scored, always possible to skip.
+Consequences: If Omar likes it, Rooms 2 to 5 get their own worlds and the end gets a showdown (R-36). New wording is in `DREAM` in `js/story.js`.

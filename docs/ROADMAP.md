@@ -5,6 +5,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 ## Now
 | ID | Item | Who | Status |
 |---|---|---|---|
+| R-36 | "Inside the case": opening, Room 1 breaking apart, flight, David (D-027). Then worlds for Rooms 2 to 5 and the final showdown | C | first part built, waiting for Omar on the preview |
 | R-35 | R&C feedback on the prototype: story, questions, steps | O + R&C, then C | waiting. Omar shows them 2.0 and brings the changes |
 | R-28 | Test 2.0 on a real phone and on a low-end office laptop | O + C | todo. Touch controls are built but not tried on a device |
 
@@ -19,6 +20,7 @@ _Claude keeps this ordered. IDs never change. Who: C = Claude (small), AG = Anti
 | R-19 | LMS package (SCORM) | AG | Only if R&C moves to an LMS; staff open a link today (D-011) |
 
 ## Needs R&C review (D-007)
+- **3.0 preview:** the wording in `DREAM` in `js/story.js`, above all David's three invented excuses, "He never told anyone.", and the note "You wouldn't confront a colleague like this. In real life, you report it."
 - **2.0, new wording:** everything in `js/story.js`: about 20 short conversations with colleagues and David, and the badge texts. Unscored, no answers given.
 - 2.0: David confronts the player in person ("I heard you didn't take the envelope"). Check that this pressure is acceptable, and whether a line about protection from retaliation should follow it.
 - 2.0: labels on the case board ("Brother and sister", "Dinner and a gift, EGP 6,500", "EGP 3,000 in cash", "Supplies both companies", "The call on 2 April") and "What should have happened" in the closing film. The facts and actions themselves are unchanged.

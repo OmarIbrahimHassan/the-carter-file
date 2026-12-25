@@ -2,6 +2,12 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
+## 3.0.0 preview · 2026-12-25 (not merged)
+- **Inside the case.** The game now opens with a ten-second fall through a city tied together with red string. In Room 1 every clue throws a string to the one before. When the room is solved it breaks apart around the player, who then flies along the strings through the evidence, sees David's and Sara's faces join into one, and lands in front of David to break his three excuses with the evidence. Then the room puts itself back together and the case board opens as before.
+- Mouse, keys or touch steer the flight, it flies itself if nobody steers, and it can be repeated from the menu. Every part has a Skip button, and people who asked their computer for less motion only get the scene with David.
+- New sound and music that follow the speed of the flight. All drawn and played by code.
+- Nothing here changes the score, the saved results or the case wording.
+
 ## 2.0.0 · 2026-12-24
 - **Picture:** contact shadows, a soft glow round lights, a colour mood per place, and a blurred background while you look closely at a clue or talk to someone. The player now stands to the left, so they no longer cover what they walk towards. Slow computers drop these effects by themselves.
 - **Weather and time of day:** each room has its own sky: morning, golden evening, rain on the glass, sunset. The lobby and corridor get later as the case goes on. The city is drawn by code, so its picture file is gone.

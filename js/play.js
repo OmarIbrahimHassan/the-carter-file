@@ -41,7 +41,7 @@ export const Q={mode:"auto",lv:2,fps:60,_t:0,_n:0,_hold:3,_bad:0,_good:0};try{Q.
 export function setQuality(m){Q.mode=m;try{localStorage.setItem("cc-quality",m)}catch(_){}Q.lv={low:0,medium:2,high:4}[m]??2;Q._hold=2;applySize()}
 if(Q.mode!=="auto")Q.lv={low:0,medium:2,high:4}[Q.mode]??2;
 export function applySize(){if(!renderer)return;const q=LV[Q.lv],w=innerWidth,h=innerHeight;let pr=Math.min(devicePixelRatio||1,2)*Math.min(1,q.pr);if(q.pr>1)pr=Math.min(devicePixelRatio||1,q.pr);const cap=Math.sqrt(3.2e6/(w*h));renderer.setPixelRatio(Math.min(pr,cap));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();sun.castShadow=q.sh>0;if(q.sh&&sun.shadow.mapSize.x!==q.sh){sun.shadow.mapSize.set(q.sh,q.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}setFilm(q.film);viewShift(shift)}
-function govern(dt){Q._t+=dt;Q._n++;if(Q._t<1)return;Q.fps=Q._n/Q._t;Q._t=Q._n=0;if(Q.mode!=="auto"||document.hidden)return;if(Q._hold>0){Q._hold--;return}if(Q.fps<42){if(++Q._bad>=2&&Q.lv>0){Q.lv--;Q._bad=0;Q._good=-20;Q._hold=2;applySize()}}else{Q._bad=0;if(Q.fps>57&&++Q._good>=8&&Q.lv<4){Q.lv++;Q._good=0;Q._hold=2;applySize()}}}
+function govern(dt){Q._t+=dt;Q._n++;if(Q._t<1)return;Q.fps=Q._n/Q._t;Q._t=Q._n=0;if(Q.mode!=="auto"||document.hidden)return;if(Q._hold>0){Q._hold--;return}if(Q.fps<42){if(++Q._bad>=2&&Q.lv>0){Q.lv--;Q._bad=0;Q._good=-20;Q._hold=2;applySize()}}else{Q._bad=0;if(taker)return;if(Q.fps>57&&++Q._good>=8&&Q.lv<4){Q.lv++;Q._good=0;Q._hold=2;applySize()}}}
 
 /* ---------- people ---------- */
 const charU=()=>({uAmb:{value:[0,1,2,3,4,5].map(()=>new THREE.Vector3(.5,.5,.5))},uKey:{value:.9}});
