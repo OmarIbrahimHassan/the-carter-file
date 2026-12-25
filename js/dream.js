@@ -197,25 +197,29 @@ function body(p,dt,fly,boost,t,loose=0,squat=0){if(p._sv)for(const n of LIMB){co
   if(squat>.01&&fly<.1){const w=s>0;tx=mix(tx,w?.22:.16,squat);ty=mix(ty,w?-.36:-.80,squat);tz=mix(tz,w?.90:.42,squat);cx=mix(cx,.04,squat);cy=mix(cy,w?-1:-.52,squat);cz=mix(cz,w?-.12:-.86,squat)}
   aim(p,L+"Thigh",tx*s+sw,ty,tz,k);aim(p,L+"Calf",cx*s+sw2,cy,cz,k);const toe=k*(1-squat)*.85;aim(p,L+"Foot",.05*s+sw2*.8,-1,mix(.34,.20,fly)-.10*b,toe)}}
 
+/** Any other movement: the captured walk or run first, then fn(k) bends what it wants with aim and bend. */
+function rig(p,dt,speed,fn){if(p._sv)for(const n of LIMB){const b=p.bones[n];if(b)b.quaternion.copy(p._sv[n])}p.speed=speed;p.update(dt);p._sv=p._sv||{};for(const n of LIMB){const b=p.bones[n];if(b)(p._sv[n]=p._sv[n]||new THREE.Quaternion()).copy(b.quaternion)}if(!fn)return;p.root.updateMatrixWorld(true);p.root.getWorldQuaternion(qr);fn()}
+
 /* ---------- start and end ---------- */
 let heroHome=null;const was={p:V(0,0,0),y:0};
-function enter(){build();heroHome=P.hero.root.parent;was.p.copy(P.hero.root.position);was.y=P.hero.root.rotation.y;W.scene.add(P.sun,P.sun.target,P.hero.root);document.body.classList.add("dreaming");box().className="on";for(const [n,f] of EV)addEventListener(n,f);
- D={now:0,t:0,ts:1,off:0,end:0,fly:0,shake:0,fov:58,u:0};gate.forEach(g=>{g.hit=0;g.t=0;g.m.u.uB.value=0;g.m.visible=g.r.visible=true});SPARK.forEach((s,i)=>{s.on=1;W.sparkA.array[i*4+3]=0});W.sparkA.needsUpdate=true;W.isleU.uB.value=0;W.L.u.uB.value=W.Rr.u.uB.value=0;W.L.visible=W.Rr.visible=true;W.join=0;W.ring.visible=false;W.trail.forEach(t=>{t.h.length=0;t.u.uA.value=0});inp.t=9;inp.boost=inp.spin=inp.ptr=0;inp.x=inp.y=0;for(const k in K)K[k]=0;halves(0);P.take(frame)}
-function leave(){D&&(D.off=1);drain();P.take(null);const h=P.hero;(heroHome||P.scene).add(h.root);if(h._sv){for(const n of LIMB){const b=h.bones[n];if(b)b.quaternion.copy(h._sv[n])}h._sv=null}h.root.scale.setScalar(1);h.look=null;h.root.visible=true;P.scene.add(P.sun,P.sun.target);P.place(was.p.x,was.p.z,was.y); // always back where they stood
+export function enter(w){build();if(!w)w=W;heroHome=P.hero.root.parent;was.p.copy(P.hero.root.position);was.y=P.hero.root.rotation.y;w.scene.add(P.sun,P.sun.target,P.hero.root);P.hero.fi=P.hero.fs=null;document.body.classList.add("dreaming");box().className="on";for(const [n,f] of EV)addEventListener(n,f);
+ D={now:0,t:0,ts:1,off:0,end:0,fly:0,shake:0,fov:58,u:0,w};inp.t=9;inp.boost=inp.spin=inp.ptr=0;inp.x=inp.y=0;for(const k in K)K[k]=0;if(w===W)fresh1();P.take(frame);return D}
+function fresh1(){gate.forEach(g=>{g.hit=0;g.t=0;g.m.u.uB.value=0;g.m.visible=g.r.visible=true});SPARK.forEach((s,i)=>{s.on=1;W.sparkA.array[i*4+3]=0});W.sparkA.needsUpdate=true;W.isleU.uB.value=0;W.L.u.uB.value=W.Rr.u.uB.value=0;W.L.visible=W.Rr.visible=true;W.join=0;W.ring.visible=false;W.trail.forEach(t=>{t.h.length=0;t.u.uA.value=0});halves(0)}
+export function leave(){D&&(D.off=1);D&&D.w.out&&D.w.out();drain();P.take(null);const h=P.hero;(heroHome||P.scene).add(h.root);if(h._sv){for(const n of LIMB){const b=h.bones[n];if(b)b.quaternion.copy(h._sv[n])}h._sv=null}h.root.scale.setScalar(1);h.look=null;h.root.visible=true;P.scene.add(P.sun,P.sun.target);P.place(was.p.x,was.p.z,was.y); // always back where they stood
  if(room)room.g.visible=false;if(dav)dav.root.visible=false;filmFx(0,0);SFX.wind(0);document.body.classList.remove("dreaming");box().className="";box().querySelector(".dtalk").innerHTML="";cap("");for(const [n,f] of EV)removeEventListener(n,f);D=null}
 const halves=k=>{const e=k*k*k,o=mix(74,0,e);W.L.position.set(OX-o,W.FY,W.FZ-(1-e)*26);W.Rr.position.set(OX+o,W.FY+(1-e)*14,W.FZ-(1-e)*26);W.L.rotation.set(0,(1-e)*.75,(1-e)*.16);W.Rr.rotation.set(0,-(1-e)*.75,-(1-e)*.13)};
 
 /* ---------- every frame ---------- */
 const cs=V(0,0,0),cu=V(0,0,0),cp=V(0,0,0),cl=V(0,0,0),tv=V(0,0,0),tt=V(0,0,0),sv=V(0,0,0),uv=V(0,0,0),pv=V(0,0,0),m4=new THREE.Matrix4();
-function frame(raw,_t){if(!D)return;D.ts=damp(D.ts,D.slow||1,D.slow?14:4,raw);const dt=raw*D.ts;D.now+=raw;D.t+=dt;uT.value+=dt;const c=W.cam;if(Math.abs(c.aspect-innerWidth/innerHeight)>.001){c.aspect=innerWidth/innerHeight}
+function frame(raw,_t){if(!D)return;D.ts=damp(D.ts,D.slow||1,D.slow?14:4,raw);const dt=raw*D.ts;D.now+=raw;D.t+=dt;uT.value+=dt;const c=D.w.cam;if(Math.abs(c.aspect-innerWidth/innerHeight)>.001){c.aspect=innerWidth/innerHeight}
  if(D.run)D.run(dt,raw);if(!D)return;
  // camera shake
  if(D.shake>.001){D.shake=damp(D.shake,0,3.4,raw);const s=D.shake,t=D.now*38;c.position.x+=Math.sin(t*1.1)*s*.16;c.position.y+=Math.sin(t*1.7+1)*s*.16;c.rotateZ(Math.sin(t*.9)*s*.012)}
- const fv=D.fov*(innerWidth<innerHeight?1.25:1);if(Math.abs(c.fov-fv)>.01||1){c.fov=fv;c.updateProjectionMatrix()}c.updateMatrixWorld(true);uCam.value.copy(c.position);W.dome.position.copy(c.position);W.sea.position.x=c.position.x;W.sea.position.z=c.position.z;
+ const fv=D.fov*(innerWidth<innerHeight?1.25:1);if(Math.abs(c.fov-fv)>.01||1){c.fov=fv;c.updateProjectionMatrix()}c.updateMatrixWorld(true);uCam.value.copy(c.position);D.w.dome.position.copy(c.position);D.w.sea.position.x=c.position.x;D.w.sea.position.z=c.position.z;
  const h=P.hero;P.sun.position.set(h.root.position.x+2.4,h.root.position.y+7,h.root.position.z-3.2);P.sun.target.position.copy(h.root.position);P.sun.target.updateMatrixWorld();
- for(const g of gate)if(g.hit&&g.t<3){g.t+=dt;g.m.u.uB.value=g.t*7;if(g.t>2)g.m.visible=false}
- if(W.ring.visible){W.rt+=dt;W.ring.scale.setScalar(6+W.rt*170);W.ring.material.uniforms.uA.value=Math.max(0,1-W.rt/.9);if(W.rt>1)W.ring.visible=false}
- mood(D.mood||"dream");renderFilm(W.scene,c,raw,D.now,D.blur||0,D.foc||6);if(D)drain()}
+ if(D.w===W){for(const g of gate)if(g.hit&&g.t<3){g.t+=dt;g.m.u.uB.value=g.t*7;if(g.t>2)g.m.visible=false}
+ if(W.ring.visible){W.rt+=dt;W.ring.scale.setScalar(6+W.rt*170);W.ring.material.uniforms.uA.value=Math.max(0,1-W.rt/.9);if(W.rt>1)W.ring.visible=false}}
+ mood(D.mood||"dream");renderFilm(D.w.scene,c,raw,D.now,D.blur||0,D.foc||6);if(D)drain()}
 
 /* ---------- flying ---------- */
 const F={};
@@ -274,7 +278,7 @@ async function david(){if(dav)return dav;const u=P.charU();const p=await P.makeP
 /** Prepare quietly while the player searches Room 1, so nothing stutters later. */
 let prep=null;export function prepare(){return prep||(prep=(async()=>{build();shatter();await david();const c=W.cam;c.position.set(OX,3,OZ);const on=[];W.scene.traverse(o=>{if(!o.visible){on.push(o);o.visible=true}});compile();on.forEach(o=>o.visible=false)})())}
 /* the light has to be there while compiling, or everything is compiled a second time later */
-const compile=()=>{W.scene.add(P.sun,P.sun.target);try{P.renderer.compile(W.scene,W.cam)}catch(_){}if(!D)P.scene.add(P.sun,P.sun.target)};
+const compile=(w=W)=>{w.scene.add(P.sun,P.sun.target);try{P.renderer.compile(w.scene,w.cam)}catch(_){}if(!D)P.scene.add(P.sun,P.sun.target)};
 export const warm=()=>{build();compile()};
 
 export async function breakthrough({again=0}={}){const calm=P.REDUCED;await P.ready("r1");await prepare();const keepDim=room.Z.u.uDim.value;const pts=links();clearReal();enter();const d=D,h=P.hero,r=room,c=W.cam;SFX.dream(1);SFX.energy(0);
@@ -326,3 +330,7 @@ async function facing(d,rate){const h=P.hero,p=dav,c=W.cam,B=box(),tk=B.querySel
   d.talk=1;wait(.45).then(()=>{if(D===d&&!out&&pick==null)draw()});wait(L.say.length*.055+.5).then(()=>p.talk=0);await until(()=>out||pick!=null);d.talk=0;if(!out){cap(L.hit,"","low");const e=d.now+1.9;await until(()=>out||d.now>e);cap("")}}
  tk.classList.remove("on");tk.innerHTML="";if(!out&&D===d){step=4;const e0=d.now;SFX.energy(1);SFX.stab();cap(DREAM.end[0],DREAM.end[1],"low long");await until(()=>out||d.now>e0+4.8)}cap("");signs.forEach(m=>{W.scene.remove(m);m.geometry.dispose()});d.crk=null}
 export const active=()=>!!D;
+/** Something went wrong in a world: put everything back so the game can go on. */
+export function abort(){try{if(D)leave()}catch(e){console.error("[dream]",e)}P.take(null);document.body.classList.remove("dreaming");const b=$("#dream");if(b)b.className=""}
+/** What the other worlds (js/gifts.js) are built with. */
+export const kit={V,PI,clamp,damp,mix,ss,uT,uP,uCam,shader,inst,shardGeo,nz,spring,sp0,aim,bend,body,rig,rnd:R,wait,until,cap,veil,flash,box,K,inp,compile,lightUp,COARSE,cur:()=>D};

@@ -33,6 +33,11 @@ export const SFX=(()=>{let ac=null,master=null,amb=null,muted=store("cc-mute","0
  let en=0;THEMES.d={bpm:124,chords:[[45,"m"],[41,"M"],[48,"M"],[43,"M"]],play(s,c,t,b){const n=tones(c),hi=tones(c,24).concat(tones(c,12)[1],tones(c,36)[0]);if(s===0){I.pad(tones(c,12),t,b*17,.014+.010*en);osc("sawtooth",m2f(c[0]-24),t,.02,b*16,.05*(.3+en),240+900*en)}
   if(en>.12&&s%4===0)I.kick(t,.30*Math.min(1,.4+en));else if(en<=.12&&(s===0||s===3))I.kick(t,.26);if(en>.2&&s%2===0)osc("sawtooth",m2f(c[0]-(s%4===0?24:12)),t,.004,b*1.5,.075,300+1500*en);if(en>.3)osc("square",m2f(hi[(s*3+(s>>2))%hi.length]),t,.003,b*1.6,.018+.014*en,1200+3600*en);
   if(en>.38&&s%4===2)I.hat(t,.05,7000,.06);if(en>.55){if(s%8===4){I.hat(t,.13,1600,.14);osc("triangle",190,t,.002,.09,.10)}if(s%2===1)I.hat(t,.018)}if(en>.72&&(s===0||s===6||s===12))[0,7,12].forEach(k=>osc("sawtooth",m2f(c[0]+24+k),t,.01,b*5,.018,2600))}};
+ /* the city of gifts: a music box at a party. dk (0 to 1) bends it out of tune and lets the bass take over */
+ let dk=0;THEMES.g={bpm:132,chords:[[60,"M"],[57,"m"],[65,"M"],[55,"M"]],play(s,c,t,b){const n=tones(c,12),f=m=>m2f(m)*(1-dk*.03*(1+Math.sin(t*2.3))),M=[0,2,1,2,3,2,1,2];const top=[...n,n[0]+12];
+  if(s%2===0){const m=top[M[(s/2)%8]%top.length];osc("sine",f(m+12),t,.003,.5,.050-.018*dk);osc("sine",f(m+12)*3.01,t,.002,.12,.010);if(dk<.6)osc("triangle",f(m),t,.004,.18,.022)}
+  if(s===0||s===8)I.bass(c[0]-24-(dk>.5?1:0),t,b*6,.12+.05*dk);if(s===4||s===12){n.forEach(m=>osc("triangle",f(m-12),t,.004,.14,.018*(1-dk*.5),1800))}
+  if(en>.3&&s%4===0)I.kick(t,.24);if(en>.45&&s%4===2)I.hat(t,.045,8000,.05);if(en>.6&&s%8===4)I.hat(t,.12,1700,.13);if(en>.75&&s%2===1)I.hat(t,.016);if(dk>.35&&s===0)[0,1,6].forEach(k=>osc("sawtooth",m2f(c[0]-24+k),t,.3,b*15,.030*dk,420))}};
  let wd=null;function wind(v){if(!ac)return;if(!wd){if(!v)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf();s.loop=true;f.type="bandpass";f.Q.value=.6;g.gain.value=0;s.connect(f);f.connect(g);g.connect(master);s.start();wd={f,g}}wd.g.gain.setTargetAtTime(v*.085,now(),.12);wd.f.frequency.setTargetAtTime(300+1500*v,now(),.15)}
  function startMusic(){mus.bus=ac.createGain();mus.bus.gain.value=0;mus.bus.connect(master);mus.theme=THEMES[-1];mus.next=now()+.1;mus.bus.gain.linearRampToValueAtTime(mvol,now()+2.5);setInterval(sched,40)}
  function sched(){if(!ac||!mus.theme)return;const th=mus.theme,sp=60/th.bpm/4;if(mus.next<now()-.5)mus.next=now()+.05;
@@ -62,6 +67,12 @@ export const SFX=(()=>{let ac=null,master=null,amb=null,muted=store("cc-mute","0
    [1.9,2.15,2.4,2.65,2.9].forEach(d=>tone(1760,.12,"square",.02,null,d))},
   fanfare(){noise(.2,.25,200,1,80);tone(70,.35,"sine",.25,45);[392,523.3,659.3,784,1046.5].forEach((f,k)=>tone(f,.7,"triangle",.09,null,.25+k*.11))},
   amb(i){setAmb(i);rain(i===2)},
+  gifts(){setAmb("g");rain(0)},dark(v){dk=Math.max(0,Math.min(1,v))},
+  gift(n){const S=[0,2,4,7,9,12,14,16,19,21,24],f=440*Math.pow(2,(72+S[Math.min(n,99)%S.length]-69)/12);tone(f,.30,"triangle",.07);tone(f*2,.4,"sine",.03,null,.02);noise(.07,.05,5200,.8,2500)},
+  snip(){noise(.05,.20,6500,1,2500,0,"highpass");tone(2300,.05,"square",.03,900);tone(196,.55,"triangle",.13,92,.02);tone(392,.3,"sine",.05,180,.02)},
+  creak(){for(let i=0;i<7;i++)tone(120+Math.random()*60,.16,"sawtooth",.022,95+Math.random()*50,i*.19+Math.random()*.07)},
+  lid(){noise(.5,.20,400,.8,2600,0,"bandpass");tone(150,.4,"sine",.22,320);[523,659,784,1047,1319].forEach((f,k)=>tone(f,.6,"triangle",.045,null,.18+k*.06))},
+  whizz(){tone(1500,.6,"sine",.022,420);noise(.45,.03,2600,1.2,700,0,"bandpass")},
   dream(){setAmb("d");rain(0)},energy(v){en=v},wind(v){wind(v)},
   heart(){tone(58,.22,"sine",.5,38);tone(52,.26,"sine",.4,34,.19)},
   string(){tone(330,.9,"triangle",.05,334);tone(660,.6,"sine",.025,null,.02);tone(55,.5,"sine",.16,40)},

@@ -41,7 +41,7 @@ void main(){vec3 c=lin(texture2D(t,v).rgb);
  gl_FragColor=vec4(s,1.);}`,{t:{value:null},b1:{value:null},b2:{value:null},o:{value:null},d:{value:null},...G,glow:{value:.20},time:{value:0},useAO:{value:0},blur:{value:0},foc:{value:2},asp:{value:1},warp:{value:0},rush:{value:0},nf:AOB.uniforms.nf});
 
 /* a mood per place: warm mornings, cool rain, a dark meeting room */
-const MOOD={lobby:[1.0,1,.99,0,0,0,1.06,1.10,.26],corr:[1.01,1,.98,0,0,0,1.06,1.10,.30],r1:[1.03,1.0,.97,0,0,.002,1.06,1.12,.32],r2:[1.08,1.03,.99,.002,0,0,1.07,1.12,.34],r3:[.97,1,1.045,0,.001,.003,.96,1.12,.38],r4:[1.20,1.13,1.08,.002,0,.002,1.06,1.14,.38],dream:[1.04,.98,1.04,.001,0,.004,1.16,1.22,.50],dawn:[1.04,1,.98,0,0,.002,1.10,1.16,.40],r5:[1,.99,1.05,.001,0,.004,1.03,1.14,.42]};
+const MOOD={gifts:[1.03,1,.98,.001,0,.002,1.14,1.18,.42],gifts2:[1.02,1,1,0,0,.002,1.08,1.14,.42],lobby:[1.0,1,.99,0,0,0,1.06,1.10,.26],corr:[1.01,1,.98,0,0,0,1.06,1.10,.30],r1:[1.03,1.0,.97,0,0,.002,1.06,1.12,.32],r2:[1.08,1.03,.99,.002,0,0,1.07,1.12,.34],r3:[.97,1,1.045,0,.001,.003,.96,1.12,.38],r4:[1.20,1.13,1.08,.002,0,.002,1.06,1.14,.38],dream:[1.04,.98,1.04,.001,0,.004,1.16,1.22,.50],dawn:[1.04,1,.98,0,0,.002,1.10,1.16,.40],r5:[1,.99,1.05,.001,0,.004,1.03,1.14,.42]};
 /** Speed and impact: colours pull apart (warp) and the edges of the picture rush past (rush). */
 export const filmFx=(w,r)=>{OUT.uniforms.warp.value=w;OUT.uniforms.rush.value=r};
 const want={g:new THREE.Vector3(1,1,1),l:new THREE.Vector3(),s:1.05,c:1.08,v:.33};

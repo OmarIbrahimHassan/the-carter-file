@@ -27,7 +27,8 @@ const start=()=>({k:"start",pick:m=>P.loadModel(m),go:begin});
 
 async function begin(){await office;await P.setHero(S.char);hideOv();S.started=1;B.classList.remove("title");B.classList.add("cine");P.place(0,1.9,Math.PI);P.endShot();tmark("Start");
  S.trans=1;try{await Dream.opening()}catch(e){console.error("[dream]",e);P.take(null)}S.trans=0;P.ready("r1").catch(()=>{});
- if(practice&&/[?&]flight\b/.test(location.search)){S.flown=1;await flyAgain()}
+ if(practice&&/[?&]flight\b/.test(location.search)){S.flown=1;await flyAgain(0)}
+ if(practice&&/[?&]gifts\b/.test(location.search)){S.fl2=1;await flyAgain(1)}
 
  P.playShot([[V(3.6,1.7,-1.0),V(3.0,1.45,-3.8),V(2.0,1.65,-.6),V(2.7,1.45,-3.8),3.2,40],[V(-2.4,2.6,7.2),V(0,1.6,-6),V(-.6,1.95,4.9),V(0,1.6,-6),2.8,48]],{done(){B.classList.remove("cine");hud();keep()}});hud()}
 
