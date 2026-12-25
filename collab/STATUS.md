@@ -3,7 +3,7 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-24 · by Claude
-**Version live:** 2.0.0 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
+**Version live:** 2.0.1 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
 **Lock on the game:** free
 
