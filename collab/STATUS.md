@@ -3,14 +3,13 @@
 _Update this at the start and end of every session or brief. Keep it under one screen._
 
 **Updated:** 2026-12-25 · by Claude
-**Version live:** 2.0.1 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
+**Version live:** 3.1.0 at https://the-carter-file.vercel.app (`main`, 2026-12-25). To go back: 2.0.1 is `main` @ `38e05a6`, 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on the game:** claude · 3.1 "City of gifts" preview on `claude/city-of-gifts` · 2026-12-25
+**Lock on the game:** free
 
 ## Now
-- **3.1 preview "City of gifts" on `claude/city-of-gifts`** (R-36), built on top of the 3.0 preview, not merged: the world of Room 2 (`js/gifts.js`). Checked: whole flow from solving Room 2 to the case board, Skip at twelve moments, player position after it, reduced motion, phone size, a crash inside the world, and the Room 1 flow again. Room 2 saves its points as before. On previews `?gifts` jumps to it.
-- **3.0 preview "Inside the case" on `claude/first-five-minutes`** (D-027, R-36), not merged: opening fall, Room 1 breaks apart, flight, David. Checked: whole flow, every Skip, reduced motion, phone sizes, Room 1 still saves 37 of 37; about 60 frames a second on Omar's Mac. Not tried on a low-end laptop or a real phone.
-- **2.0.0 is live** (D-025, PR #15): picture effects, weather per room, people to talk to, case board, report cards, closing film, badges. Checked locally: full run 243/243, five rooms and the final result saved once each, resume after a refresh, wrong answers cost the same as before, phone sizes.
+- **3.1.0 is live** (D-028): the opening, the flight after Room 1 (`js/dream.js`) and the city of gifts after Room 2 (`js/gifts.js`). Omar approved both worlds as they are for now; enhancing them is R-37. Checked before release: all five rooms save the usual points, the report, quiz and final result, all 21 clue panels in both text sizes, every Skip, reduced motion, phone size. Not tried on a real phone or a low-end laptop. Dragging the report cards was only checked in a normal-size window; clicking them works everywhere.
+- 2.0.0 (D-025, PR #15): picture effects, weather per room, people to talk to, case board, report cards, closing film, badges. Checked locally: full run 243/243, five rooms and the final result saved once each, resume after a refresh, wrong answers cost the same as before, phone sizes.
 - 1.2.1: the admin portal no longer needs outside sites (R-31). Tested with every outside site blocked: sign-in, results, CSV download, topics, saving a target, sign out (with sample data, not a real sign-in).
 - Game: in two weeks the game went from 0.5.0 to a full rebuild (1.0, D-022), then scoring and controls (1.1, D-023), then guide, practice, past scores and faster running (1.2, D-024).
 - Checked 2026-12-24: case wording, answers, quiz and scoring (243 / 146) are identical to 0.5.0; the live site loads 1.2.0 with no errors; notes and tools are not public.
@@ -18,9 +17,9 @@ _Update this at the start and end of every session or brief. Keep it under one s
 - Shared notes refreshed for the new structure, and the laptop folder updated from 0.5.0 to this version.
 
 ## Waiting on
-- **Omar:** try the city of gifts, then decide whether Claude builds the world of Room 3 next, and when 3.0/3.1 goes live.
-- **Omar:** show 2.0 to R&C and bring back their changes (R-35). They also need to approve the new conversations in `js/story.js`, which are already live.
-- **Omar:** finish one full run on 2.0 on the live address and check it shows as Finished in `/admin` (no run since 1.0 has been finished yet); try a phone and a low-end laptop (R-28).
+- **Omar:** say when to enhance the two worlds (R-37), and whether Claude builds the world of Room 3 (R-36).
+- **Omar:** show 3.1 to R&C and bring back their changes (R-35). They also need to approve the new conversations and the wording of the two worlds in `js/story.js`, which are already live.
+- **Omar:** finish one full run on 3.1 on the live address and check it shows as Finished in `/admin` (no run since 1.0 has been finished yet); try a phone and a low-end laptop (R-28).
 - **Omar:** send Claude the R&C admin emails after creating their users; confirm public sign-up is off.
 - **Omar:** decide whether test@vois.com stays an admin (it is the only one).
 

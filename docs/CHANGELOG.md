@@ -2,13 +2,13 @@
 
 _Newest first. One entry per merge to `main`. Version: MAJOR.MINOR.PATCH — minor for new features or content, patch for fixes._
 
-## 3.1.0 preview · 2026-12-25 (not merged)
+## 3.1.0 · 2026-12-25
 - **City of gifts**, the world of Room 2. The solved room unfolds like a present. The player runs over the roofs of a city of giant gifts; every gift grabbed makes them faster and ties a string to them, until their feet leave the ground and a giant Sara is holding the strings. They cut themselves free with the mouse or a finger, fall, and run on while gifts are thrown at them, through three gates: assessed, approved, recorded. At the end David hangs on strings nobody else can cut.
 - Plays itself if nobody steers, can be skipped at any moment and repeated from the menu, and has its own music that goes out of tune as the strings take over. Less motion shows only the last scene.
 - If anything goes wrong inside a world, the player is put back in the room and the game goes on.
 - Nothing here changes the score, the saved results or the case wording.
 
-## 3.0.0 preview · 2026-12-25 (not merged)
+## 3.0.0 · 2026-12-25 (went live together with 3.1.0)
 - **Inside the case.** The game now opens with a ten-second fall through a city tied together with red string. In Room 1 every clue throws a string to the one before. When the room is solved it breaks apart around the player, who then flies along the strings through the evidence, sees David's and Sara's faces join into one, and lands in front of David to break his three excuses with the evidence. Then the room puts itself back together and the case board opens as before.
 - Mouse, keys or touch steer the flight, it flies itself if nobody steers, and it can be repeated from the menu. Every part has a Skip button, and people who asked their computer for less motion only get the scene with David.
 - The flying is animated from the whole body: arched back, eyes ahead, bent elbows and knees, arms that open in the turns, legs that swing behind, one fist forward at speed, and a landing on one knee.

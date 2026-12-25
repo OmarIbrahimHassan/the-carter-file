@@ -1,6 +1,6 @@
 // Game state, scoring, result saving and "carry on where you left off". Scoring rules are the same as version 0.5.0 (243 points, pass 146).
 import {ROOMS,HINT1} from "./content.js";
-export const GAME_VER="3.1.0-preview";
+export const GAME_VER="3.1.0";
 export const SB={url:"https://kbcjbzujvvmntdmfqueo.supabase.co",key:"sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb"};
 /** Results are only written from the live address. Previews and local copies run in practice mode, so test plays never mix with real results.
  *  Add the final company address here when the game moves. */
