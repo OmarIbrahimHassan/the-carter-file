@@ -5,7 +5,7 @@ _Update this at the start and end of every session or brief. Keep it under one s
 **Updated:** 2026-12-24 · by Claude
 **Version live:** 2.0.0 at https://the-carter-file.vercel.app (`main`, 2026-12-24). To go back: 1.2.1 is `main` @ `3cd6f9d`, 1.2.0 is `main` @ `b6753d0`, 1.1.0 is `main` @ `7590753`, 1.0.0 is `main` @ `c08bb9f`, 0.5.0 is `87647f3`
 **Repo:** https://github.com/OmarIbrahimHassan/the-carter-file (private)
-**Lock on the game:** free
+**Lock on the game:** claude · 3.0 "Inside the case" preview on `claude/first-five-minutes` · 2026-12-25
 
 ## Now
 - **2.0.0 is live** (D-025, PR #15): picture effects, weather per room, people to talk to, case board, report cards, closing film, badges. Checked locally: full run 243/243, five rooms and the final result saved once each, resume after a refresh, wrong answers cost the same as before, phone sizes.

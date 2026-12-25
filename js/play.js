@@ -176,7 +176,9 @@ function air(dt,t){tickMood(t);const was=day;if(day<0)day=dayT;else if(S.inside>
 
 export let time=0;const clock={l:0};const tmp=new THREE.Vector3();
 let rafOn=0;export function startLoop(cb){if(rafOn)return;rafOn=1;const f=now=>{requestAnimationFrame(f);const dt=Math.min(.05,Math.max(0,(now-clock.l)/1000));clock.l=now;if(document.hidden)return;frame(dt,cb);govern(dt||.016)};clock.l=performance.now();requestAnimationFrame(f)}
-function frame(dt,cb){time+=dt;const t=time;
+/** Hand the whole picture to another scene (js/dream.js) and take it back with null. */
+let taker=null;export const take=f=>{taker=f;snap=1;if(shift)viewShift(0)},taken=()=>!!taker;
+function frame(dt,cb){time+=dt;const t=time;if(taker){taker(dt,t);return}
  if(hero){const free=!S.ov&&!S.trans&&!shot;const kx=(keys.d?1:0)-(keys.a?1:0),kf=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(shot&&shot.skip&&shot.t>.4&&(kx||kf||Math.hypot(joy.x,joy.y)>.3))endShot();const turn=free?(keys.arrowleft?1:0)-(keys.arrowright?1:0):0;let sx=free?kx+joy.x:0,fz=free?kf-joy.y:0;const il=Math.hypot(sx,fz);if(il>1){sx/=il;fz/=il}if(il>.2)used.move=1;
   const hand=il>.05;if(hand||!free)path=null;const run=hand?(keys.shift&&(kx||kf))||joy.run:path&&(path.run||keys.shift),mv=run?(S.inside>=0?RUN_IN:RUN):S.inside>=0?WALK:STRIDE;if(run&&hero.speed>3)used.run+=dt;
   // where to: from the keys or stick relative to the view, or along a clicked route

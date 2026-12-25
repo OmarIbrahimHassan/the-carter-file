@@ -34,3 +34,23 @@ export const DAVID=[
  {say:"I heard you didn't take the envelope.",ask:[["It wasn't an official fee.","Everyone is so careful these days. Never mind."],["No, I didn't.","Right. Well, the recording of our call is in the meeting room, if you want to catch up."]]}];
 
 export const BADGES=[["eyes","Nothing missed","Found every clue in all five rooms"],["first","Right first time","No wrong answer in any room"],["own","On your own","Finished without using a hint"],["report","Clean report","Order and findings right at the first try"],["quiz","Full marks","Ten out of ten in the quiz"],["people","Good colleague","Talked to all five colleagues"]];
+
+/* "Inside the case" (js/dream.js): the opening, the flight after Room 1 and the scene with David. It all happens in the player's head and is never scored.
+   Every fact here is one the player has already found in Room 1. */
+export const DREAM={
+ open:["Everyone in this building has a story.","One of them isn't true.","CASE CLOSED"],
+ wake:["Something doesn't fit.","Follow the string."],
+ how:"<span><b>Move the mouse</b> to steer</span><span><b>Hold the button</b> to go faster</span><span><kbd>Space</kbd> to spin</span>",
+ howTouch:"<span><b>Drag</b> to steer</span><span><b>Second finger</b> to go faster</span>",
+ /* label, big text, red line, size, size of the red line, then the caption when you fly through */
+ gates:[["SUPPLIER PROFILE","Carter Solutions","Owner: Sara Carter",104,76,"Owner: Sara Carter","Same surname as David."],
+  ["RECOMMENDATION · 2 MARCH","“I know their|work personally.”","David Carter",112,60,"“I know their work personally.”","David recommended them."],
+  ["","","",0,0,"“David Carter and his sister Sara”","Family Day 2025"],
+  ["SELECTION REPORT · DECLARATIONS","“They have no conflicts|of interest.”","Including D. Carter",82,60,"“No conflicts of interest.”","That is what he confirmed."]],
+ join:["Brother and sister","He never told anyone."],
+ rank:"Flight",
+ head:["This is only in your head.","You wouldn't confront a colleague like this. In real life, you report it."],
+ pick:"Which piece of evidence breaks that?",miss:"That doesn't touch it. Try another one.",
+ cards:[["Supplier profile","Owner: Sara Carter"],["Recommendation","“I strongly recommend them.”"],["Family Day photo","David and his sister Sara"],["Selection report","He confirmed no conflicts"]],
+ lies:[{say:"I had nothing to do with choosing them.",ok:[1],hit:"He recommended them himself."},{say:"Sara Carter? It's a common surname.",ok:[2],hit:"She is his sister."},{say:"Nobody ever asked me about conflicts.",ok:[3],hit:"They did. He said he had none."}],
+ end:["He should have said so, and stepped back.","Now follow it to the next door."]};

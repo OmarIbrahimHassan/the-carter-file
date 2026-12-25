@@ -1,6 +1,6 @@
 // Game state, scoring, result saving and "carry on where you left off". Scoring rules are the same as version 0.5.0 (243 points, pass 146).
 import {ROOMS,HINT1} from "./content.js";
-export const GAME_VER="2.0.0";
+export const GAME_VER="3.0.0-preview";
 export const SB={url:"https://kbcjbzujvvmntdmfqueo.supabase.co",key:"sb_publishable_0N448bKoGATSUN7txYUr-g_rcBiEyhb"};
 /** Results are only written from the live address. Previews and local copies run in practice mode, so test plays never mix with real results.
  *  Add the final company address here when the game moves. */
@@ -9,7 +9,7 @@ export const SAVING=SAVE_HOSTS.includes(location.hostname);
 export const TRACK={id:null,token:null,failed:0,targets:{},savedRoom:{},finished:0};
 export async function sbRpc(fn,body={}){if(!SAVING)return {ok:false,practice:true};const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);try{const res=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});if(!res.ok){console.warn("[sb]",fn,res.status);return {ok:false}}const txt=await res.text();return {ok:true,data:txt?JSON.parse(txt):null}}catch(err){console.warn("[sb]",fn,err&&err.message||err);return {ok:false}}finally{clearTimeout(tm)}}
 
-export const fresh=()=>({linked:new Set(),dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},autoHint:{},roomPts:{},roomStart:{},roomSecs:{},wrongCnt:{},quizLog:{},lost:0,inside:-1,pend:[],fly:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),solved:{},nudged:{},tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],tlDone:0,repDone:0,step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,pchk:{},started:0,char:"emp_a",learn:{on:0,done:{},uses:0},met:{},dv:{},fm:{}});
+export const fresh=()=>({linked:new Set(),dlg:{},msgs:[],unread:0,msgSent:{},awarded:new Set(),bonus:{},hintUsed:{},autoHint:{},roomPts:{},roomStart:{},roomSecs:{},wrongCnt:{},quizLog:{},lost:0,inside:-1,pend:[],fly:[],trans:0,read:0,unlocked:0,score:0,wrong:{},got:[],opened:ROOMS.map(()=>new Set()),solved:{},nudged:{},tab:"profile",approved:0,capIdx:-1,mark:-1,markOk:0,tl:[],tlDone:0,repDone:0,step:"timeline",q:0,qs:0,qa:null,done:0,ov:null,pchk:{},started:0,char:"emp_a",learn:{on:0,done:{},uses:0},met:{},dv:{},fm:{},flown:0,fly1:0});
 export const S=fresh();
 
 export const roomMax=i=>Object.keys(ROOMS[i].clues).length*3+5+10+5+(ROOMS[i].links||[]).length*5;
